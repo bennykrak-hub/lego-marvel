@@ -415,6 +415,9 @@ input:focus-visible{
   }
   .tile{
     transition:none;
+    .answer-image{
+  animation:none;
+    }
   }
 }
  /* CHARACTER REVEAL UPGRADE */
@@ -512,6 +515,45 @@ input:focus-visible{
 }
 .suggestion-image-placeholder{
   border-color:#d7a92e;
+}
+  /* MOBILE CLUE BOARD IMPROVEMENTS */
+.grid-head .tile:first-child,
+.guess-row .guess-name{
+  position:sticky;
+  left:0;
+  z-index:2;
+  border-right:2px solid #788397;
+}
+.grid-head .tile:first-child{
+  background:linear-gradient(180deg,#e62429,#a90e18);
+}
+.guess-row .guess-name{
+  background:#252d3a;
+}
+  .board-wrap{
+  scrollbar-width:thin;
+  scrollbar-color:#e62429 #252d3a;
+}
+.board-wrap::-webkit-scrollbar{
+  height:9px;
+}
+.board-wrap::-webkit-scrollbar-track{
+  background:#252d3a;
+  border-radius:10px;
+}
+.board-wrap::-webkit-scrollbar-thumb{
+  background:#e62429;
+  border-radius:10px;
+}
+  @media(max-width:560px){
+  .board-wrap{
+    margin-left:-5px;
+    margin-right:-5px;
+  }
+  .grid-head,
+  .guess-row{
+    gap:4px;
+  }
 }
 </style>
 </head>
