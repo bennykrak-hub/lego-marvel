@@ -36,6 +36,12 @@ main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;j
 <div class="search-wrap"><div class="search-row"><input id="figureSearch" type="text" autocomplete="off" placeholder="Search a minifigure…" aria-label="Search minifigures"><button class="primary" id="guessButton" type="button" disabled>Guess</button></div><div class="suggestions" id="suggestions" role="listbox"></div></div>
 <div class="search-hint">Type a name and select the exact variant from the list. Guessed figures are removed.</div>
  <div class="notice" id="notice" role="status"></div>
+    <div style="text-align:center;margin-top:12px">
+  <button class="secondary" id="hintButton" type="button">
+    💡 Get a hint
+  </button>
+  <p id="hintText" style="color:#aab1bd;font-size:13px"></p>
+</div>
 <div class="end-panel" id="endPanel">
  <img id="answerImage" class="answer-image" alt="Mystery minifigure">
   <h2 id="endTitle"></h2>
@@ -58,7 +64,7 @@ main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;j
 const MAX=8, DATA_URL='./figures.json';
 const $=id=>document.getElementById(id);
 const els={search:$('figureSearch'),guess:$('guessButton'),suggestions:$('suggestions'),board:$('board'),dots:$('attemptDots'),count:$('attemptCount'),notice:$('notice'),end:$('endPanel'),answerImage:$('answerImage'),endTitle:$('endTitle'),endText:$('endText'),share:$('shareButton'),newPractice:$('newPracticeButton'),daily:$('dailyMode'),practice:$('practiceMode'),date:$('puzzleDate'),pool:$('poolCount'),dataNote:$('dataNote')};
-let figures=[],answer=null,guesses=[],finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate=utcDate();
+let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate=utcDate();
 function utcDate(){return new Date().toISOString().slice(0,10)}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function dailyTarget(){const pool=[...figures].sort((a,b)=>a.name.localeCompare(b.name)||a.year-b.year||a.id.localeCompare(b.id));return pool[hash('marvel-minifigure-mystery-v1-'+dailyDate)%pool.length]}
@@ -77,7 +83,9 @@ function clues(g,t){return[
 ];}
 function buildBoard(){const heads=['Your guess','Year','Universe','Role','Leg print','Sets'];els.board.replaceChildren();const header=document.createElement('div');header.className='grid-head';heads.forEach((h,i)=>{const d=document.createElement('div');d.className='tile'+(i===0?' guess-name':'');d.textContent=h;header.appendChild(d)});els.board.appendChild(header);for(const g of [...guesses].reverse()){const row=document.createElement('div');row.className='guess-row';const name=document.createElement('div');name.className='tile guess-name';if(g.image){const im=document.createElement('img');im.className='figure-thumb';im.src=g.image;im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();name.appendChild(im)}const label=document.createElement('span');label.className='figure-name';label.textContent=g.name+(g.year?' ('+g.year+')':'');name.appendChild(label);row.appendChild(name);clues(g,answer).forEach(c=>{const d=document.createElement('div');d.className='tile '+c.cls;d.textContent=c.text;row.appendChild(d)});els.board.appendChild(row)}}
 function renderDots(){els.dots.replaceChildren();for(let i=0;i<MAX;i++){const d=document.createElement('span');d.className='attempt-dot'+(i<guesses.length?' used':'');if(finished&&guesses.some(g=>g.id===answer.id))d.className='attempt-dot'+(i<guesses.length?' won':'');els.dots.appendChild(d)}els.count.textContent=`${MAX-guesses.length} ${MAX-guesses.length===1?'attempt':'attempts'} remaining`}
-function resetView(){guesses=[];finished=false;selected=null;activeSuggestion=-1;els.search.value='';els.guess.disabled=true;els.end.classList.remove('show');els.answerImage.classList.remove('show');els.answerImage.removeAttribute('src');els.newPractice.style.display='none';clearNotice();renderDots();buildBoard();hideSuggestions()}
+function resetView(){guesses=[];finished=false;hintUsed=false;
+$('hintText').textContent='';
+$('hintButton').disabled=false;selected=null;activeSuggestion=-1;els.search.value='';els.guess.disabled=true;els.end.classList.remove('show');els.answerImage.classList.remove('show');els.answerImage.removeAttribute('src');els.newPractice.style.display='none';clearNotice();renderDots();buildBoard();hideSuggestions()}
 function storageKey(){return 'mmm-daily-'+dailyDate}
 function saveDaily(){if(mode!=='daily')return;try{localStorage.setItem(storageKey(),JSON.stringify({guesses:guesses.map(g=>g.id),finished}))}catch(e){}}
 function loadDaily(){try{const data=JSON.parse(localStorage.getItem(storageKey())||'null');if(data&&Array.isArray(data.guesses)){guesses=data.guesses.map(id=>figures.find(f=>f.id===id)).filter(Boolean).slice(0,MAX);finished=!!data.finished}}catch(e){}}
@@ -161,7 +169,19 @@ function shareText(){const won=guesses.some(g=>g.id===answer.id);let s=`Marvel M
 async function share(){const txt=shareText();try{if(navigator.share)await navigator.share({text:txt});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);showNotice('Result copied to clipboard!')}else{window.prompt('Copy your result:',txt)}}catch(e){if(e.name!=='AbortError')showNotice('Could not share automatically. You can copy the result from the prompt.')}}
 function newPractice(){setMode('practice');answer=figures[Math.floor(Math.random()*figures.length)];els.search.disabled=false;els.search.focus()}
 async function init(){try{const res=await fetch(DATA_URL,{cache:'no-store'});if(!res.ok)throw new Error('Could not load figures.json');figures=await res.json();figures=figures.filter(f=>f&&f.name&&f.id);if(!figures.length)throw new Error('No minifigures in catalogue');els.pool.textContent=figures.length+' figures';els.dataNote.textContent=`Loaded ${figures.length} catalogue entries. Figure images and set appearances come from the online catalogue when available; unverified clues remain blank.`;dailyDate=utcDate();answer=dailyTarget();setMode('daily');els.search.disabled=false;}catch(err){els.board.innerHTML='<div class="loading">Could not load the catalogue. Make sure figures.json is uploaded beside index.html in the repository.</div>';els.pool.textContent='Catalogue unavailable';els.dataNote.textContent='Website data file is missing or could not be loaded.';showNotice('Error loading catalogue: '+err.message)}}
-els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;renderSuggestions()});els.search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.min(activeSuggestion+1,suggestionsNow.length-1);renderSuggestions()}else if(e.key==='ArrowUp'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.max(activeSuggestion-1,0);renderSuggestions()}else if(e.key==='Enter'){e.preventDefault();if(els.suggestions.classList.contains('open')&&activeSuggestion>=0&&suggestionsNow[activeSuggestion])choose(suggestionsNow[activeSuggestion]);else submit()}else if(e.key==='Escape')hideSuggestions()});els.search.addEventListener('focus',()=>{if(els.search.value.trim())renderSuggestions()});document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSuggestions()});els.guess.addEventListener('click',submit);els.daily.addEventListener('click',()=>{els.search.disabled=false;setMode('daily')});els.practice.addEventListener('click',()=>{els.search.disabled=false;setMode('practice')});els.newPractice.addEventListener('click',newPractice);els.share.addEventListener('click',share);
+els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;renderSuggestions()});els.search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.min(activeSuggestion+1,suggestionsNow.length-1);renderSuggestions()}else if(e.key==='ArrowUp'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.max(activeSuggestion-1,0);renderSuggestions()}else if(e.key==='Enter'){e.preventDefault();if(els.suggestions.classList.contains('open')&&activeSuggestion>=0&&suggestionsNow[activeSuggestion])choose(suggestionsNow[activeSuggestion]);else submit()}else if(e.key==='Escape')hideSuggestions()});els.search.addEventListener('focus',()=>{if(els.search.value.trim())renderSuggestions()});document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSuggestions()});els.guess.addEventListener('click',submit);els.daily.addEventListener('click',()=>{els.search.disabled=false;setMode('daily')});els.practice.addEventListener('click',()=>{els.search.disabled=false;setMode('practice')});els.newPractice.addEventListener('click',newPractice);els.share.addEventListener('click',share);$('hintButton').addEventListener('click',()=>{
+  if(hintUsed||finished||!answer)return;
+
+  hintUsed=true;
+
+  const hint=answer.universe||answer.role;
+
+  $('hintText').textContent=hint
+    ?'Hint: The mystery figure is from '+hint+'.'
+    :'No extra information is available for this figure.';
+
+  $('hintButton').disabled=true;
+});
 $('statsButton').addEventListener('click',()=>{
   updateStatsDisplay();
   const panel=$('statsPanel');
