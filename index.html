@@ -99,6 +99,7 @@ function updateStatsDisplay(){
     ?Math.round(stats.wins/stats.played*100)+'%'
     :'0%';
   $('currentStreak').textContent=stats.currentStreak;
+  $('bestStreak').textContent=stats.bestStreak||0;
 }
 function recordDailyResult(){
   if(mode!=='daily')return;
