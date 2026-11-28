@@ -111,10 +111,14 @@ function recordDailyResult(){
   const yesterday=new Date(dailyDate+'T00:00:00Z');
   yesterday.setUTCDate(yesterday.getUTCDate()-1);
   const yesterdayDate=yesterday.toISOString().slice(0,10);
-  stats.currentStreak=won
-    ?(stats.lastPlayed===yesterdayDate?stats.currentStreak+1:1)
-    :0;
-  stats.lastPlayed=dailyDate;
+ stats.currentStreak=won
+  ?(stats.lastPlayed===yesterdayDate?stats.currentStreak+1:1)
+  :0;
+stats.bestStreak=Math.max(
+  stats.bestStreak||0,
+  stats.currentStreak
+);
+stats.lastPlayed=dailyDate;
   try{
     localStorage.setItem('mmm-stats',JSON.stringify(stats));
   }catch(e){}
