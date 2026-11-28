@@ -204,11 +204,58 @@ main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;j
   .tile{min-height:43px;font-size:11px}
   .tile.guess-name{font-size:11px}
 }
+  .hero-backdrop{
+  position:fixed;
+  inset:100px 0 0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.site-header,
+main{
+  position:relative;
+  z-index:1;
+}
+.hero-figure{
+  position:absolute;
+  width:115px;
+  height:145px;
+  object-fit:contain;
+  background:#fff;
+  border:3px solid #e62429;
+  border-radius:12px;
+  padding:5px;
+  opacity:.28;
+  box-shadow:0 8px 25px #0008;
+}
+.hero-1{left:5%;top:5%;transform:rotate(-9deg)}
+.hero-2{left:13%;top:43%;transform:rotate(7deg)}
+.hero-3{left:4%;top:76%;transform:rotate(-5deg)}
+.hero-4{right:5%;top:8%;transform:rotate(8deg)}
+.hero-5{right:13%;top:46%;transform:rotate(-7deg)}
+.hero-6{right:4%;top:78%;transform:rotate(6deg)}
+@media(max-width:1100px){
+  .hero-backdrop{display:none}
+}
 </style>
 </head>
 <body>
 <header class="site-header"><div class="brand"><span class="brand-mark">MARVEL</span><span>MINIFIGURE MYSTERY</span></div><p class="tagline">One mystery minifigure. Eight guesses. One ultimate LEGO Marvel Challenge. How well do you know LEGO Marvel?</p></header>
-<main>
+<div class="hero-backdrop" aria-hidden="true">
+  <img class="hero-figure hero-1"
+    src="https://cdn.rebrickable.com/media/sets/fig-011407.jpg">
+  <img class="hero-figure hero-2"
+    src="https://cdn.rebrickable.com/media/sets/fig-002205.jpg">
+  <img class="hero-figure hero-3"
+    src="https://cdn.rebrickable.com/media/sets/fig-013379.jpg">
+  <img class="hero-figure hero-4"
+    src="https://cdn.rebrickable.com/media/sets/fig-005331.jpg">
+  <img class="hero-figure hero-5"
+    src="https://cdn.rebrickable.com/media/sets/fig-004583.jpg">
+  <img class="hero-figure hero-6"
+    src="https://cdn.rebrickable.com/media/sets/fig-017904.jpg">
+</div>
+  <main>
 <div class="topbar"><div class="chip" id="puzzleDate">⭐ DAILY MYSTERY</div><div class="mode-switch" aria-label="Game mode"><button id="dailyMode" class="active" type="button">📅 Daily Challenge</button>
 <button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading catalogue…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="statsButton" type="button">📊 Stats</button></div>
 <div class="info" id="statsPanel" style="display:none">
