@@ -118,25 +118,6 @@ function recordDailyResult(){
   }catch(e){}
   updateStatsDisplay();
 }
-{try{const data=JSON.parse(localStorage.getItem(storageKey())
-  if(mode!=='daily')return;
-  const stats=readStats();
-  if(stats.lastPlayed===dailyDate)return;
-  const won=guesses.some(g=>g.id===answer.id);
-  stats.played++;
-  if(won)stats.wins++;
-  const yesterday=new Date(dailyDate+'T00:00:00Z');
-  yesterday.setUTCDate(yesterday.getUTCDate()-1);
-  const yesterdayDate=yesterday.toISOString().slice(0,10);
-  stats.currentStreak=won
-    ?(stats.lastPlayed===yesterdayDate?stats.currentStreak+1:1)
-    :0;
-  stats.lastPlayed=dailyDate;
-  try{
-    localStorage.setItem('mmm-stats',JSON.stringify(stats));
-  }catch(e){}
-  updateStatsDisplay();
-}{try{const data=JSON.parse(localStorage.getItem(storageKey())||'null');if(data&&Array.isArray(data.guesses)){guesses=data.guesses.map(id=>figures.find(f=>f.id===id)).filter(Boolean).slice(0,MAX);finished=!!data.finished}}catch(e){}}
 function setMode(next){mode=next;els.daily.classList.toggle('active',mode==='daily');els.practice.classList.toggle('active',mode==='practice');els.date.textContent=mode==='daily'?'DAILY · '+dailyDate:'PRACTICE ROUND';els.newPractice.style.display=mode==='practice'?'inline-block':'none';resetView();if(mode==='daily'){answer=dailyTarget();loadDaily();renderDots();buildBoard();if(finished)showEnd()}else{answer=figures[Math.floor(Math.random()*figures.length)];}}
 function hideSuggestions(){els.suggestions.classList.remove('open');els.suggestions.replaceChildren();suggestionsNow=[];activeSuggestion=-1}
 function choose(f){selected=f;els.search.value=f.name+(f.year?' · '+f.year:'');els.guess.disabled=false;hideSuggestions();clearNotice()}
