@@ -555,6 +555,13 @@ input:focus-visible{
     gap:4px;
   }
 }
+  /* DAILY STATS NOTE */
+.stats-note{
+  color:#aab1bd;
+  font-size:12px;
+  margin-top:12px;
+  font-style:italic;
+}
 </style>
 </head>
 <body>
@@ -577,12 +584,13 @@ input:focus-visible{
 <div class="topbar"><div class="chip" id="puzzleDate">⭐ DAILY MYSTERY</div><div class="mode-switch" aria-label="Game mode"><button id="dailyMode" class="active" type="button">📅 Daily Challenge</button>
 <button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading catalogue…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="statsButton" type="button">📊 Stats</button></div>
 <div class="info" id="statsPanel" style="display:none">
-  <h2>Your Stats</h2>
-  <p>Games played: <strong id="gamesPlayed">0</strong></p>
-  <p>Games won: <strong id="gamesWon">0</strong></p>
+  <h2>Your Daily Stats</h2>
+  <p>Daily challenges played: <strong id="gamesPlayed">0</strong></p>
+  <p>Daily challenges won: <strong id="gamesWon">0</strong></p>
   <p>Win percentage: <strong id="winPercent">0%</strong></p>
-  <p>Current streak: <strong id="currentStreak">0</strong></p>
-  <p>Best streak: <strong id="bestStreak">0</strong></p>
+  <p>Current daily streak: <strong id="currentStreak">0</strong></p>
+  <p>Best daily streak: <strong id="bestStreak">0</strong></p>
+  <p class="stats-note">Practice rounds do not affect these statistics.</p>
   <button class="secondary" id="closeStats" type="button">Close</button>
 </div>
   <section class="game-card">
@@ -851,7 +859,7 @@ async function init(){
     dailyDate=utcDate();
     answer=dailyTarget();
     setMode('daily');
-    els.search.disabled=false;
+    els.search.disabled=finished;
   }catch(err){
     els.board.replaceChildren();
     const message=document.createElement('div');
