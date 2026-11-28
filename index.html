@@ -202,13 +202,22 @@ function renderSuggestions(){
       b.type='button';
       b.className='suggestion'+(i===activeSuggestion?' active':'');
       b.setAttribute('role','option');
-      if(f.image){
-        const img=document.createElement('img');
-        img.src=f.image;
-        img.alt='';
-        img.loading='lazy';
-        img.onerror=()=>img.remove();
-        b.appendChild(img);
+      const img=document.createElement('img');
+img.src=f.image||'';
+img.alt='';
+img.loading='lazy';
+const placeholder=document.createElement('span');
+placeholder.className='suggestion-image-placeholder';
+placeholder.textContent='?';
+img.onerror=()=>{
+  img.remove();
+  b.insertBefore(placeholder,info);
+};
+if(f.image){
+  b.appendChild(img);
+}else{
+  b.appendChild(placeholder);
+}
       }
       const info=document.createElement('span');
       info.className='suggestion-info';
