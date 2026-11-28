@@ -104,31 +104,22 @@ function updateStatsDisplay(){
 function recordDailyResult(){
   if(mode!=='daily')return;
   const stats=readStats();
-  if(stats.lastPlayed===dailyDate)return;
-   stats.bestStreak=Math.max(
+  const won=guesses.some(g=>g.id===answer.id);
+  if(stats.lastPlayed!==dailyDate){
+    stats.played++;
+    if(won)stats.wins++;
+    const yesterday=new Date(dailyDate+'T00:00:00Z');
+    yesterday.setUTCDate(yesterday.getUTCDate()-1);
+    const yesterdayDate=yesterday.toISOString().slice(0,10);
+    stats.currentStreak=won
+      ?(stats.lastPlayed===yesterdayDate?stats.currentStreak+1:1)
+      :0;
+    stats.lastPlayed=dailyDate;
+  }
+  stats.bestStreak=Math.max(
     stats.bestStreak||0,
     stats.currentStreak||0
   );
-  try{
-    localStorage.setItem('mmm-stats',JSON.stringify(stats));
-  }catch(e){}
-  updateStatsDisplay();
-  return;
-}
-  const won=guesses.some(g=>g.id===answer.id);
-  stats.played++;
-  if(won)stats.wins++;
-  const yesterday=new Date(dailyDate+'T00:00:00Z');
-  yesterday.setUTCDate(yesterday.getUTCDate()-1);
-  const yesterdayDate=yesterday.toISOString().slice(0,10);
- stats.currentStreak=won
-  ?(stats.lastPlayed===yesterdayDate?stats.currentStreak+1:1)
-  :0;
-stats.bestStreak=Math.max(
-  stats.bestStreak||0,
-  stats.currentStreak
-);
-stats.lastPlayed=dailyDate;
   try{
     localStorage.setItem('mmm-stats',JSON.stringify(stats));
   }catch(e){}
