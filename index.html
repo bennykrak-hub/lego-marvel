@@ -185,12 +185,15 @@ function renderSuggestions(){
   const q=els.search.value.trim();
   selected=null;
   els.guess.disabled=true;
+
   if(q.length<1){
     hideSuggestions();
     return;
   }
+
   suggestionsNow=searchMatches(q);
   els.suggestions.replaceChildren();
+
   if(!suggestionsNow.length){
     const empty=document.createElement('div');
     empty.className='suggestion';
@@ -202,23 +205,6 @@ function renderSuggestions(){
       b.type='button';
       b.className='suggestion'+(i===activeSuggestion?' active':'');
       b.setAttribute('role','option');
-      const img=document.createElement('img');
-img.src=f.image||'';
-img.alt='';
-img.loading='lazy';
-const placeholder=document.createElement('span');
-placeholder.className='suggestion-image-placeholder';
-placeholder.textContent='?';
-img.onerror=()=>{
-  img.remove();
-  b.insertBefore(placeholder,info);
-};
-if(f.image){
-  b.appendChild(img);
-}else{
-  b.appendChild(placeholder);
-}
-      }
       const info=document.createElement('span');
       info.className='suggestion-info';
       const name=document.createElement('span');
@@ -226,10 +212,24 @@ if(f.image){
       const meta=document.createElement('small');
       meta.textContent=[f.year,f.universe,f.role].filter(Boolean).join(' · ');
       info.append(name,meta);
+      const placeholder=document.createElement('span');
+      placeholder.className='suggestion-image-placeholder';
+      placeholder.textContent='?';
+      if(f.image){
+        const img=document.createElement('img');
+        img.src=f.image;
+        img.alt='';
+        img.loading='lazy';
+        img.onerror=()=>{
+          img.replaceWith(placeholder);
+        };
+        b.appendChild(img);
+      }else{
+        b.appendChild(placeholder);
+      }
       b.appendChild(info);
       b.addEventListener('mousedown',e=>e.preventDefault());
       b.addEventListener('click',()=>choose(f));
-
       els.suggestions.appendChild(b);
     });
   }
