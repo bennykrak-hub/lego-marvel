@@ -157,10 +157,13 @@ main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;j
   border:2px solid #ff555a;
   box-shadow:0 3px 0 #870d15;
 }
-@media(max-width:560px)background:
-  radial-gradient(circle, #ffffff12 3px, transparent 3.5px) 0 0 / 24px 24px,
-  linear-gradient(145deg,#303b50,#171b24);
-  .game-card::before{
+.game-card{
+  background:
+    radial-gradient(circle, #ffffff12 3px, transparent 3.5px) 0 0 / 24px 24px,
+    linear-gradient(145deg,#303b50,#171b24);
+}
+
+.game-card::before{
   content:"";
   position:absolute;
   top:0;
@@ -175,12 +178,30 @@ main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;j
   );
   border-radius:13px 13px 0 0;
 }
-  .game-title h1{
+
+.game-title h1{
   color:#f5c542;
   font-weight:950;
   text-transform:uppercase;
   letter-spacing:.035em;
   text-shadow:2px 2px 0 #8b6410;
+}
+
+@media(max-width:560px){
+  .game-card{padding:14px}
+  .site-header{padding-top:18px}
+  .topbar{justify-content:center}
+  .game-title h1{font-size:20px}
+  .search-row{gap:6px}
+  .primary{padding:10px 13px}
+  .attempt-dot{width:20px;height:20px}
+  .chip{font-size:11px}
+  .grid-head,.guess-row{
+    grid-template-columns:minmax(155px,1.5fr) repeat(6,minmax(65px,1fr));
+  }
+  .board{min-width:610px}
+  .tile{min-height:43px;font-size:11px}
+  .tile.guess-name{font-size:11px}
 }
 }.board{min-width:610px}.tile{min-height:43px;font-size:11px}.tile.guess-name{font-size:11px}}
 </style>
