@@ -104,7 +104,6 @@ function recordDailyResult(){
   const stats=readStats();
   if(stats.lastPlayed===dailyDate)return;
   const won=guesses.some(g=>g.id===answer.id);
-  recordDailyResult();
   stats.played++;
   if(won)stats.wins++;
   const yesterday=new Date(dailyDate+'T00:00:00Z');
@@ -154,6 +153,7 @@ function showEnd(){
     els.answerImage.onerror=()=>els.answerImage.classList.remove('show');
   }
   const won=guesses.some(g=>g.id===answer.id);
+  recordDailyResult();
   els.endTitle.textContent=won
     ?(mode==='daily'?'You’re a true LEGO Marvel expert!':'You found the mystery minifigure!')
     :'Game over';
