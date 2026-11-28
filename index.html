@@ -244,6 +244,49 @@ main{
 @media(max-width:1100px){
   .hero-backdrop{display:none}
 }
+  /* GAME POLISH */
+/* Guess indicators */
+.attempt-dot{
+  width:27px;
+  height:27px;
+  border:2px solid #788397;
+  background:linear-gradient(145deg,#414b5b,#222936);
+  box-shadow:0 2px 0 #10141c;
+  transition:background .2s,transform .2s;
+}
+.attempt-dot.used{
+  background:linear-gradient(145deg,#ff454b,#a90e18);
+  border-color:#ff686d;
+}
+.attempt-dot.won{
+  background:linear-gradient(145deg,#35bd72,#176b40);
+  border-color:#65e69a;
+}
+/* Search bar */
+.search-row input{
+  border:2px solid #596579;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-row input:focus{
+  border-color:#e62429;
+  box-shadow:0 0 0 3px #e6242940;
+}
+/* Hint button */
+#hintButton{
+  border-color:#d7a92e;
+  color:#ffe28a;
+  background:linear-gradient(180deg,#55451f,#302713);
+  box-shadow:0 2px 0 #171106;
+}
+#hintButton:hover:not(:disabled){
+  filter:brightness(1.2);
+}
+/* Information chips */
+.chip{
+  background:linear-gradient(145deg,#303b50,#1b202b);
+  border-color:#64738b;
+  box-shadow:0 2px 0 #0b0e14;
+}
 </style>
 </head>
 <body>
