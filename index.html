@@ -121,7 +121,18 @@ function clearNotice(){els.notice.textContent='';els.notice.classList.remove('sh
 function norm(v){return v===null||v===undefined||v===''?null:v}
 function same(a,b){return norm(a)!==null&&norm(b)!==null&&String(a).toLowerCase()===String(b).toLowerCase()}
 function numericClue(guess,target,close){if(guess===null||target===null)return{cls:'unknown',text:'—',status:'unknown'};if(guess===target)return{cls:'good',text:String(guess),status:'good'};let d=Math.abs(guess-target),arrow=target>guess?'↑':'↓';return{cls:d<=close?'partial':'bad',text:String(guess)+' '+arrow,status:d<=close?'partial':'bad',arrow}}
-function exactClue(g,t,key,formatter=v=>String(v))function teamClue(g,t){
+function exactClue(g,t,key,formatter=v=>String(v)){
+  if(norm(g[key])===null||norm(t[key])===null){
+    return{cls:'unknown',text:'—',status:'unknown'};
+  }
+  const hit=same(g[key],t[key]);
+  return{
+    cls:hit?'good':'bad',
+    text:formatter(g[key]),
+    status:hit?'good':'bad'
+  };
+}
+function teamClue(g,t){
   const guessTeams=Array.isArray(g.teams)?g.teams:[];
   const targetTeams=Array.isArray(t.teams)?t.teams:[];
   const guessSet=new Set(guessTeams.map(norm));
@@ -140,7 +151,6 @@ function exactClue(g,t,key,formatter=v=>String(v))function teamClue(g,t){
   }
   return{cls:'bad',text:guessTeams.join(', '),status:'bad'};
 }
-}if(norm(g[key])===null||norm(t[key])===null)return{cls:'unknown',text:'—',status:'unknown'};const hit=same(g[key],t[key]);return{cls:hit?'good':'bad',text:formatter(g[key]),status:hit?'good':'bad'}}
 function clues(g,t){return[
  numericClue(g.year,t.year,2),
  exactClue(g,t,'universe'),
