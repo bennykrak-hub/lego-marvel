@@ -985,6 +985,8 @@ function showEnd(){
     els.answerImage.onerror=()=>els.answerImage.classList.remove('show');
   }
   const won=guesses.some(g=>g.id===answer.id);
+  els.end.classList.toggle('won',won);
+  els.end.classList.toggle('lost',!won);
   recordDailyResult();
   els.endTitle.textContent=won
     ?(mode==='daily'?'You’re a true LEGO Marvel expert!':'You found the mystery minifigure!')
