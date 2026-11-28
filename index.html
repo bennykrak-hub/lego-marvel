@@ -289,6 +289,7 @@ function renderSuggestions(){
 }
 function submit(){if(finished)return;if(!selected){const exact=figures.filter(f=>f.name.toLocaleLowerCase()===els.search.value.trim().toLocaleLowerCase()&&!guesses.some(g=>g.id===f.id));if(exact.length===1)selected=exact[0];else{showNotice('Choose the exact minifigure variant from the suggestion list.');renderSuggestions();return}}if(guesses.some(g=>g.id===selected.id)){showNotice('You already guessed that figure.');return}guesses.push(selected);selected=null;els.search.value='';els.guess.disabled=true;clearNotice();hideSuggestions();if(guesses[guesses.length-1].id===answer.id)finished=true;else if(guesses.length>=MAX)finished=true;renderDots();buildBoard();if(mode==='daily')saveDaily();if(finished)showEnd()}
 function showEnd(){
+  els.end.classList.add('show');
   if(mode==='daily'){
   els.date.textContent='DAILY COMPLETE · '+dailyDate;
 }
@@ -370,11 +371,23 @@ async function init(){
 }
 els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;renderSuggestions()});els.search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.min(activeSuggestion+1,suggestionsNow.length-1);renderSuggestions()}else if(e.key==='ArrowUp'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.max(activeSuggestion-1,0);renderSuggestions()}else if(e.key==='Enter'){e.preventDefault();if(els.suggestions.classList.contains('open')&&activeSuggestion>=0&&suggestionsNow[activeSuggestion])choose(suggestionsNow[activeSuggestion]);else submit()}else if(e.key==='Escape')hideSuggestions()});els.search.addEventListener('focus',()=>{if(els.search.value.trim())renderSuggestions()});document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSuggestions()});els.guess.addEventListener('click',submit);els.daily.addEventListener('click',()=>{els.search.disabled=false;setMode('daily')});els.practice.addEventListener('click',()=>{els.search.disabled=false;setMode('practice')});els.newPractice.addEventListener('click',newPractice);els.share.addEventListener('click',share);$('hintButton').addEventListener('click',()=>{
   if(hintUsed||finished||!answer)return;
+
   hintUsed=true;
-  const hint=answer.universe||answer.role;
-  $('hintText').textContent=hint
-    ?'Hint: The mystery figure is from '+hint+'.'
-    :'No extra information is available for this figure.';
+
+  const hints=[
+    ['Universe',answer.universe],
+    ['Role',answer.role],
+    ['Team',Array.isArray(answer.teams)&&answer.teams.length
+      ?answer.teams.join(', ')
+      :'No team affiliation listed']
+  ];
+  const available=hints.filter(h=>h[1]);
+  if(!available.length){
+    $('hintText').textContent='No additional hints available.';
+  }else{
+    const hint=available[Math.floor(Math.random()*available.length)];
+    $('hintText').textContent='💡 '+hint[0]+': '+hint[1];
+  }
   $('hintButton').disabled=true;
 });
 $('statsButton').addEventListener('click',()=>{
