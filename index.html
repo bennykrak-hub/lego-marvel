@@ -105,6 +105,16 @@ function recordDailyResult(){
   if(mode!=='daily')return;
   const stats=readStats();
   if(stats.lastPlayed===dailyDate)return;
+   stats.bestStreak=Math.max(
+    stats.bestStreak||0,
+    stats.currentStreak||0
+  );
+  try{
+    localStorage.setItem('mmm-stats',JSON.stringify(stats));
+  }catch(e){}
+  updateStatsDisplay();
+  return;
+}
   const won=guesses.some(g=>g.id===answer.id);
   stats.played++;
   if(won)stats.wins++;
