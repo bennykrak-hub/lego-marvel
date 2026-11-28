@@ -596,7 +596,17 @@ input:focus-visible{
   <section class="game-card">
 <div class="game-title"><h1>Guess the minifigure</h1><p>Choose a figure from the catalogue. Each guess reveals clues.</p></div>
 <div class="attempts" id="attemptDots" aria-label="Eight guesses"></div><div class="attempt-count" id="attemptCount">8 attempts remaining</div>
-<div class="search-wrap"><div class="search-row"><input id="figureSearch" type="text" autocomplete="off" placeholder="Search a minifigure…" aria-label="Search minifigures"><button class="primary" id="guessButton" type="button" disabled>Guess</button></div><div class="suggestions" id="suggestions" role="listbox"></div></div>
+<div class="search-wrap"><div class="search-row"><input
+  id="figureSearch"
+  type="text"
+  autocomplete="off"
+  placeholder="Search a minifigure…"
+  aria-label="Search minifigures"
+  role="combobox"
+  aria-autocomplete="list"
+  aria-controls="suggestions"
+  aria-expanded="false"
+><button class="primary" id="guessButton" type="button" disabled>Guess</button></div><div class="suggestions" id="suggestions" role="listbox"></div></div>
 <div class="search-hint">Type a name and select the exact variant from the list. Guessed figures are removed.</div>
  <div class="notice" id="notice" role="status"></div>
     <div style="text-align:center;margin-top:12px">
@@ -731,7 +741,8 @@ els.end.classList.toggle('lost',!won);
   updateStatsDisplay();
 }
 function setMode(next){mode=next;els.daily.classList.toggle('active',mode==='daily');els.practice.classList.toggle('active',mode==='practice');els.date.textContent=mode==='daily'?'DAILY · '+dailyDate+' UTC':'PRACTICE ROUND';els.newPractice.style.display=mode==='practice'?'inline-block':'none';resetView();if(mode==='daily'){answer=dailyTarget();loadDaily();renderDots();buildBoard();if(finished)showEnd()}else{answer=figures[Math.floor(Math.random()*figures.length)];}}
-function hideSuggestions(){els.suggestions.classList.remove('open');els.suggestions.replaceChildren();suggestionsNow=[];activeSuggestion=-1}
+function hideSuggestions(){els.suggestions.classList.remove('open');els.suggestions.replaceChildren();suggestionsNow=[];activeSuggestion=-1} els.search.setAttribute('aria-expanded','false');
+}
 function choose(f){selected=f;els.search.value=f.name+(f.year?' · '+f.year:'');els.guess.disabled=false;hideSuggestions();clearNotice()}
 function searchMatches(q){const low=q.trim().toLocaleLowerCase();if(!low)return[];const already=new Set(guesses.map(g=>g.id));return figures.filter(f=>!already.has(f.id)&&f.name.toLocaleLowerCase().includes(low)).sort((a,b)=>{const aa=a.name.toLocaleLowerCase().startsWith(low)?0:1,bb=b.name.toLocaleLowerCase().startsWith(low)?0:1;return aa-bb||b.year-a.year||a.name.localeCompare(b.name)}).slice(0,12)}
 function renderSuggestions(){
@@ -743,7 +754,6 @@ function renderSuggestions(){
     hideSuggestions();
     return;
   }
-
   suggestionsNow=searchMatches(q);
   els.suggestions.replaceChildren();
 
@@ -757,7 +767,7 @@ function renderSuggestions(){
       const b=document.createElement('button');
       b.type='button';
       b.className='suggestion'+(i===activeSuggestion?' active':'');
-      b.setAttribute('role','option');
+      b.setAttribute('role','option');b.setAttribute('aria-selected',i===activeSuggestion?'true':'false');
       const info=document.createElement('span');
       info.className='suggestion-info';
       const name=document.createElement('span');
@@ -786,7 +796,7 @@ function renderSuggestions(){
       els.suggestions.appendChild(b);
     });
   }
-  els.suggestions.classList.add('open');
+  els.suggestions.classList.add('aria-expanded','true');
 }
 function submit(){if(finished)return;if(!selected){const exact=figures.filter(f=>f.name.toLocaleLowerCase()===els.search.value.trim().toLocaleLowerCase()&&!guesses.some(g=>g.id===f.id));if(exact.length===1)selected=exact[0];else{showNotice('Choose the exact minifigure variant from the suggestion list.');renderSuggestions();return}}if(guesses.some(g=>g.id===selected.id)){showNotice('You already guessed that figure.');return}guesses.push(selected);selected=null;els.search.value='';els.guess.disabled=true;clearNotice();hideSuggestions();if(guesses[guesses.length-1].id===answer.id)finished=true;else if(guesses.length>=MAX)finished=true;renderDots();buildBoard();if(mode==='daily')saveDaily();if(finished)showEnd()}
 function showEnd(){
