@@ -475,6 +475,44 @@ input:focus-visible{
   from{opacity:0;transform:scale(.7) rotate(-5deg)}
   to{opacity:1;transform:scale(1) rotate(0)}
 }
+  /* HINT SYSTEM POLISH */
+#hintText{
+  max-width:500px;
+  margin:12px auto 0;
+  padding:10px 14px;
+  border:1px solid #d7a92e;
+  border-radius:9px;
+  background:linear-gradient(145deg,#443719,#292313);
+  color:#ffe28a !important;
+  font-weight:750;
+  line-height:1.5;
+}
+#hintText:empty{
+  display:none;
+}
+#hintButton:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+  /* SEARCH SUGGESTION POLISH */
+.suggestion{
+  transition:background .15s ease;
+  min-height:58px;
+}
+.suggestion:hover,
+.suggestion.active{
+  background:linear-gradient(90deg,#49252d,#303b50);
+  box-shadow:inset 4px 0 #e62429;
+}
+.suggestion-info span{
+  font-weight:800;
+}
+.suggestions{
+  border:2px solid #596579;
+}
+.suggestion-image-placeholder{
+  border-color:#d7a92e;
+}
 </style>
 </head>
 <body>
@@ -796,9 +834,10 @@ async function init(){
   }
 }
 els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;renderSuggestions()});els.search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.min(activeSuggestion+1,suggestionsNow.length-1);renderSuggestions()}else if(e.key==='ArrowUp'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.max(activeSuggestion-1,0);renderSuggestions()}else if(e.key==='Enter'){e.preventDefault();if(els.suggestions.classList.contains('open')&&activeSuggestion>=0&&suggestionsNow[activeSuggestion])choose(suggestionsNow[activeSuggestion]);else submit()}else if(e.key==='Escape')hideSuggestions()});els.search.addEventListener('focus',()=>{if(els.search.value.trim())renderSuggestions()});document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSuggestions()});els.guess.addEventListener('click',submit);els.daily.addEventListener('click',()=>{els.search.disabled=false;setMode('daily')});els.practice.addEventListener('click',()=>{els.search.disabled=false;setMode('practice')});els.newPractice.addEventListener('click',newPractice);els.share.addEventListener('click',share);$('hintButton').addEventListener('click',()=>{
-  if(hintUsed||finished||!answer)return
-}
+  if(hintUsed||finished||!answer)return;
+
   hintUsed=true;
+
   const hints=[
     ['Universe',answer.universe],
     ['Role',answer.role],
@@ -806,13 +845,16 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
       ?answer.teams.join(', ')
       :'No team affiliation listed']
   ];
+
   const available=hints.filter(h=>h[1]);
+
   if(!available.length){
     $('hintText').textContent='No additional hints available.';
   }else{
     const hint=available[Math.floor(Math.random()*available.length)];
     $('hintText').textContent='💡 '+hint[0]+': '+hint[1];
   }
+
   $('hintButton').disabled=true;
 });
 $('statsButton').addEventListener('click',()=>{
