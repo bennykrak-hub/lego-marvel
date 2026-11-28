@@ -104,6 +104,7 @@ function recordDailyResult(){
   const stats=readStats();
   if(stats.lastPlayed===dailyDate)return;
   const won=guesses.some(g=>g.id===answer.id);
+  recordDailyResult();
   stats.played++;
   if(won)stats.wins++;
   const yesterday=new Date(dailyDate+'T00:00:00Z');
