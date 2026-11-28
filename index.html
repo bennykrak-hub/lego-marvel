@@ -413,11 +413,11 @@ input:focus-visible{
   .end-panel.show{
     animation:none;
   }
-  .tile{
+
+  .tile,
+  .answer-image{
     transition:none;
-    .answer-image{
-  animation:none;
-    }
+    animation:none;
   }
 }
  /* CHARACTER REVEAL UPGRADE */
@@ -689,7 +689,13 @@ function buildBoard(){const heads=['Your guess','Year','Universe','Role','Leg pr
 function renderDots(){els.dots.replaceChildren();for(let i=0;i<MAX;i++){const d=document.createElement('span');d.className='attempt-dot'+(i<guesses.length?' used':'');if(finished&&guesses.some(g=>g.id===answer.id))d.className='attempt-dot'+(i<guesses.length?' won':'');els.dots.appendChild(d)}els.count.textContent=`${MAX-guesses.length} ${MAX-guesses.length===1?'attempt':'attempts'} remaining`}
 function resetView(){guesses=[];finished=false;hintUsed=false;
 $('hintText').textContent='';
-$('hintButton').disabled=false;selected=null;activeSuggestion=-1;els.search.value='';els.guess.disabled=true;els.end.classList.remove('show');els.answerImage.classList.remove('show');els.answerImage.removeAttribute('src');els.newPractice.style.display='none';clearNotice();renderDots();buildBoard();hideSuggestions()}
+$('hintButton').disabled=false;selected=null;activeSuggestion=-1;els.search.value='';els.guess.disabled=true;els.end.classList.remove('show');els.answerImage.classList.remove('show');els.answerImage.removeAttribute('src');els.newPractice.style.display='none';clearNotice();renderDots();buildBoard();function hideSuggestions(){
+  els.suggestions.classList.remove('open');
+  els.suggestions.replaceChildren();
+  suggestionsNow=[];
+  activeSuggestion=-1;
+  els.search.setAttribute('aria-expanded','false');
+}
 function storageKey(){return 'mmm-daily-'+dailyDate}
 function saveDaily(){if(mode!=='daily')return;try{localStorage.setItem(storageKey(),JSON.stringify({guesses:guesses.map(g=>g.id),finished}))}catch(e){}}
 function loadDaily(){try{const data=JSON.parse(localStorage.getItem(storageKey())||'null');if(data&&Array.isArray(data.guesses)){guesses=data.guesses.map(id=>figures.find(f=>f.id===id)).filter(Boolean).slice(0,MAX);finished=!!data.finished}}catch(e){}}
@@ -796,7 +802,8 @@ function renderSuggestions(){
       els.suggestions.appendChild(b);
     });
   }
-  els.suggestions.classList.add('aria-expanded','true');
+  els.suggestions.classList.add('open');
+els.search.setAttribute('aria-expanded','true');
 }
 function submit(){if(finished)return;if(!selected){const exact=figures.filter(f=>f.name.toLocaleLowerCase()===els.search.value.trim().toLocaleLowerCase()&&!guesses.some(g=>g.id===f.id));if(exact.length===1)selected=exact[0];else{showNotice('Choose the exact minifigure variant from the suggestion list.');renderSuggestions();return}}if(guesses.some(g=>g.id===selected.id)){showNotice('You already guessed that figure.');return}guesses.push(selected);selected=null;els.search.value='';els.guess.disabled=true;clearNotice();hideSuggestions();if(guesses[guesses.length-1].id===answer.id)finished=true;else if(guesses.length>=MAX)finished=true;renderDots();buildBoard();if(mode==='daily')saveDaily();if(finished)showEnd()}
 function showEnd(){
