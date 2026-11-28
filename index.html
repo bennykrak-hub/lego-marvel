@@ -131,6 +131,11 @@ main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;j
   border-radius:5px;
   box-shadow:0 2px 0 #650910;
 }.tile{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 5px;border-radius:7px;background:var(--tile);font-size:12px;font-weight:700;overflow-wrap:anywhere}.tile.guess-name{justify-content:flex-start;text-align:left;padding-left:8px;font-size:12px;gap:7px}.figure-thumb{width:34px;height:42px;object-fit:contain;background:#fff;border-radius:5px;flex:0 0 auto}.figure-name{display:block;min-width:0;text-align:left}.answer-image{display:none;width:76px;height:90px;object-fit:contain;background:#fff;border-radius:8px;margin:0 auto 10px}.answer-image.show{display:block}.tile.good{background:var(--green);color:#fff}.tile.partial{background:var(--yellow);color:#fff}.tile.bad{background:#6a3036;color:#fff}.tile.unknown{background:#303641;color:#b8bfca}.tile .arrow{font-size:14px;margin-left:4px}
+  .answer-image.show{
+  display:block;
+  margin:12px auto 16px;
+  transform-origin:center;
+}
 .end-panel{display:none;margin:15px 0 0;padding:13px;border:1px solid var(--border);border-radius:11px;background:#15181e;text-align:center}.end-panel.show{display:block}.end-panel h2{font-size:17px;margin:0 0 4px}.end-panel p{margin:0 0 12px;color:var(--muted);font-size:13px}.answer-details{
   margin:10px auto 14px !important;
   padding:10px;
@@ -392,11 +397,37 @@ main{
   border:2px solid #e62429;
   box-shadow:0 0 25px #e6242930;
 }
-.end-panel.h2{
+  .end-panel p{
+  line-height:1.6;
+  font-size:15px;
+}
+.end-panel.won .answer-image{
+  border-color:#35bd72;
+  box-shadow:0 0 24px #35bd7270;
+}
+.end-panel.lost .answer-image{
+  border-color:#e62429;
+  box-shadow:0 0 24px #e6242960;
+}
+.end-panel h2{
   font-size:clamp(19px,3vw,25px);
   font-weight:950;
   text-transform:uppercase;
   letter-spacing:.03em;
+}
+  .end-panel.won{
+  background:
+    radial-gradient(ellipse at top,#17452f 0%,transparent 75%),
+    #171d29;
+}
+.end-panel.lost{
+  background:
+    radial-gradient(ellipse at top,#501e27 0%,transparent 75%),
+    #171d29;
+}
+.end-panel.won h2,
+.end-panel.lost h2{
+  text-shadow:0 2px 12px currentColor;
 }
 .end-panel.won h2{color:#65e69a}
 .end-panel.lost h2{color:#ff686d}
