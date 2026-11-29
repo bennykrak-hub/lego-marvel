@@ -125,23 +125,54 @@ def main():
         try: year=int(row.get("year") or 0)
         except ValueError: year=0
         if base and year: set_year[base]=min(set_year.get(base,year),year)
-    inventory_to_set={}
-    figure_inventory_ids=defaultdict(list)
-    for row in read_gz_rows(DATA_DIR/"inventories.csv.gz"):
-        iid=row.get("id"); setnum=row.get("set_num","")
+       inventory_to_set = {}
+    figure_inventory_ids = defaultdict(set)
+
+    for row in read_gz_rows(DATA_DIR / "inventories.csv.gz"):
+        iid = row.get("id")
+        setnum = row.get("set_num", "")
+
         if iid and setnum:
-            inventory_to_set[iid]=setnum
-            if setnum in ids: figure_inventory_ids[setnum].append(iid)
-   appearances=defaultdict(set)
-for row in read_gz_rows(DATA_DIR/"inventory_minifigs.csv.gz"):
-    fig=row.get("fig_num")
-    iid=row.get("inventory_id")
-    if fig in ids and iid in inventory_to_set:
-        # Connect this minifigure to its actual inventory.
-        figure_inventory_ids[fig].append(iid)
-        setnum=inventory_to_set[iid].split("-")[0]
-        if setnum in set_year:
-            appearances[fig].add(setnum)
+            inventory_to_set[iid] = setnum
+
+    appearances = defaultdict(set)
+
+    for row in read_gz_rows(DATA_DIR / "inventory_minifigs.csv.gz"):
+        fig = row.get("fig_num")
+        iid = row.get("inventory_id")
+
+        if fig in ids and iid in inventory_to_set:
+            figure_inventory_ids[fig].add(iid)
+
+            setnum = inventory_to_set[iid].split("-")[0]
+
+            if setnum in set_year:
+                appearances[fig].add(setnum)
+
+    figure_inv_to_fig = {
+        iid: fig
+        for fig, iids in figure_inventory_ids.items()
+        for iid in iids
+    }
+
+    figure_parts = defaultdict(set)
+    invparts_path = DATA_DIR / "inventory_parts.csv.gz"
+
+    with gzip.open(
+        invparts_path,
+        "rt",
+        encoding="utf-8-sig",
+        newline=""
+    ) as f:
+        reader = csv.DictReader(f)
+
+        for row in reader:
+            fig = figure_inv_to_fig.get(row.get("inventory_id"))
+
+            if fig:
+                figure_parts[fig].add(
+                    row.get("part_num", "").lower()
+                )
     # Build a part-number set for each catalogue figure. inventory_parts is
     # streamed in chunks to avoid loading the whole global file into memory.
     figure_inv_to_fig={iid:fig for fig,iids in figure_inventory_ids.items() for iid in iids}
