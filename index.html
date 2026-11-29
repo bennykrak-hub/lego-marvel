@@ -638,15 +638,11 @@ input:focus-visible{
 const MAX=8, DATA_URL='./figures.json';
 const $=id=>document.getElementById(id);
 const els={search:$('figureSearch'),guess:$('guessButton'),suggestions:$('suggestions'),board:$('board'),dots:$('attemptDots'),count:$('attemptCount'),notice:$('notice'),end:$('endPanel'),answerImage:$('answerImage'),endTitle:$('endTitle'),endText:$('endText'),share:$('shareButton'),newPractice:$('newPracticeButton'),daily:$('dailyMode'),practice:$('practiceMode'),date:$('puzzleDate'),pool:$('poolCount'),dataNote:$('dataNote')};
-let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate=localDate();function utcDate(){
+let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate='';();function utcDate(){
   return new Date().toISOString().slice(0,10);
 }
-function localDate(){
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  function utcDate(){
+  return new Date().toISOString().slice(0,10);
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function dailyTarget(){
@@ -694,9 +690,21 @@ function exactClue(g,t,key,formatter=v=>String(v)){
 function teamClue(g,t){
   const guessTeams=Array.isArray(g.teams)?g.teams:[];
   const targetTeams=Array.isArray(t.teams)?t.teams:[];
-  const guessSet=new Set(guessTeams.map(norm));
-  const targetSet=new Set(targetTeams.map(norm));
-  const shared=[...guessSet].filter(team=>targetSet.has(team));
+const normalizeTeam=team=>
+  String(team).trim().toLocaleLowerCase();
+const guessSet=new Set(
+  guessTeams
+    .map(normalizeTeam)
+    .filter(Boolean)
+);
+const targetSet=new Set(
+  targetTeams
+    .map(normalizeTeam)
+    .filter(Boolean)
+);
+const shared=[...guessSet].filter(
+  team=>targetSet.has(team)
+);
   const exact=guessSet.size===targetSet.size&&shared.length===targetSet.size;
   if(exact){
     return{
@@ -772,7 +780,6 @@ function readStats(){
     const raw=JSON.parse(
       localStorage.getItem('mmm-stats')||'null'
     );
-
     if(!raw||typeof raw!=='object'||Array.isArray(raw)){
       return defaults;
     }
@@ -780,15 +787,27 @@ function readStats(){
       Number.isFinite(Number(v))&&Number(v)>=0
         ?Math.floor(Number(v))
         :0;
-    return {
-      played:numberOrZero(raw.played),
-      wins:numberOrZero(raw.wins),
-      currentStreak:numberOrZero(raw.currentStreak),
-      bestStreak:numberOrZero(raw.bestStreak),
-      lastPlayed:typeof raw.lastPlayed==='string'
-        ?raw.lastPlayed
-        :''
-    };
+    const played=numberOrZero(raw.played);
+const wins=Math.min(
+  numberOrZero(raw.wins),
+  played
+);
+const currentStreak=numberOrZero(
+  raw.currentStreak
+);
+const bestStreak=Math.max(
+  numberOrZero(raw.bestStreak),
+  currentStreak
+);
+return {
+  played,
+  wins,
+  currentStreak,
+  bestStreak,
+  lastPlayed:typeof raw.lastPlayed==='string'
+    ?raw.lastPlayed
+    :''
+};
   }catch(e){
     return defaults;
   }
@@ -837,6 +856,9 @@ function hideSuggestions(){
   suggestionsNow=[];
   activeSuggestion=-1;
   els.search.setAttribute('aria-expanded','false');
+  els.search.removeAttribute(
+  'aria-activedescendant'
+);
 }
 function choose(f){selected=f;els.search.value=f.name+(f.year?' · '+f.year:'');els.guess.disabled=false;hideSuggestions();clearNotice()}
 function searchMatches(q){const low=q.trim().toLocaleLowerCase();if(!low)return[];const already=new Set(guesses.map(g=>g.id));return figures.filter(f=>!already.has(f.id)&&f.name.toLocaleLowerCase().includes(low)).sort((a,b)=>{const aa=a.name.toLocaleLowerCase().startsWith(low)?0:1,bb=b.name.toLocaleLowerCase().startsWith(low)?0:1;return aa-bb||b.year-a.year||a.name.localeCompare(b.name)}).slice(0,12)}
@@ -861,6 +883,7 @@ function renderSuggestions(){
     suggestionsNow.forEach((f,i)=>{
       const b=document.createElement('button');
       b.type='button';
+      b.id='figure-option-'+i;
       b.className='suggestion'+(i===activeSuggestion?' active':'');
       b.setAttribute('role','option');b.setAttribute('aria-selected',i===activeSuggestion?'true':'false');
       const info=document.createElement('span');
@@ -890,9 +913,23 @@ function renderSuggestions(){
       b.addEventListener('click',()=>choose(f));
       els.suggestions.appendChild(b);
     });
-  }
-  els.suggestions.classList.add('open');
-els.search.setAttribute('aria-expanded','true');
+ els.suggestions.classList.add('open');
+els.search.setAttribute(
+  'aria-expanded',
+  'true'
+);
+if(
+  activeSuggestion>=0 &&
+  suggestionsNow[activeSuggestion]
+){
+  els.search.setAttribute(
+    'aria-activedescendant',
+    'figure-option-'+activeSuggestion
+  );
+}else{
+  els.search.removeAttribute(
+    'aria-activedescendant'
+  );
 }
 function submit(){if(finished)return;if(!selected){const exact=figures.filter(f=>f.name.toLocaleLowerCase()===els.search.value.trim().toLocaleLowerCase()&&!guesses.some(g=>g.id===f.id));if(exact.length===1)selected=exact[0];else{showNotice('Choose the exact minifigure variant from the suggestion list.');renderSuggestions();return}}if(guesses.some(g=>g.id===selected.id)){showNotice('You already guessed that figure.');return}guesses.push(selected);selected=null;els.search.value='';els.guess.disabled=true;clearNotice();hideSuggestions();if(guesses[guesses.length-1].id===answer.id)finished=true;else if(guesses.length>=MAX)finished=true;renderDots();buildBoard();if(mode==='daily')saveDaily();if(finished)showEnd()}
 function showEnd(){
@@ -941,7 +978,6 @@ function shareText(){const won=guesses.some(g=>g.id===answer.id);let s=`Marvel M
 async function share(){const txt=shareText();try{if(navigator.share)await navigator.share({text:txt});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);showNotice('Result copied to clipboard!')}else{window.prompt('Copy your result:',txt)}}catch(e){if(e.name!=='AbortError')showNotice('Could not share automatically. You can copy the result from the prompt.')}}
 function newPractice(){
   setMode('practice');
-  answer=figures[Math.floor(Math.random()*figures.length)];
   els.search.disabled=false;
   els.search.focus();
 }
@@ -956,7 +992,78 @@ async function init(){
     if(!Array.isArray(data)){
       throw new Error('Catalogue data is not in the expected format');
     }
-    figures=data.filter(f=>f&&f.name&&f.id);
+    function isValidFigure(f){
+  if(!f || typeof f!=='object' || Array.isArray(f)){
+    return false;
+  }
+  const validId=
+    typeof f.id==='string' &&
+    f.id.trim().length>0;
+  const validName=
+    typeof f.name==='string' &&
+    f.name.trim().length>0;
+  const validYear=
+    Number.isInteger(f.year) &&
+    f.year>=1900 &&
+    f.year<=2100;
+  const validUniverse=
+    typeof f.universe==='string' &&
+    f.universe.trim().length>0;
+  const validRole=
+    typeof f.role==='string' &&
+    f.role.trim().length>0;
+  const validLegs=
+    f.legs==='Yes' ||
+    f.legs==='No';
+  const validSets=
+    Number.isInteger(f.sets) &&
+    f.sets>=0;
+  const validTeams=
+    Array.isArray(f.teams) &&
+    f.teams.every(team=>
+      typeof team==='string' &&
+      team.trim().length>0
+    );
+  const validImage=
+    f.image===undefined ||
+    f.image===null ||
+    f.image==='' ||
+    typeof f.image==='string';
+  return validId &&
+    validName &&
+    validYear &&
+    validUniverse &&
+    validRole &&
+    validLegs &&
+    validSets &&
+    validTeams &&
+    validImage;
+}
+   const invalidFigures=data.filter(
+  f=>!isValidFigure(f)
+);
+
+figures=data.filter(isValidFigure);
+if(invalidFigures.length){
+  console.warn(
+    'Invalid minifigure catalogue entries:',
+    invalidFigures
+  );
+}
+    const ids=new Set();
+const duplicateIds=[];
+for(const figure of figures){
+  if(ids.has(figure.id)){
+    duplicateIds.push(figure.id);
+  }
+  ids.add(figure.id);
+}
+if(duplicateIds.length){
+  console.error(
+    'Duplicate minifigure IDs:',
+    duplicateIds
+  );
+}
     if(!figures.length){
       throw new Error('No valid minifigures found');
     }
@@ -991,8 +1098,13 @@ async function init(){
 }
 els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;renderSuggestions()});els.search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.min(activeSuggestion+1,suggestionsNow.length-1);renderSuggestions()}else if(e.key==='ArrowUp'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.max(activeSuggestion-1,0);renderSuggestions()}else if(e.key==='Enter'){e.preventDefault();if(els.suggestions.classList.contains('open')&&activeSuggestion>=0&&suggestionsNow[activeSuggestion])choose(suggestionsNow[activeSuggestion]);else submit()}else if(e.key==='Escape')hideSuggestions()});els.search.addEventListener('focus',()=>{if(els.search.value.trim())renderSuggestions()});document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSuggestions()});els.guess.addEventListener('click',submit);els.daily.addEventListener('click',()=>{els.search.disabled=false;setMode('daily')});els.practice.addEventListener('click',()=>{els.search.disabled=false;setMode('practice')});els.newPractice.addEventListener('click',newPractice);els.share.addEventListener('click',share);$('hintButton').addEventListener('click',()=>{
   if(hintUsed||finished||!answer)return;
-
   hintUsed=true;
+// Calculate and display the hint first.
+$('hintText').textContent = hint;
+// Then save the completed state.
+if (mode === 'daily') {
+  saveDaily();
+}
   const hints=[
     ['Universe',answer.universe],
     ['Role',answer.role],
@@ -1000,16 +1112,13 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
       ?answer.teams.join(', ')
       :'No team affiliation listed']
   ];
-
   const available=hints.filter(h=>h[1]);
-
   if(!available.length){
     $('hintText').textContent='No additional hints available.';
   }else{
     const hint=available[Math.floor(Math.random()*available.length)];
     $('hintText').textContent='💡 '+hint[0]+': '+hint[1];
   }
-
   $('hintButton').disabled=true;
   if(mode==='daily')saveDaily();
 });
