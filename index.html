@@ -918,19 +918,19 @@ els.search.setAttribute(
   'aria-expanded',
   'true'
 );
-  {
-if(
-  activeSuggestion>=0 &&
-  suggestionsNow[activeSuggestion]
-)
-  els.search.setAttribute(
-    'aria-activedescendant',
-    'figure-option-'+activeSuggestion
-  );
-}else{
-  els.search.removeAttribute(
-    'aria-activedescendant'
-  );
+  if(
+    activeSuggestion>=0 &&
+    suggestionsNow[activeSuggestion]
+  ){
+    els.search.setAttribute(
+      'aria-activedescendant',
+      'figure-option-'+activeSuggestion
+    );
+  }else{
+    els.search.removeAttribute(
+      'aria-activedescendant'
+    );
+  }
 }
 function submit(){if(finished)return;if(!selected){const exact=figures.filter(f=>f.name.toLocaleLowerCase()===els.search.value.trim().toLocaleLowerCase()&&!guesses.some(g=>g.id===f.id));if(exact.length===1)selected=exact[0];else{showNotice('Choose the exact minifigure variant from the suggestion list.');renderSuggestions();return}}if(guesses.some(g=>g.id===selected.id)){showNotice('You already guessed that figure.');return}guesses.push(selected);selected=null;els.search.value='';els.guess.disabled=true;clearNotice();hideSuggestions();if(guesses[guesses.length-1].id===answer.id)finished=true;else if(guesses.length>=MAX)finished=true;renderDots();buildBoard();if(mode==='daily')saveDaily();if(finished)showEnd()}
 function showEnd(){
