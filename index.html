@@ -726,7 +726,42 @@ $('hintButton').disabled=false;selected=null;activeSuggestion=-1;els.search.valu
 renderDots();
 buildBoard();
 }
-function storageKey(){return 'mmm-daily-'+dailyDate}
+function storageKey(){
+  return 'mmm-daily-'+dailyDate;
+}
+function saveDaily(){
+  if(mode!=='daily')return;
+  try{
+    localStorage.setItem(
+      storageKey(),
+      JSON.stringify({
+        guesses:guesses.map(g=>g.id),
+        finished,
+        hintUsed
+      })
+    );
+  }catch(e){
+    // Storage may be unavailable.
+  }
+}
+function loadDaily(){
+  try{
+    const data=JSON.parse(
+      localStorage.getItem(storageKey())||'null'
+    );
+    if(data&&Array.isArray(data.guesses)){
+      guesses=data.guesses
+        .map(id=>figures.find(
+          f=>String(f.id)===String(id)
+        ))
+        .filter(Boolean)
+        .slice(0,MAX);
+      finished=!!data.finished;
+      hintUsed=!!data.hintUsed;
+      $('hintButton').disabled=hintUsed||finished;
+    }
+  }catch(e){}
+}
 function saveDaily(){if(mode!=='daily')return;try{localStorage.setItem(storageKey(),JSON.stringify({guesses:guesses.map(g=>g.id),finished}))}catch(e){}}
 function loadDaily(){try{const data=JSON.parse(localStorage.getItem(storageKey())||'null');if(data&&Array.isArray(data.guesses)){guesses=data.guesses.map(id=>figures.find(f=>f.id===id)).filter(Boolean).slice(0,MAX);finished=!!data.finished}}catch(e){}}
 
@@ -939,7 +974,7 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
   if(hintUsed||finished||!answer)return;
 
   hintUsed=true;
-
+if(mode==='daily')saveDaily();
   const hints=[
     ['Universe',answer.universe],
     ['Role',answer.role],
