@@ -1464,6 +1464,7 @@
     "teams": [
       "Masters of the Mystic Arts"
     ]
+  },
   {
     "id": "fig-005456",
     "name": "Doctor Strange with Red Cape and Collar",
@@ -1768,6 +1769,7 @@
     "teams": [
       "Sinister Six"
     ]
+  },
   {
     "id": "fig-005006",
     "name": "Electro with Trans-Medium Blue Head and Arms",
@@ -2826,6 +2828,7 @@
     "teams": [
       "HYDRA"
     ]
+  },
   {
     "id": "fig-005579",
     "name": "Hydro-Man",
@@ -2945,6 +2948,7 @@
     "teams": [
       "Iron Legion"
     ]
+  },
   {
     "id": "fig-005068",
     "name": "Iron Legion, Trans-Orange Head",
@@ -3113,6 +3117,7 @@
     "teams": [
       "Avengers"
     ]
+  },
   {
     "id": "fig-005460",
     "name": "Iron Man Mark 41 Armor / Bones Armor",
@@ -3320,6 +3325,7 @@
     "teams": [
       "Avengers"
     ]
+  },
   {
     "id": "fig-005463",
     "name": "Iron Man Mark 5 Armor",
@@ -3371,6 +3377,7 @@
     "teams": [
       "Avengers"
     ]
+  },
   {
     "id": "fig-004592",
     "name": "Iron Man Mark 7 Armor, No Red Panels",
@@ -3447,6 +3454,7 @@
     "teams": [
       "Avengers"
     ]
+  },
   {
     "id": "fig-014185",
     "name": "Iron Man, Pearl Gold Arms, Round Arc Reactor, Full Helmet",
@@ -3459,6 +3467,7 @@
     "teams": [
       "Avengers"
     ]
+  },
   {
     "id": "fig-015921",
     "name": "Iron Man, Pearl Gold Arms, Round Arc Reactor, Helmet and Visor",
@@ -3468,19 +3477,6 @@
     "legs": "Yes",
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-015921.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-014826",
-    "name": "Iron Man (Spidey & His Amazing Friends)",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014826.jpg",
     "teams": [
       "Avengers"
     ]
@@ -3536,6 +3532,7 @@
     "teams": [
       "Avengers"
     ]
+  },
   {
     "id": "fig-016229",
     "name": "Iron Patriot MK1, Grey Neckbracket",
@@ -3600,6 +3597,7 @@
     "teams": [
       "Spider-Friends"
     ]
+  },
   {
     "id": "fig-005458",
     "name": "Iron Spider-Man, Printed Legs",
@@ -4530,6 +4528,7 @@
     "teams": [
       "S.H.I.E.L.D."
     ]
+  },
   {
     "id": "fig-005238",
     "name": "Nick Fury in Long Leather Coat",
