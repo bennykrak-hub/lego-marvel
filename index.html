@@ -638,7 +638,7 @@ input:focus-visible{
 const MAX=8, DATA_URL='./figures.json';
 const $=id=>document.getElementById(id);
 const els={search:$('figureSearch'),guess:$('guessButton'),suggestions:$('suggestions'),board:$('board'),dots:$('attemptDots'),count:$('attemptCount'),notice:$('notice'),end:$('endPanel'),answerImage:$('answerImage'),endTitle:$('endTitle'),endText:$('endText'),share:$('shareButton'),newPractice:$('newPracticeButton'),daily:$('dailyMode'),practice:$('practiceMode'),date:$('puzzleDate'),pool:$('poolCount'),dataNote:$('dataNote')};
-let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate='';();function utcDate(){
+let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate='';
   return new Date().toISOString().slice(0,10);
 }
   function utcDate(){
@@ -913,11 +913,13 @@ function renderSuggestions(){
       b.addEventListener('click',()=>choose(f));
       els.suggestions.appendChild(b);
     });
+    }
  els.suggestions.classList.add('open');
 els.search.setAttribute(
   'aria-expanded',
   'true'
 );
+}
 if(
   activeSuggestion>=0 &&
   suggestionsNow[activeSuggestion]
@@ -1097,30 +1099,44 @@ if(duplicateIds.length){
   }
 }
 els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;renderSuggestions()});els.search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.min(activeSuggestion+1,suggestionsNow.length-1);renderSuggestions()}else if(e.key==='ArrowUp'&&suggestionsNow.length){e.preventDefault();activeSuggestion=Math.max(activeSuggestion-1,0);renderSuggestions()}else if(e.key==='Enter'){e.preventDefault();if(els.suggestions.classList.contains('open')&&activeSuggestion>=0&&suggestionsNow[activeSuggestion])choose(suggestionsNow[activeSuggestion]);else submit()}else if(e.key==='Escape')hideSuggestions()});els.search.addEventListener('focus',()=>{if(els.search.value.trim())renderSuggestions()});document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSuggestions()});els.guess.addEventListener('click',submit);els.daily.addEventListener('click',()=>{els.search.disabled=false;setMode('daily')});els.practice.addEventListener('click',()=>{els.search.disabled=false;setMode('practice')});els.newPractice.addEventListener('click',newPractice);els.share.addEventListener('click',share);$('hintButton').addEventListener('click',()=>{
-  if(hintUsed||finished||!answer)return;
-  hintUsed=true;
-// Calculate and display the hint first.
-$('hintText').textContent = hint;
-// Then save the completed state.
-if (mode === 'daily') {
-  saveDaily();
-}
+  if(hintUsed || finished || !answer){
+    return;
+  }
+
   const hints=[
     ['Universe',answer.universe],
     ['Role',answer.role],
-    ['Team',Array.isArray(answer.teams)&&answer.teams.length
-      ?answer.teams.join(', ')
-      :'No team affiliation listed']
+    [
+      'Team',
+      Array.isArray(answer.teams) && answer.teams.length
+        ? answer.teams.join(', ')
+        : 'No team affiliation listed'
+    ]
   ];
-  const available=hints.filter(h=>h[1]);
-  if(!available.length){
-    $('hintText').textContent='No additional hints available.';
-  }else{
-    const hint=available[Math.floor(Math.random()*available.length)];
-    $('hintText').textContent='💡 '+hint[0]+': '+hint[1];
+
+  const available=hints.filter(
+    h=>h[1]!==null &&
+       h[1]!==undefined &&
+       h[1]!==''
+  );
+
+  let hintText='No additional hints available.';
+
+  if(available.length){
+    const hint=available[
+      Math.floor(Math.random()*available.length)
+    ];
+
+    hintText='💡 '+hint[0]+': '+hint[1];
   }
+
+  hintUsed=true;
+  $('hintText').textContent=hintText;
   $('hintButton').disabled=true;
-  if(mode==='daily')saveDaily();
+
+  if(mode==='daily'){
+    saveDaily();
+  }
 });
 $('statsButton').addEventListener('click',()=>{
   updateStatsDisplay();
