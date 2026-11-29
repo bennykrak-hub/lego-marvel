@@ -639,8 +639,7 @@ const MAX=8, DATA_URL='./figures.json';
 const $=id=>document.getElementById(id);
 const els={search:$('figureSearch'),guess:$('guessButton'),suggestions:$('suggestions'),board:$('board'),dots:$('attemptDots'),count:$('attemptCount'),notice:$('notice'),end:$('endPanel'),answerImage:$('answerImage'),endTitle:$('endTitle'),endText:$('endText'),share:$('shareButton'),newPractice:$('newPracticeButton'),daily:$('dailyMode'),practice:$('practiceMode'),date:$('puzzleDate'),pool:$('poolCount'),dataNote:$('dataNote')};
 let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate='';
-  return new Date().toISOString().slice(0,10);
-}
+ 
   function utcDate(){
   return new Date().toISOString().slice(0,10);
 }
@@ -919,11 +918,11 @@ els.search.setAttribute(
   'aria-expanded',
   'true'
 );
-}
+  {
 if(
   activeSuggestion>=0 &&
   suggestionsNow[activeSuggestion]
-){
+)
   els.search.setAttribute(
     'aria-activedescendant',
     'figure-option-'+activeSuggestion
