@@ -156,7 +156,7 @@
     "name": "Anti-Venom",
     "year": 2025,
     "universe": "Comics",
-    "role": "Hero",
+    "role": "Villian",
     "legs": "No",
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-015918.jpg",
@@ -3373,7 +3373,7 @@
     "id": "fig-014185",
     "name": "Iron Man, Pearl Gold Arms, Round Arc Reactor, Full Helmet",
     "year": 2023,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3386,7 +3386,7 @@
     "id": "fig-015921",
     "name": "Iron Man, Pearl Gold Arms, Round Arc Reactor, Helmet and Visor",
     "year": 2025,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 2,
@@ -4123,19 +4123,6 @@
     "image": "https://cdn.rebrickable.com/media/sets/fig-012575.jpg",
     "teams": [
       "Asgardians"
-    ]
-  },
-  {
-    "id": "fig-017255",
-    "name": "Miles Morales, Bicorn",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017255.jpg",
-    "teams": [
-      "Spider-Friends"
     ]
   },
   {
@@ -5710,19 +5697,6 @@
     ]
   },
   {
-    "id": "fig-014588",
-    "name": "Spider-Man (Miles Morales), Dark Red Hoodie",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 4,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014588.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-010825",
     "name": "Spider-Man (Miles Morales), Dark Red Hoodie, Dual Molded Legs",
     "year": 2021,
@@ -5952,58 +5926,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-011689.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-013530",
-    "name": "Spin / Spider-Man (Miles Morales), Medium Black Legs",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013530.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-015913",
-    "name": "Spin / Spider-Man (Miles Morales), Medium Black Legs, Lime Spider",
-    "year": 2025,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015913.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-012099",
-    "name": "Spin / Spider-Man (Miles Morales), Medium Red Legs",
-    "year": 2022,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012099.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-013583",
-    "name": "Spin / Spider-Man (Miles Morales), Medium Red Legs, Bubble Helmet",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013583.jpg",
     "teams": [
       "Spider-Friends"
     ]
@@ -7128,20 +7050,6 @@
       "Symbiotes"
     ]
   },
-  {
-    "id": "fig-014259",
-    "name": "Venom, Open Mouth, Tentacles",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014259.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
- 
   {
     "id": "fig-004897",
     "name": "Venom with Black Tentacles",
