@@ -1079,19 +1079,6 @@
     ]
   },
   {
-    "id": "fig-000005",
-    "name": "Captain America with Short Legs",
-    "year": 2016,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-000005.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-011612",
     "name": "Captain Carter",
     "year": 2021,
@@ -2233,17 +2220,6 @@
     "teams": []
   },
   {
-    "id": "fig-005372",
-    "name": "Green Goblin with Short Legs",
-    "year": 2016,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005372.jpg",
-    "teams": []
-  },
-  {
     "id": "fig-005438",
     "name": "Groot, Teen",
     "year": 2018,
@@ -2292,32 +2268,6 @@
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-011309.jpg",
     "teams": []
-  },
-  {
-    "id": "fig-014827",
-    "name": "Gwen Stacy / Ghost-Spider, Short Legs",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014827.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-014822",
-    "name": "Gwen Stacy / Ghost-Spider, Short Legs, Bat Wings",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014822.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
   },
   {
     "id": "fig-005576",
@@ -2752,19 +2702,6 @@
     ]
   },
   {
-    "id": "fig-005369",
-    "name": "Hulk, Short Legs",
-    "year": 2016,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005369.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-011409",
     "name": "HYDRA Agent",
     "year": 2021,
@@ -2889,17 +2826,6 @@
     "teams": [
       "Web Warriors"
     ]
-  },
-  {
-    "id": "fig-017698",
-    "name": "Ironheart, Helmet, Short Legs",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017698.jpg",
-    "teams": []
   },
   {
     "id": "fig-013137",
@@ -3509,19 +3435,6 @@
     ]
   },
   {
-    "id": "fig-005359",
-    "name": "Iron Man with Short Legs",
-    "year": 2017,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005359.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-004605",
     "name": "Iron Patriot MK 1",
     "year": 2013,
@@ -3985,17 +3898,6 @@
     "teams": []
   },
   {
-    "id": "fig-005422",
-    "name": "Loki, Short Legs",
-    "year": 2018,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005422.jpg",
-    "teams": []
-  },
-  {
     "id": "fig-005026",
     "name": "Magneto, Dark Purple Outfit with Hair",
     "year": 2014,
@@ -4056,19 +3958,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-018200.jpg",
-    "teams": [
-      "Brotherhood of Mutants"
-    ]
-  },
-  {
-    "id": "fig-005358",
-    "name": "Magneto with Short Legs",
-    "year": 2017,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005358.jpg",
     "teams": [
       "Brotherhood of Mutants"
     ]
@@ -4465,19 +4354,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005570.jpg",
-    "teams": [
-      "Guardians of the Galaxy"
-    ]
-  },
-  {
-    "id": "fig-005424",
-    "name": "Nebula with Short Legs",
-    "year": 2018,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005424.jpg",
     "teams": [
       "Guardians of the Galaxy"
     ]
@@ -5016,19 +4892,6 @@
     ]
   },
   {
-    "id": "fig-001013",
-    "name": "Red Skull with Short Legs",
-    "year": 2016,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-001013.jpg",
-    "teams": [
-      "HYDRA"
-    ]
-  },
-  {
     "id": "fig-016409",
     "name": "Reed Richards / Mr. Fantastic",
     "year": 2025,
@@ -5411,19 +5274,6 @@
     ]
   },
   {
-    "id": "fig-005393",
-    "name": "Sandman with Short Legs",
-    "year": 2018,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005393.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
     "id": "fig-005326",
     "name": "Scarlet Spider",
     "year": 2016,
@@ -5432,19 +5282,6 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005326.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-005392",
-    "name": "Scarlet Spider with Short Legs",
-    "year": 2018,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005392.jpg",
     "teams": [
       "Spider-Friends"
     ]
@@ -5549,19 +5386,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-017672.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-005361",
-    "name": "Scorpion with Short Legs",
-    "year": 2017,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005361.jpg",
     "teams": [
       "Sinister Six"
     ]
@@ -6120,32 +5944,6 @@
     ]
   },
   {
-    "id": "fig-005371",
-    "name": "Spider-Man with Short Legs",
-    "year": 2016,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005371.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-005362",
-    "name": "Spider-Man with Short Legs, Winking",
-    "year": 2017,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005362.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-015920",
     "name": "Spider-Woman (Julia Carpenter)",
     "year": 2025,
@@ -6323,19 +6121,6 @@
     "legs": "Yes",
     "sets": 3,
     "image": "https://cdn.rebrickable.com/media/sets/fig-013662.jpg",
-    "teams": [
-      "Guardians of the Galaxy"
-    ]
-  },
-  {
-    "id": "fig-005425",
-    "name": "Star-Lord with Short Legs",
-    "year": 2018,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005425.jpg",
     "teams": [
       "Guardians of the Galaxy"
     ]
@@ -6584,19 +6369,6 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005426.jpg",
-    "teams": [
-      "Black Order"
-    ]
-  },
-  {
-    "id": "fig-005360",
-    "name": "Thanos with Short Legs",
-    "year": 2017,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005360.jpg",
     "teams": [
       "Black Order"
     ]
@@ -7039,19 +6811,6 @@
     ]
   },
   {
-    "id": "fig-005423",
-    "name": "Thor with Short Legs",
-    "year": 2018,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005423.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-017674",
     "name": "Tombstone",
     "year": 2026,
@@ -7265,17 +7024,6 @@
     "legs": "Yes",
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005063.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-005370",
-    "name": "Ultron with Short Legs",
-    "year": 2016,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005370.jpg",
     "teams": []
   },
   {
@@ -7771,19 +7519,6 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-017247.jpg",
-    "teams": [
-      "X-Men"
-    ]
-  },
-  {
-    "id": "fig-005357",
-    "name": "Wolverine with Short Legs",
-    "year": 2017,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005357.jpg",
     "teams": [
       "X-Men"
     ]
