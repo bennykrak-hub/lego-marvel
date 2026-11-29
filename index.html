@@ -649,7 +649,32 @@ function localDate(){
   return `${year}-${month}-${day}`;
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function dailyTarget(){const pool=[...figures].sort((a,b)=>a.name.localeCompare(b.name)||a.year-b.year||a.id.localeCompare(b.id));return pool[hash('marvel-minifigure-mystery-v1-'+dailyDate)%pool.length]}
+function dailyTarget(){
+  const answerKey='mmm-answer-'+dailyDate;
+  // Keep today's answer fixed even if the catalogue changes.
+  try{
+    const savedId=localStorage.getItem(answerKey);
+    if(savedId){
+      const savedFigure=figures.find(
+        f=>String(f.id)===savedId
+      );
+      if(savedFigure)return savedFigure;
+    }
+  }catch(e){}
+  const pool=[...figures].sort(
+    (a,b)=>a.name.localeCompare(b.name)
+      ||a.year-b.year
+      ||a.id.localeCompare(b.id)
+  );
+  const target=pool[
+    hash('marvel-minifigure-mystery-v1-'+dailyDate)
+    %pool.length
+  ];
+  try{
+    localStorage.setItem(answerKey,String(target.id));
+  }catch(e){}
+  return target;
+}
 function showNotice(msg){els.notice.textContent=msg;els.notice.classList.add('show')}
 function clearNotice(){els.notice.textContent='';els.notice.classList.remove('show')}
 function norm(v){return v===null||v===undefined||v===''?null:v}
