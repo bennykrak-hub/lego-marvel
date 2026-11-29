@@ -125,7 +125,6 @@ def main():
         try: year=int(row.get("year") or 0)
         except ValueError: year=0
         if base and year: set_year[base]=min(set_year.get(base,year),year)
-
     inventory_to_set={}
     figure_inventory_ids=defaultdict(list)
     for row in read_gz_rows(DATA_DIR/"inventories.csv.gz"):
@@ -133,15 +132,16 @@ def main():
         if iid and setnum:
             inventory_to_set[iid]=setnum
             if setnum in ids: figure_inventory_ids[setnum].append(iid)
-
-    appearances=defaultdict(set)
-    for row in read_gz_rows(DATA_DIR/"inventory_minifigs.csv.gz"):
-        fig=row.get("fig_num"); iid=row.get("inventory_id")
-        if fig in ids and iid in inventory_to_set:
-            setnum=inventory_to_set[iid].split("-")[0]
-            if setnum in set_year:
-                appearances[fig].add(setnum)
-
+   appearances=defaultdict(set)
+for row in read_gz_rows(DATA_DIR/"inventory_minifigs.csv.gz"):
+    fig=row.get("fig_num")
+    iid=row.get("inventory_id")
+    if fig in ids and iid in inventory_to_set:
+        # Connect this minifigure to its actual inventory.
+        figure_inventory_ids[fig].append(iid)
+        setnum=inventory_to_set[iid].split("-")[0]
+        if setnum in set_year:
+            appearances[fig].add(setnum)
     # Build a part-number set for each catalogue figure. inventory_parts is
     # streamed in chunks to avoid loading the whole global file into memory.
     figure_inv_to_fig={iid:fig for fig,iids in figure_inventory_ids.items() for iid in iids}
