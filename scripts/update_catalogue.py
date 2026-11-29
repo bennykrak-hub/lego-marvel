@@ -124,8 +124,7 @@ def main():
         base=row.get("set_num","").split("-")[0]
         try: year=int(row.get("year") or 0)
         except ValueError: year=0
-        if base and year: set_year[base]=min(set_year.get(base,year),year)
-       inventory_to_set = {}
+        if base and year: set_year[base]=min(set_year.get(base,year),year) inventory_to_set = {}
     figure_inventory_ids = defaultdict(set)
 
     for row in read_gz_rows(DATA_DIR / "inventories.csv.gz"):
@@ -157,7 +156,6 @@ def main():
 
     figure_parts = defaultdict(set)
     invparts_path = DATA_DIR / "inventory_parts.csv.gz"
-
     with gzip.open(
         invparts_path,
         "rt",
@@ -165,7 +163,6 @@ def main():
         newline=""
     ) as f:
         reader = csv.DictReader(f)
-
         for row in reader:
             fig = figure_inv_to_fig.get(row.get("inventory_id"))
 
@@ -173,22 +170,9 @@ def main():
                 figure_parts[fig].add(
                     row.get("part_num", "").lower()
                 )
-    # Build a part-number set for each catalogue figure. inventory_parts is
-    # streamed in chunks to avoid loading the whole global file into memory.
-    figure_inv_to_fig={iid:fig for fig,iids in figure_inventory_ids.items() for iid in iids}
-    figure_parts=defaultdict(set)
-    invparts_path=DATA_DIR/"inventory_parts.csv.gz"
-    with gzip.open(invparts_path,"rt",encoding="utf-8-sig",newline="") as f:
-        reader=csv.DictReader(f)
-        for row in reader:
-            fig=figure_inv_to_fig.get(row.get("inventory_id"))
-            if fig:
-                figure_parts[fig].add(row.get("part_num","").lower())
-
     override_by_name={}
     for name, values in overrides.items():
         override_by_name[name_key(name)]=values
-
     output=[]
     for item in catalogue:
         fid=item["id"]
