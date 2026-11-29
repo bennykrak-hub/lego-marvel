@@ -729,15 +729,68 @@ buildBoard();
 function storageKey(){
   return 'mmm-daily-'+dailyDate;
 }
-function saveDaily(){if(mode!=='daily')return;try{localStorage.setItem(storageKey(),JSON.stringify({guesses:guesses.map(g=>g.id),finished}))}catch(e){}}
-function loadDaily(){try{const data=JSON.parse(localStorage.getItem(storageKey())||'null');if(data&&Array.isArray(data.guesses)){guesses=data.guesses.map(id=>figures.find(f=>f.id===id)).filter(Boolean).slice(0,MAX);finished=!!data.finished}}catch(e){}}
-function readStats(){
+function saveDaily(){
+  if(mode!=='daily')return;
   try{
-    return JSON.parse(localStorage.getItem('mmm-stats'))||{
-      played:0,wins:0,currentStreak:0,lastPlayed:''
+    localStorage.setItem(storageKey(),JSON.stringify({
+      guesses:guesses.map(g=>g.id),
+      finished,
+      hintUsed,
+      hintText:$('hintText').textContent
+    }));
+  }catch(e){}
+}
+function loadDaily(){
+  try{
+    const data=JSON.parse(
+      localStorage.getItem(storageKey())||'null'
+    );
+    if(data&&Array.isArray(data.guesses)){
+      guesses=data.guesses
+        .map(id=>figures.find(f=>String(f.id)===String(id)))
+        .filter(Boolean)
+        .slice(0,MAX);
+      finished=!!data.finished;
+      hintUsed=!!data.hintUsed;
+      $('hintText').textContent=
+        typeof data.hintText==='string'
+          ?data.hintText
+          :'';
+      $('hintButton').disabled=hintUsed||finished;
+    }
+  }catch(e){}
+}
+function readStats(){
+  const defaults={
+    played:0,
+    wins:0,
+    currentStreak:0,
+    bestStreak:0,
+    lastPlayed:''
+  };
+  try{
+    const raw=JSON.parse(
+      localStorage.getItem('mmm-stats')||'null'
+    );
+
+    if(!raw||typeof raw!=='object'||Array.isArray(raw)){
+      return defaults;
+    }
+    const numberOrZero=v=>
+      Number.isFinite(Number(v))&&Number(v)>=0
+        ?Math.floor(Number(v))
+        :0;
+    return {
+      played:numberOrZero(raw.played),
+      wins:numberOrZero(raw.wins),
+      currentStreak:numberOrZero(raw.currentStreak),
+      bestStreak:numberOrZero(raw.bestStreak),
+      lastPlayed:typeof raw.lastPlayed==='string'
+        ?raw.lastPlayed
+        :''
     };
   }catch(e){
-    return {played:0,wins:0,currentStreak:0,lastPlayed:''};
+    return defaults;
   }
 }
 function updateStatsDisplay(){
@@ -940,7 +993,6 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
   if(hintUsed||finished||!answer)return;
 
   hintUsed=true;
-if(mode==='daily')saveDaily();
   const hints=[
     ['Universe',answer.universe],
     ['Role',answer.role],
@@ -959,6 +1011,7 @@ if(mode==='daily')saveDaily();
   }
 
   $('hintButton').disabled=true;
+  if(mode==='daily')saveDaily();
 });
 $('statsButton').addEventListener('click',()=>{
   updateStatsDisplay();
