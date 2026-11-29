@@ -29,7 +29,7 @@
     "id": "fig-005347",
     "name": "Agent Coulson",
     "year": 2017,
-    "universe": "MCU",
+    "universe": "Comic",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -55,76 +55,11 @@
     "id": "fig-005606",
     "name": "AIM Agent",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 4,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005606.jpg",
-    "teams": [
-      "A.I.M."
-    ]
-  },
-  {
-    "id": "fig-010249",
-    "name": "AIM Agent, Visor",
-    "year": 2020,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-010249.jpg",
-    "teams": [
-      "A.I.M."
-    ]
-  },
-  {
-    "id": "fig-013183",
-    "name": "AIM Agent with Backpack",
-    "year": 2020,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013183.jpg",
-    "teams": [
-      "A.I.M."
-    ]
-  },
-  {
-    "id": "fig-005590",
-    "name": "AIM Agent with Backpack, Pins",
-    "year": 2020,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005590.jpg",
-    "teams": [
-      "A.I.M."
-    ]
-  },
-  {
-    "id": "fig-005607",
-    "name": "AIM Agent with Neck Bracket",
-    "year": 2020,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005607.jpg",
-    "teams": [
-      "A.I.M."
-    ]
-  },
-  {
-    "id": "fig-013186",
-    "name": "AIM Agent with Neck Bracket at Front",
-    "year": 2020,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013186.jpg",
     "teams": [
       "A.I.M."
     ]
@@ -230,32 +165,6 @@
     ]
   },
   {
-    "id": "fig-017393",
-    "name": "Anti-Venom",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017393.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
-    "id": "fig-017886",
-    "name": "Anti-Venom, Neck Bracket",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017886.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
     "id": "fig-016248",
     "name": "Ant-Man",
     "year": 2025,
@@ -335,7 +244,7 @@
     "id": "fig-005602",
     "name": "Armored Truck Driver with Helmet",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
@@ -381,7 +290,7 @@
     "id": "fig-016616",
     "name": "Aunt May, Light Bluish Gray Sweater, Bright Light Blue Legs",
     "year": 2025,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
@@ -410,19 +319,6 @@
     "image": "https://cdn.rebrickable.com/media/sets/fig-005354.jpg",
     "teams": [
       "Sovereign"
-    ]
-  },
-  {
-    "id": "fig-014600",
-    "name": "Baby Groot",
-    "year": 2024,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014600.jpg",
-    "teams": [
-      "Guardians of the Galaxy"
     ]
   },
   {
@@ -576,23 +472,10 @@
     ]
   },
   {
-    "id": "fig-013528",
-    "name": "Black Panther, Medium Legs",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013528.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-005589",
     "name": "Black Panther with Collar",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -709,7 +592,7 @@
     "id": "fig-008920",
     "name": "Black Widow, Black Jumpsuit, Silver Highlights",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comic",
     "role": "Hero",
     "legs": "Yes",
     "sets": 5,
@@ -785,7 +668,7 @@
     "id": "fig-017669",
     "name": "Boomerang (Marvel)",
     "year": 2026,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -874,7 +757,7 @@
     "id": "fig-005608",
     "name": "Captain America in Dark Blue Outfit with Black Hands and Hair",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -900,7 +783,7 @@
     "id": "fig-013024",
     "name": "Captain America in Scuba Suit with Printed Mask",
     "year": 2016,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -913,7 +796,7 @@
     "id": "fig-005312",
     "name": "Captain America in Space Suit with Printed Mask",
     "year": 2016,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -939,7 +822,7 @@
     "id": "fig-010822",
     "name": "Captain America, Mask",
     "year": 2021,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -952,7 +835,7 @@
     "id": "fig-012603",
     "name": "Captain America, Mask, Neck Bracket",
     "year": 2022,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -965,7 +848,7 @@
     "id": "fig-011587",
     "name": "Captain America, Medium Nougat Hair, Red Hand, Beard",
     "year": 2021,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -1004,7 +887,7 @@
     "id": "fig-016641",
     "name": "Captain America, No Wings on Helmet",
     "year": 2025,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -1082,7 +965,7 @@
     "id": "fig-013187",
     "name": "Captain America (Toy Fair 2012 Exclusive)",
     "year": 2012,
-    "universe": "MCU",
+    "universe": "Comic",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -1223,7 +1106,7 @@
     "id": "fig-009581",
     "name": "Captain Marvel, Bright Light Yellow Hair",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 2,
@@ -1262,7 +1145,7 @@
     "id": "fig-009397",
     "name": "Captain Marvel, Red Helmet with Mohawk",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 2,
@@ -1301,7 +1184,7 @@
     "id": "fig-005313",
     "name": "Captain Marvel with Red Sash Belt",
     "year": 2016,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -1330,58 +1213,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005609.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
-    "id": "fig-011312",
-    "name": "Carnage, Two Long and Two Short Tentacles",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011312.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
-    "id": "fig-005498",
-    "name": "Carnage with Long Tentacles",
-    "year": 2019,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005498.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
-    "id": "fig-005074",
-    "name": "Carnage with Red Tentacles",
-    "year": 2015,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005074.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
-    "id": "fig-010832",
-    "name": "Carnage with Short Tentacles",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-010832.jpg",
     "teams": [
       "Symbiotes"
     ]
@@ -1553,7 +1384,7 @@
     "id": "fig-012906",
     "name": "Dead Strange",
     "year": 2022,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -1633,20 +1464,6 @@
     "teams": [
       "Masters of the Mystic Arts"
     ]
-  },
-  {
-    "id": "fig-018298",
-    "name": "Doctor Strange, Plastic Cape, High Medallion, Plain Hair",
-    "year": 2026,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018298.jpg",
-    "teams": [
-      "Masters of the Mystic Arts"
-    ]
-  },
   {
     "id": "fig-005456",
     "name": "Doctor Strange with Red Cape and Collar",
@@ -1795,45 +1612,7 @@
       "Sinister Six"
     ]
   },
-  {
-    "id": "fig-012859",
-    "name": "Dr. Octopus / Doc Ock, Dark Green Outfit, Large Arms",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012859.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-010826",
-    "name": "Dr. Octopus / Doc Ock, Dark Green Outfit, Neck Bracket",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-010826.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-014706",
-    "name": "Dr. Octopus / Doc Ock, Dark Green Outfit, Robot Arms",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014706.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
+
   {
     "id": "fig-012106",
     "name": "Dr. Octopus / Doc Ock, Female, Flat Silver Arms",
@@ -1864,7 +1643,7 @@
     "id": "fig-016619",
     "name": "Dr. Octopus / Doc Ock Four-pointed Tentancles",
     "year": 2025,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -1882,45 +1661,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005334.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-005600",
-    "name": "Dr. Octopus / Doc Ock in Green Outfit with Back Arms with Claws",
-    "year": 2020,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005600.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-005567",
-    "name": "Dr. Octopus / Doc Ock in Green Outfit with Small Back Arms",
-    "year": 2019,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005567.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-017253",
-    "name": "Dr. Octopus / Doc Ock, Medium Legs",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017253.jpg",
     "teams": [
       "Sinister Six"
     ]
@@ -1962,45 +1702,6 @@
     "image": "https://cdn.rebrickable.com/media/sets/fig-011810.jpg",
     "teams": [
       "Eternals"
-    ]
-  },
-  {
-    "id": "fig-014490",
-    "name": "Dum-E",
-    "year": 2023,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014490.jpg",
-    "teams": [
-      "Stark Industries"
-    ]
-  },
-  {
-    "id": "fig-015922",
-    "name": "Dum-E",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015922.jpg",
-    "teams": [
-      "Stark Industries"
-    ]
-  },
-  {
-    "id": "fig-016238",
-    "name": "Dum-E, Black Claw",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016238.jpg",
-    "teams": [
-      "Stark Industries"
     ]
   },
   {
@@ -2046,7 +1747,7 @@
     "id": "fig-001457",
     "name": "Electro (Amazing Spider-Man 2)",
     "year": 2015,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -2059,7 +1760,7 @@
     "id": "fig-014221",
     "name": "Electro (Amazing Spider-Man) with Lightning",
     "year": 2023,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -2067,20 +1768,6 @@
     "teams": [
       "Sinister Six"
     ]
-  },
-  {
-    "id": "fig-014597",
-    "name": "Electro (Amazing Spider-Man) with Small Lightning",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014597.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
   {
     "id": "fig-005006",
     "name": "Electro with Trans-Medium Blue Head and Arms",
@@ -2133,7 +1820,7 @@
     "id": "fig-009690",
     "name": "Falcon",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -2259,7 +1946,7 @@
     "id": "fig-014217",
     "name": "Friendly Neighborhood Spider-Man",
     "year": 2023,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Hero",
     "legs": "Yes",
     "sets": 2,
@@ -2404,58 +2091,6 @@
     ]
   },
   {
-    "id": "fig-012105",
-    "name": "Ghost-Spider / Spider-Gwen, Medium Legs",
-    "year": 2022,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012105.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-013580",
-    "name": "Ghost-Spider / Spider-Gwen, Medium Legs, Bubble Helmet",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013580.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-015911",
-    "name": "Ghost-Spider / Spider-Gwen, Medium Legs, Lime Spider Print",
-    "year": 2025,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015911.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-013527",
-    "name": "Ghost-Spider / Spider-Gwen, Medium Legs, White Spider Print",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013527.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-015916",
     "name": "Ghost-Spider / Spider-Gwen, Open Front Hood, Magenta Hands",
     "year": 2025,
@@ -2485,7 +2120,7 @@
     "id": "fig-001721",
     "name": "Giant Man (Hank Pym)",
     "year": 2017,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -2566,7 +2201,7 @@
     "id": "fig-014219",
     "name": "Green Goblin, Hair",
     "year": 2023,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -2593,50 +2228,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005324.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-012100",
-    "name": "Green Goblin, Medium Legs",
-    "year": 2022,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 3,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012100.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-017257",
-    "name": "Green Goblin, Medium Legs, Tricorn",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017257.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-012418",
-    "name": "Green Goblin, Plain Legs",
-    "year": 2022,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 4,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012418.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-014825",
-    "name": "Green Goblin, Short Legs",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014825.jpg",
     "teams": []
   },
   {
@@ -2727,32 +2318,6 @@
     ]
   },
   {
-    "id": "fig-017254",
-    "name": "Gwen Stacy / Spider-Gwen, Medium Legs",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017254.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-017256",
-    "name": "Gwen Stacy / Spider-Gwen, Medium Legs, Bicorn",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017256.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-005576",
     "name": "Happy Hogan",
     "year": 2019,
@@ -2821,7 +2386,7 @@
     "id": "fig-005605",
     "name": "Hawkeye in Black and Dark Purple Outfit with Dark Purple Goggles, and Quiver",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -2993,7 +2558,7 @@
     "id": "fig-008919",
     "name": "Hulk (Big Fig), Black Hair, Magenta Pants",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comic",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -3133,19 +2698,6 @@
     ]
   },
   {
-    "id": "fig-012102",
-    "name": "Hulk, Dark Purple Pants, Dual Molded Legs, Smirk",
-    "year": 2022,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012102.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-000028",
     "name": "Hulk, Dark Purple Pants, Printed",
     "year": 2012,
@@ -3274,25 +2826,11 @@
     "teams": [
       "HYDRA"
     ]
-  },
-  {
-    "id": "fig-015390",
-    "name": "Hydra Trooper, Neck Bracket",
-    "year": 2024,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015390.jpg",
-    "teams": [
-      "HYDRA"
-    ]
-  },
   {
     "id": "fig-005579",
     "name": "Hydro-Man",
     "year": 2019,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -3353,7 +2891,7 @@
     "id": "fig-017698",
     "name": "Ironheart, Helmet, Short Legs",
     "year": 2026,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -3386,7 +2924,7 @@
     "id": "fig-017697",
     "name": "Iron Hulk",
     "year": 2026,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -3407,20 +2945,6 @@
     "teams": [
       "Iron Legion"
     ]
-  },
-  {
-    "id": "fig-016037",
-    "name": "Iron Legion, Dark Blue Head, Neck Bracket",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016037.jpg",
-    "teams": [
-      "Iron Legion"
-    ]
-  },
   {
     "id": "fig-005068",
     "name": "Iron Legion, Trans-Orange Head",
@@ -3438,7 +2962,7 @@
     "id": "fig-005348",
     "name": "Iron Man / Invincible Iron Man",
     "year": 2017,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3477,7 +3001,7 @@
     "id": "fig-010253",
     "name": "Iron Man Mark 22 Armor / Blazer (Hot Rod) Armor",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3503,7 +3027,7 @@
     "id": "fig-010279",
     "name": "Iron Man Mark 2 Armor",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3516,7 +3040,7 @@
     "id": "fig-010252",
     "name": "Iron Man Mark 30 Armor / Tazer (Blue Steel) Armor",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3542,7 +3066,7 @@
     "id": "fig-005221",
     "name": "Iron Man Mark 37 Scuba Suit / Hammerhead Armor",
     "year": 2016,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3555,7 +3079,7 @@
     "id": "fig-005309",
     "name": "Iron Man Mark 39 Armor, White Space Suit / Gemini (Starboost) Armor",
     "year": 2016,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3589,20 +3113,6 @@
     "teams": [
       "Avengers"
     ]
-  },
-  {
-    "id": "fig-012862",
-    "name": "Iron Man Mark 3 Armor, Trans-Light Blue Head",
-    "year": 2022,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012862.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-005460",
     "name": "Iron Man Mark 41 Armor / Bones Armor",
@@ -3708,21 +3218,8 @@
     ]
   },
   {
-    "id": "fig-005593",
-    "name": "Iron Man Mark 43 Armor, Visor Printed on Helmet",
-    "year": 2020,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 8,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005593.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-010276",
-    "name": "Iron Man Mark 43 Armor, Visor Printed on Helmet, Plain Trans-Clear Head",
+    "name": "Iron Man Armor, Visor Printed on Helmet, Hexagonal Arc reactor video games",
     "year": 2020,
     "universe": "MCU",
     "role": "Hero",
@@ -3823,20 +3320,6 @@
     "teams": [
       "Avengers"
     ]
-  },
-  {
-    "id": "fig-005428",
-    "name": "Iron Man Mark 50 Armor, with Neck Bracket",
-    "year": 2018,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005428.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-005463",
     "name": "Iron Man Mark 5 Armor",
@@ -3888,20 +3371,6 @@
     "teams": [
       "Avengers"
     ]
-  },
-  {
-    "id": "fig-016230",
-    "name": "Iron Man Mark 6 Armor, Trans-Light Blue Head",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016230.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-004592",
     "name": "Iron Man Mark 7 Armor, No Red Panels",
@@ -3966,20 +3435,6 @@
     "teams": [
       "Avengers"
     ]
-  },
-  {
-    "id": "fig-017862",
-    "name": "Iron Man Mark 85 Armor, Pearl Gold Arms, Angular Helmet, Neck Bracket",
-    "year": 2026,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017862.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-005574",
     "name": "Iron Man Mark 85 Armor, Pearl Gold Arms, Rounded Helmet",
@@ -3992,46 +3447,6 @@
     "teams": [
       "Avengers"
     ]
-  },
-  {
-    "id": "fig-012661",
-    "name": "Iron Man Mark 85 Armor, Pearl Gold Arms, Trans-Light Blue Head",
-    "year": 2022,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012661.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-017700",
-    "name": "Iron Man, Medium Legs",
-    "year": 2026,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017700.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-010311",
-    "name": "Iron Man, Nanofig",
-    "year": 2015,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-010311.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-014185",
     "name": "Iron Man, Pearl Gold Arms, Round Arc Reactor, Full Helmet",
@@ -4044,20 +3459,6 @@
     "teams": [
       "Avengers"
     ]
-  },
-  {
-    "id": "fig-015436",
-    "name": "Iron Man, Pearl Gold Arms, Round Arc Reactor, Hair",
-    "year": 2024,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015436.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-015921",
     "name": "Iron Man, Pearl Gold Arms, Round Arc Reactor, Helmet and Visor",
@@ -4088,7 +3489,7 @@
     "id": "fig-013188",
     "name": "Iron Man (Toy Fair 2012 Exclusive)",
     "year": 2012,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -4114,7 +3515,7 @@
     "id": "fig-005359",
     "name": "Iron Man with Short Legs",
     "year": 2017,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -4135,20 +3536,6 @@
     "teams": [
       "Avengers"
     ]
-  },
-  {
-    "id": "fig-018059",
-    "name": "Iron Patriot MK1, Black Neckbracket",
-    "year": 2026,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018059.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-016229",
     "name": "Iron Patriot MK1, Grey Neckbracket",
@@ -4179,7 +3566,7 @@
     "id": "fig-005223",
     "name": "Iron Skull",
     "year": 2016,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -4213,20 +3600,6 @@
     "teams": [
       "Spider-Friends"
     ]
-  },
-  {
-    "id": "fig-016246",
-    "name": "Iron Spider-Man, Plain Legs, 53451 Claws",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016246.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
   {
     "id": "fig-005458",
     "name": "Iron Spider-Man, Printed Legs",
@@ -4238,19 +3611,6 @@
     "image": "https://cdn.rebrickable.com/media/sets/fig-005458.jpg",
     "teams": [
       "Avengers"
-    ]
-  },
-  {
-    "id": "fig-008922",
-    "name": "Iron Spider with Neck Bracket and One-Piece Mechanical Arms",
-    "year": 2020,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-008922.jpg",
-    "teams": [
-      "Spider-Friends"
     ]
   },
   {
@@ -4348,7 +3708,7 @@
     "id": "fig-016617",
     "name": "J. Jonah Jameson, Dark Blue Suit, Reddish Brown Hair",
     "year": 2025,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
@@ -4400,7 +3760,7 @@
     "id": "fig-005346",
     "name": "Justin Hammer",
     "year": 2017,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -4440,17 +3800,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-014427.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-014448",
-    "name": "Kevin Feige, Dark Blue Torso",
-    "year": 2023,
-    "universe": "MCU",
-    "role": "Civilian",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014448.jpg",
     "teams": []
   },
   {
@@ -4596,7 +3945,7 @@
     "id": "fig-009580",
     "name": "Loki, Dark Green Outfit",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 2,
@@ -4629,7 +3978,7 @@
     "id": "fig-017699",
     "name": "Loki, Rubber Cape, Pearl Gold Outfit",
     "year": 2026,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -4640,7 +3989,7 @@
     "id": "fig-005422",
     "name": "Loki, Short Legs",
     "year": 2018,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -4864,7 +4213,7 @@
   },
   {
     "id": "fig-014821",
-    "name": "Max Dillon / Electro",
+    "name": "Electro",
     "year": 2024,
     "universe": "Comics",
     "role": "Villain",
@@ -4886,32 +4235,6 @@
     "image": "https://cdn.rebrickable.com/media/sets/fig-013140.jpg",
     "teams": [
       "Wakandans"
-    ]
-  },
-  {
-    "id": "fig-011615",
-    "name": "Miek",
-    "year": 2021,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011615.jpg",
-    "teams": [
-      "Asgardians"
-    ]
-  },
-  {
-    "id": "fig-012419",
-    "name": "Miek, Mech Body",
-    "year": 2022,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012419.jpg",
-    "teams": [
-      "Asgardians"
     ]
   },
   {
@@ -4954,19 +4277,6 @@
     ]
   },
   {
-    "id": "fig-014820",
-    "name": "Miles Morales, Medium Legs",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014820.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-011849",
     "name": "MJ, Dark Bluish Gray Plaid Shirt",
     "year": 2021,
@@ -4981,7 +4291,7 @@
     "id": "fig-005578",
     "name": "MJ (Michelle Jones)",
     "year": 2019,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
@@ -4992,7 +4302,7 @@
     "id": "fig-014223",
     "name": "MJ, Striped Sweater",
     "year": 2023,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
@@ -5050,19 +4360,6 @@
     ]
   },
   {
-    "id": "fig-012107",
-    "name": "Ms. Marvel, Medium Legs",
-    "year": 2022,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012107.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-005577",
     "name": "Mysterio, Dark Green Outfit",
     "year": 2019,
@@ -5074,49 +4371,10 @@
     "teams": []
   },
   {
-    "id": "fig-010829",
-    "name": "Mysterio, Green Outfit, Green Energy Cloud",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-010829.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-011297",
-    "name": "Mysterio, Green Outfit, Opal Trans-Light Blue Helmet",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011297.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-017275",
-    "name": "Mysterio, Green Outfit, Opal Trans-Light Blue Helmet, Plastic Cape",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017275.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
     "id": "fig-005598",
     "name": "Mysterio, Green Outfit, Trans-Clear Helmet",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -5264,7 +4522,7 @@
     "id": "fig-005575",
     "name": "Nick Fury in Long Black Coat Over Gray Sweater, Line on Hips",
     "year": 2019,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -5272,20 +4530,6 @@
     "teams": [
       "S.H.I.E.L.D."
     ]
-  },
-  {
-    "id": "fig-017264",
-    "name": "Nick Fury in Long Black Coat Over Gray Sweater, No Line on Hips",
-    "year": 2020,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 4,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017264.jpg",
-    "teams": [
-      "S.H.I.E.L.D."
-    ]
-  },
   {
     "id": "fig-005238",
     "name": "Nick Fury in Long Leather Coat",
@@ -5398,19 +4642,6 @@
     ]
   },
   {
-    "id": "fig-013145",
-    "name": "Okoye",
-    "year": 2022,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013145.jpg",
-    "teams": [
-      "Wakandans"
-    ]
-  },
-  {
     "id": "fig-013384",
     "name": "Okoye, Gold Shoulder Armor",
     "year": 2023,
@@ -5437,19 +4668,6 @@
     ]
   },
   {
-    "id": "fig-013388",
-    "name": "Outrider",
-    "year": 2023,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013388.jpg",
-    "teams": [
-      "Outriders"
-    ]
-  },
-  {
     "id": "fig-013387",
     "name": "Outrider",
     "year": 2023,
@@ -5458,32 +4676,6 @@
     "legs": "No",
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-013387.jpg",
-    "teams": [
-      "Outriders"
-    ]
-  },
-  {
-    "id": "fig-005470",
-    "name": "Outrider with Claws",
-    "year": 2019,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005470.jpg",
-    "teams": [
-      "Outriders"
-    ]
-  },
-  {
-    "id": "fig-005466",
-    "name": "Outrider with Shoulder Armor",
-    "year": 2019,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005466.jpg",
     "teams": [
       "Outriders"
     ]
@@ -5531,7 +4723,7 @@
     "id": "fig-010250",
     "name": "Pepper Potts / Rescue, Red Armour",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 2,
@@ -5788,7 +4980,7 @@
     "id": "fig-005042",
     "name": "Red Skull",
     "year": 2014,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -5801,7 +4993,7 @@
     "id": "fig-010251",
     "name": "Red Skull",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comic",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -6183,7 +5375,7 @@
     "id": "fig-017269",
     "name": "Sandman, Sand Form",
     "year": 2026,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -6260,7 +5452,7 @@
   {
     "id": "fig-015928",
     "name": "Scarlet Witch",
-    "year": 2025,
+    "year": 2023,
     "universe": "MCU",
     "role": "Hero",
     "legs": "No",
@@ -6352,7 +5544,7 @@
     "id": "fig-017672",
     "name": "Scorpion, Dark Green Suit",
     "year": 2026,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -6538,17 +5730,6 @@
     "teams": []
   },
   {
-    "id": "fig-002892",
-    "name": "Skeleton, Standard Face, Bent Arms, Vertical Hand Clips, 60115 Torso",
-    "year": 2013,
-    "universe": "MCU",
-    "role": "Civilian",
-    "legs": "No",
-    "sets": 17,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-002892.jpg",
-    "teams": []
-  },
-  {
     "id": "fig-005328",
     "name": "Spider-Girl",
     "year": 2016,
@@ -6585,19 +5766,6 @@
     "image": "https://cdn.rebrickable.com/media/sets/fig-008921.jpg",
     "teams": [
       "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-002205",
-    "name": "Spider-Man",
-    "year": 2016,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-002205.jpg",
-    "teams": [
-      "Avengers"
     ]
   },
   {
@@ -6705,49 +5873,10 @@
     ]
   },
   {
-    "id": "fig-014824",
-    "name": "Spider-Man, Medium Legs",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014824.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-017251",
-    "name": "Spider-Man, Medium Legs",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017251.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-017258",
-    "name": "Spider-Man, Medium Legs, Bicorn",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017258.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-005497",
     "name": "Spider-Man (Miles Morales), Black Hands",
     "year": 2019,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -6835,19 +5964,6 @@
     ]
   },
   {
-    "id": "fig-005597",
-    "name": "Spider-Man Noir without Shirt Tail",
-    "year": 2020,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005597.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-011793",
     "name": "Spider-Man Noir with Shirt Tail",
     "year": 2020,
@@ -6903,50 +6019,11 @@
     "id": "fig-011690",
     "name": "Spider-Man, SDCC Exclusive",
     "year": 2013,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-011690.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-012104",
-    "name": "Spider-Man (Spidey), Medium Legs",
-    "year": 2022,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 3,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012104.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-015914",
-    "name": "Spider-Man (Spidey), Medium Legs, Lime Spider Print",
-    "year": 2025,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015914.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-013526",
-    "name": "Spider-Man (Spidey), Medium Legs, White Spider Print",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013526.jpg",
     "teams": [
       "Spider-Friends"
     ]
@@ -6971,7 +6048,7 @@
     "universe": "MCU",
     "role": "Hero",
     "legs": "Yes",
-    "sets": 3,
+    "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-015929.jpg",
     "teams": [
       "Avengers"
@@ -6994,7 +6071,7 @@
     "id": "fig-016618",
     "name": "Spider-Man, Torn Suit",
     "year": 2025,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -7005,9 +6082,9 @@
   },
   {
     "id": "fig-005490",
-    "name": "Spider-Man with Blue Around Eyes",
+    "name": "Spider-Man with Blue Around Eyes, Red Boots",
     "year": 2019,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 7,
@@ -7043,19 +6120,6 @@
     ]
   },
   {
-    "id": "fig-005072",
-    "name": "Spider-Man with Plain Dual Molded Blue and Red Legs",
-    "year": 2015,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005072.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
     "id": "fig-005371",
     "name": "Spider-Man with Short Legs",
     "year": 2016,
@@ -7077,19 +6141,6 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005362.jpg",
-    "teams": [
-      "Spider-Friends"
-    ]
-  },
-  {
-    "id": "fig-016613",
-    "name": "Spider-Woman",
-    "year": 2025,
-    "universe": "Comics",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016613.jpg",
     "teams": [
       "Spider-Friends"
     ]
@@ -7277,19 +6328,6 @@
     ]
   },
   {
-    "id": "fig-005429",
-    "name": "Star-Lord (Peter Quill) in Dark Red Jacket",
-    "year": 2018,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005429.jpg",
-    "teams": [
-      "Guardians of the Galaxy"
-    ]
-  },
-  {
     "id": "fig-005425",
     "name": "Star-Lord with Short Legs",
     "year": 2018,
@@ -7395,7 +6433,7 @@
     "id": "fig-017667",
     "name": "Tarantula (Marvel)",
     "year": 2026,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 2,
@@ -7486,79 +6524,14 @@
     ]
   },
   {
-    "id": "fig-016640",
-    "name": "Thanos, Dark Blue and Gold Outfit, Dark Blue Arms",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016640.jpg",
-    "teams": [
-      "Black Order"
-    ]
-  },
-  {
-    "id": "fig-014184",
-    "name": "Thanos, Dark Blue and Gold Outfit, Gold Helmet",
-    "year": 2023,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014184.jpg",
-    "teams": [
-      "Black Order"
-    ]
-  },
-  {
-    "id": "fig-013383",
-    "name": "Thanos, Dark Blue and Gold Outfit, Medium Lavender Arms",
-    "year": 2023,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013383.jpg",
-    "teams": [
-      "Black Order"
-    ]
-  },
-  {
-    "id": "fig-016226",
-    "name": "Thanos, Gold Shoulder Guard",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016226.jpg",
-    "teams": [
-      "Black Order"
-    ]
-  },
-  {
     "id": "fig-005592",
     "name": "Thanos in Dark Blue and Gold Outfit",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005592.jpg",
-    "teams": [
-      "Black Order"
-    ]
-  },
-  {
-    "id": "fig-011095",
-    "name": "Thanos in Dark Blue and Gold Outfit (Plain Legs)",
-    "year": 2021,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 2,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011095.jpg",
     "teams": [
       "Black Order"
     ]
@@ -7580,7 +6553,7 @@
     "id": "fig-005310",
     "name": "Thanos with Dark Blue Arms (Big Fig)",
     "year": 2016,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -7632,7 +6605,7 @@
     "id": "fig-014218",
     "name": "The Amazing Spider-Man",
     "year": 2023,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -7658,7 +6631,7 @@
     "id": "fig-000279",
     "name": "The Collector",
     "year": 2014,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -7669,7 +6642,7 @@
     "id": "fig-014596",
     "name": "The Lizard",
     "year": 2024,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -7678,7 +6651,7 @@
   },
   {
     "id": "fig-005018",
-    "name": "The Mandarin",
+    "name": "The Mandarin, Sleeveless",
     "year": 2013,
     "universe": "MCU",
     "role": "Villain",
@@ -7845,19 +6818,6 @@
     ]
   },
   {
-    "id": "fig-015968",
-    "name": "Thor, Dark Tan Hair, Fabric Cape",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015968.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-016639",
     "name": "Thor, Dark Tan Hair, Rubber Cape",
     "year": 2025,
@@ -7913,7 +6873,7 @@
     "id": "fig-009582",
     "name": "Thor, Red Cape, Tan Hair",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
@@ -8056,7 +7016,7 @@
     "id": "fig-005591",
     "name": "Thor with Printed Cape Front and Pearl Dark Gray Legs",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 3,
@@ -8095,7 +7055,7 @@
     "id": "fig-017674",
     "name": "Tombstone",
     "year": 2026,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -8132,24 +7092,11 @@
     "id": "fig-010278",
     "name": "Tony Stark, Light Bluish Grey Shirt",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-010278.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-014446",
-    "name": "Tony Stark, Neck Bracket",
-    "year": 2023,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014446.jpg",
     "teams": [
       "Avengers"
     ]
@@ -8221,7 +7168,7 @@
     "id": "fig-015925",
     "name": "Ultron",
     "year": 2025,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
@@ -8243,7 +7190,7 @@
     "id": "fig-017702",
     "name": "Ultron (Iron Man and His Awesome Friends)",
     "year": 2026,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -8305,19 +7252,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005055.jpg",
-    "teams": [
-      "Ultron Sentries"
-    ]
-  },
-  {
-    "id": "fig-005616",
-    "name": "Ultron Sentry with Neck Armor",
-    "year": 2015,
-    "universe": "MCU",
-    "role": "Villain",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005616.jpg",
     "teams": [
       "Ultron Sentries"
     ]
@@ -8396,9 +7330,9 @@
   },
   {
     "id": "fig-017904",
-    "name": "Venom",
+    "name": "Venom, Tom Hardy",
     "year": 2026,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -8408,23 +7342,10 @@
     ]
   },
   {
-    "id": "fig-010396",
-    "name": "Venom, Arms on Back",
-    "year": 2020,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-010396.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
     "id": "fig-017268",
     "name": "Venom, Black Tentacles, Tan Teeth",
     "year": 2026,
-    "universe": "Comics",
+    "universe": "MCU",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -8442,19 +7363,6 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-014601.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
-    "id": "fig-016198",
-    "name": "Venom Doc Ock",
-    "year": 2025,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016198.jpg",
     "teams": [
       "Symbiotes"
     ]
@@ -8498,19 +7406,7 @@
       "Symbiotes"
     ]
   },
-  {
-    "id": "fig-011308",
-    "name": "Venom, Two Long and Two Short Tentacles",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011308.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
+ 
   {
     "id": "fig-004897",
     "name": "Venom with Black Tentacles",
@@ -8537,32 +7433,7 @@
       "Symbiotes"
     ]
   },
-  {
-    "id": "fig-011080",
-    "name": "Venom with Two Different Tentacles",
-    "year": 2021,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011080.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
-  {
-    "id": "fig-015919",
-    "name": "Venom with Two Identical Tentacles",
-    "year": 2025,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015919.jpg",
-    "teams": [
-      "Symbiotes"
-    ]
-  },
+ 
   {
     "id": "fig-014439",
     "name": "Vision, Tran-Light Blue Legs",
@@ -8606,7 +7477,7 @@
     "id": "fig-005601",
     "name": "Vulture in Dark Green Outfit with Lime Wings",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comic",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -8617,7 +7488,7 @@
     "id": "fig-005493",
     "name": "Vulture in Dark Green Outfit with Neck Bracket",
     "year": 2019,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 1,
@@ -8673,36 +7544,10 @@
     ]
   },
   {
-    "id": "fig-016237",
-    "name": "War Machine, Black Neck Bracket",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016237.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-012854",
-    "name": "War Machine, Black Outfit with 2 Neck Brackets",
-    "year": 2022,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012854.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-009398",
     "name": "War Machine, Black Outfit with Neck Bracket",
     "year": 2020,
-    "universe": "MCU",
+    "universe": "Comic",
     "role": "Hero",
     "legs": "Yes",
     "sets": 2,
@@ -8746,32 +7591,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-014629.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-014730",
-    "name": "War Machine, Trans-Clear Neck Bracket, Dark Bluish Gray Hands",
-    "year": 2024,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014730.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-016655",
-    "name": "War Machine, Trans-Clear Neck Bracket, Pearl Titanium Hands",
-    "year": 2025,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016655.jpg",
     "teams": [
       "Avengers"
     ]
