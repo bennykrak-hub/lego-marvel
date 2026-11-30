@@ -800,7 +800,7 @@ return {
 function updatestatsDisplay(){
   const stats=readstats();
   $('gamesPlayed').textContent=stats.played;
-  $('gamesWon').textContent=statswins;
+  $('gamesWon').textContent=stats.wins;
   $('winPercent').textContent=stats.played
     ?Math.round(stats.wins/stats.played*100)+'%'
     :'0%';
