@@ -555,8 +555,8 @@ input:focus-visible{
     gap:4px;
   }
 }
-  /* DAILY Stats NOTE */
-.Stats-note{
+  /* DAILY stats NOTE */
+.stats-note{
   color:#aab1bd;
   font-size:12px;
   margin-top:12px;
@@ -582,16 +582,16 @@ input:focus-visible{
 </div>
   <main>
 <div class="topbar"><div class="chip" id="puzzleDate">⭐ DAILY Mission</div><div class="mode-switch" aria-label="Game mode"><button id="dailyMode" class="active" type="button">📅 Daily Challenge</button>
-<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading Database…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="StatsButton" type="button">📊 Stats</button></div>
-<div class="info" id="StatsPanel" style="display:none">
-  <h2>Your Daily Stats</h2>
+<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading Database…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="statsButton" type="button">📊 stats</button></div>
+<div class="info" id="statsPanel" style="display:none">
+  <h2>Your Daily stats</h2>
   <p>Daily challenges played: <strong id="gamesPlayed">0</strong></p>
   <p>Daily challenges won: <strong id="gamesWon">0</strong></p>
   <p>Win percentage: <strong id="winPercent">0%</strong></p>
   <p>Current daily streak: <strong id="currentStreak">0</strong></p>
   <p>Best daily streak: <strong id="bestStreak">0</strong></p>
-  <p class="Stats-note">Practice rounds do not affect these statistics.</p>
-  <button class="secondary" id="closeStats" type="button">Close</button>
+  <p class="stats-note">Practice rounds do not affect these statistics.</p>
+  <button class="secondary" id="closestats" type="button">Close</button>
 </div>
   <section class="game-card">
 <div class="game-title"><h1>Guess the minifigure</h1><p>Choose a figure from the Database. Each guess reveals clues.</p></div>
@@ -753,7 +753,7 @@ function loadDaily(){
     }
   }catch(e){}
 }
-function readStats(){
+function readstats(){
   const defaults={
     played:0,
     wins:0,
@@ -763,7 +763,7 @@ function readStats(){
   };
   try{
     const raw=JSON.parse(
-      localStorage.getItem('mmm-Stats')||'null'
+      localStorage.getItem('mmm-stats')||'null'
     );
     if(!raw||typeof raw!=='object'||Array.isArray(raw)){
       return defaults;
@@ -797,42 +797,42 @@ return {
     return defaults;
   }
 }
-function updateStatsDisplay(){
-  const Stats=readStats();
-  $('gamesPlayed').textContent=Stats.played;
-  $('gamesWon').textContent=Statswins;
-  $('winPercent').textContent=Stats.played
-    ?Math.round(Stats.wins/Stats.played*100)+'%'
+function updatestatsDisplay(){
+  const stats=readstats();
+  $('gamesPlayed').textContent=stats.played;
+  $('gamesWon').textContent=statswins;
+  $('winPercent').textContent=stats.played
+    ?Math.round(stats.wins/stats.played*100)+'%'
     :'0%';
-  $('currentStreak').textContent=Stats.currentStreak;
-  $('streakBadge').textContent='🔥 Streak: '+Stats.currentStreak;
-  $('bestStreak').textContent=Stats.bestStreak||0;
+  $('currentStreak').textContent=stats.currentStreak;
+  $('streakBadge').textContent='🔥 Streak: '+stats.currentStreak;
+  $('bestStreak').textContent=stats.bestStreak||0;
 }
 function recordDailyResult(){
   if(mode!=='daily')return;
-  const Stats=readStats();
+  const stats=readstats();
   const won=guesses.some(g=>g.id===answer.id);
   els.end.classList.toggle('won',won);
 els.end.classList.toggle('lost',!won);
-  if(Stats.lastPlayed!==dailyDate){
-    Stats.played++;
-    if(won)Stats.wins++;
+  if(stats.lastPlayed!==dailyDate){
+    stats.played++;
+    if(won)stats.wins++;
     const yesterday=new Date(dailyDate+'T00:00:00Z');
     yesterday.setUTCDate(yesterday.getUTCDate()-1);
     const yesterdayDate=yesterday.toISOString().slice(0,10);
-    Stats.currentStreak=won
-      ?(Stats.lastPlayed===yesterdayDate?Stats.currentStreak+1:1)
+    stats.currentStreak=won
+      ?(stats.lastPlayed===yesterdayDate?stats.currentStreak+1:1)
       :0;
-    Stats.lastPlayed=dailyDate;
+    stats.lastPlayed=dailyDate;
   }
-  Stats.bestStreak=Math.max(
-    Stats.bestStreak||0,
-    Stats.currentStreak||0
+  stats.bestStreak=Math.max(
+    stats.bestStreak||0,
+    stats.currentStreak||0
   );
   try{
-    localStorage.setItem('mmm-Stats',JSON.stringify(Stats));
+    localStorage.setItem('mmm-stats',JSON.stringify(stats));
   }catch(e){}
-  updateStatsDisplay();
+  updatestatsDisplay();
 }
 function setMode(next){mode=next;els.daily.classList.toggle('active',mode==='daily');els.practice.classList.toggle('active',mode==='practice');els.date.textContent=mode==='daily'?'DAILY · '+dailyDate+' UTC':'PRACTICE ROUND';els.newPractice.style.display=mode==='practice'?'inline-block':'none';resetView();if(mode==='daily'){answer=dailyTarget();loadDaily();renderDots();buildBoard();if(finished)showEnd()}else{answer=figures[Math.floor(Math.random()*figures.length)];}}
 function hideSuggestions(){
@@ -1123,15 +1123,15 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
     saveDaily();
   }
 });
-$('StatsButton').addEventListener('click',()=>{
-  updateStatsDisplay();
-  const panel=$('StatsPanel');
+$('statsButton').addEventListener('click',()=>{
+  updatestatsDisplay();
+  const panel=$('statsPanel');
   panel.style.display=panel.style.display==='none'?'block':'none';
 });
-$('closeStats').addEventListener('click',()=>{
-  $('StatsPanel').style.display='none';
+$('closestats').addEventListener('click',()=>{
+  $('statsPanel').style.display='none';
 });
-    updateStatsDisplay();
+    updatestatsDisplay();
   init();
 })();
 </script>
