@@ -555,8 +555,8 @@ input:focus-visible{
     gap:4px;
   }
 }
-  /* DAILY S.H.I.E.L.DRecords NOTE */
-.S.H.I.E.L.DRecords-note{
+  /* DAILY Stats NOTE */
+.Stats-note{
   color:#aab1bd;
   font-size:12px;
   margin-top:12px;
@@ -582,16 +582,16 @@ input:focus-visible{
 </div>
   <main>
 <div class="topbar"><div class="chip" id="puzzleDate">⭐ DAILY Mission</div><div class="mode-switch" aria-label="Game mode"><button id="dailyMode" class="active" type="button">📅 Daily Challenge</button>
-<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading Database…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="S.H.I.E.L.DRecordsButton" type="button">📊 S.H.I.E.L.DRecords</button></div>
-<div class="info" id="S.H.I.E.L.DRecordsPanel" style="display:none">
-  <h2>Your Daily S.H.I.E.L.DRecords</h2>
+<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading Database…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="StatsButton" type="button">📊 Stats</button></div>
+<div class="info" id="StatsPanel" style="display:none">
+  <h2>Your Daily Stats</h2>
   <p>Daily challenges played: <strong id="gamesPlayed">0</strong></p>
   <p>Daily challenges won: <strong id="gamesWon">0</strong></p>
   <p>Win percentage: <strong id="winPercent">0%</strong></p>
   <p>Current daily streak: <strong id="currentStreak">0</strong></p>
   <p>Best daily streak: <strong id="bestStreak">0</strong></p>
-  <p class="S.H.I.E.L.DRecords-note">Practice rounds do not affect these statistics.</p>
-  <button class="secondary" id="closeS.H.I.E.L.DRecords" type="button">Close</button>
+  <p class="Stats-note">Practice rounds do not affect these statistics.</p>
+  <button class="secondary" id="closeStats" type="button">Close</button>
 </div>
   <section class="game-card">
 <div class="game-title"><h1>Guess the minifigure</h1><p>Choose a figure from the Database. Each guess reveals clues.</p></div>
@@ -753,7 +753,7 @@ function loadDaily(){
     }
   }catch(e){}
 }
-function read S.H.I.E.L.DRecords(){
+function read Stats(){
   const defaults={
     played:0,
     wins:0,
@@ -763,7 +763,7 @@ function read S.H.I.E.L.DRecords(){
   };
   try{
     const raw=JSON.parse(
-      localStorage.getItem('mmm-S.H.I.E.L.DRecords')||'null'
+      localStorage.getItem('mmm-Stats')||'null'
     );
     if(!raw||typeof raw!=='object'||Array.isArray(raw)){
       return defaults;
@@ -797,42 +797,42 @@ return {
     return defaults;
   }
 }
-function updateS.H.I.E.L.DRecordsDisplay(){
-  const S.H.I.E.L.DRrecords=readS.H.I.E.L.DRecords();
-  $('gamesPlayed').textContent=S.H.I.E.L.DRecords.played;
-  $('gamesWon').textContent=S.H.I.E.L.DRecords.wins;
-  $('winPercent').textContent=S.H.I.E.L.DRecords.played
-    ?Math.round(S.H.I.E.L.DRecords.wins/S.H.I.E.L.DRecords.played*100)+'%'
+function updateStatsDisplay(){
+  const Stats=readStats);
+  $('gamesPlayed').textContent=Stats.played;
+  $('gamesWon').textContent=Statswins;
+  $('winPercent').textContent=Stats.played
+    ?Math.round(Stats.wins/Stats.played*100)+'%'
     :'0%';
-  $('currentStreak').textContent=S.H.I.E.L.DRecords.currentStreak;
-  $('streakBadge').textContent='🔥 Streak: '+S.H.I.E.L.DRecords.currentStreak;
-  $('bestStreak').textContent=S.H.I.E.L.DRecords.bestStreak||0;
+  $('currentStreak').textContent=Stats.currentStreak;
+  $('streakBadge').textContent='🔥 Streak: '+Stats.currentStreak;
+  $('bestStreak').textContent=Stats.bestStreak||0;
 }
 function recordDailyResult(){
   if(mode!=='daily')return;
-  const S.H.I.E.L.DRecords=readS.H.I.E.L.DRecords();
+  const Stats=readStats();
   const won=guesses.some(g=>g.id===answer.id);
   els.end.classList.toggle('won',won);
 els.end.classList.toggle('lost',!won);
-  if(S.H.I.E.L.DRecords.lastPlayed!==dailyDate){
-    S.H.I.E.L.DRecords.played++;
-    if(won)S.H.I.E.L.DRecords.wins++;
+  if(Stats.lastPlayed!==dailyDate){
+    Stats.played++;
+    if(won)Stats.wins++;
     const yesterday=new Date(dailyDate+'T00:00:00Z');
     yesterday.setUTCDate(yesterday.getUTCDate()-1);
     const yesterdayDate=yesterday.toISOString().slice(0,10);
-    S.H.I.E.L.DRecords.currentStreak=won
-      ?(S.H.I.E.L.DRecords.lastPlayed===yesterdayDate?S.H.I.E.L.DRecords.currentStreak+1:1)
+    Stats.currentStreak=won
+      ?(Stats.lastPlayed===yesterdayDate?Stats.currentStreak+1:1)
       :0;
-    S.H.I.E.L.DRecords.lastPlayed=dailyDate;
+    Stats.lastPlayed=dailyDate;
   }
-  S.H.I.E.L.DRecords.bestStreak=Math.max(
-    S.H.I.E.L.DRecords.bestStreak||0,
-    S.H.I.E.L.DRecords.currentStreak||0
+  Stats.bestStreak=Math.max(
+    Stats.bestStreak||0,
+    Stats.currentStreak||0
   );
   try{
-    localStorage.setItem('mmm-S.H.I.E.L.DRecords',JSON.stringify(S.H.I.E.L.DRecords));
+    localStorage.setItem('mmm-Stats',JSON.stringify(Stats));
   }catch(e){}
-  updateS.H.I.E.L.DRecordsDisplay();
+  updateStatsDisplay();
 }
 function setMode(next){mode=next;els.daily.classList.toggle('active',mode==='daily');els.practice.classList.toggle('active',mode==='practice');els.date.textContent=mode==='daily'?'DAILY · '+dailyDate+' UTC':'PRACTICE ROUND';els.newPractice.style.display=mode==='practice'?'inline-block':'none';resetView();if(mode==='daily'){answer=dailyTarget();loadDaily();renderDots();buildBoard();if(finished)showEnd()}else{answer=figures[Math.floor(Math.random()*figures.length)];}}
 function hideSuggestions(){
@@ -1123,15 +1123,15 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
     saveDaily();
   }
 });
-$('S.H.I.E.L.DRecordsButton').addEventListener('click',()=>{
-  updateS.H.I.E.L.DRecordsDisplay();
-  const panel=$('S.H.I.E.L.DRecordsPanel');
+$('StatsButton').addEventListener('click',()=>{
+  updateStatsDisplay();
+  const panel=$('StatsPanel');
   panel.style.display=panel.style.display==='none'?'block':'none';
 });
-$('closeS.H.I.E.L.DRecords').addEventListener('click',()=>{
-  $('S.H.I.E.L.DRecordsPanel').style.display='none';
+$('closeStats').addEventListener('click',()=>{
+  $('StatsPanel').style.display='none';
 });
-    updateS.H.I.E.L.DRecordsDisplay();
+    updateStatsDisplay();
   init();
 })();
 </script>
