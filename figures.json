@@ -943,7 +943,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018195.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1162.t1.png",
     "teams": [
       "Avengers"
     ]
@@ -969,7 +969,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013187.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0028.t1.png",
     "teams": [
       "Avengers"
     ]
@@ -1410,7 +1410,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018134.jpg",
+    "image": "https://img.bricklink.com/M/sh1158.jpg",
     "teams": []
   },
   {
@@ -1523,7 +1523,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005388.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0387.t1.png",
     "teams": [
       "Guardians of the Galaxy"
     ]
@@ -1547,7 +1547,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 3,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018196.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1163.t1.png",
     "teams": []
   },
   {
@@ -1600,33 +1600,6 @@
       "Sinister Six"
     ]
   },
-
-  {
-    "id": "fig-012106",
-    "name": "Dr. Octopus / Doc Ock, Female, Flat Silver Arms",
-    "year": 2022,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012106.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
-  {
-    "id": "fig-013579",
-    "name": "Dr. Octopus / Doc Ock, Female, Light Bluish Gray Arms",
-    "year": 2023,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013579.jpg",
-    "teams": [
-      "Sinister Six"
-    ]
-  },
   {
     "id": "fig-016619",
     "name": "Dr. Octopus / Doc Ock Four-pointed Tentancles",
@@ -1648,7 +1621,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005334.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0284.t1.png",
     "teams": [
       "Sinister Six"
     ]
@@ -1752,7 +1725,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014221.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0891.t1.png",
     "teams": [
       "Sinister Six"
     ]
@@ -1813,7 +1786,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-009690.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0642.t1.png",
     "teams": [
       "Avengers"
     ]
@@ -2303,7 +2276,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017692.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1130.t1.png",
     "teams": [
       "Avengers"
     ]
@@ -2438,7 +2411,7 @@
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017668.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh1139.png",
     "teams": []
   },
   {
@@ -2579,7 +2552,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017671.jpg",
+    "image": "https://img.bricklink.com/M/sh1138.jpg",
     "teams": [
       "Avengers"
     ]
@@ -2624,23 +2597,10 @@
     ]
   },
   {
-    "id": "fig-017882",
-    "name": "Hulk, Dark Purple Legs",
-    "year": 2026,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017882.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
     "id": "fig-015356",
     "name": "Hulk, Dark Purple Pants, Dual Molded Legs, Smile",
     "year": 2024,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
@@ -3403,7 +3363,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013188.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0027.t1.png",
     "teams": [
       "Avengers"
     ]
@@ -3572,7 +3532,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-000788.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0044.t1.png",
     "teams": [
       "X-Men"
     ]
@@ -3650,7 +3610,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018207.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1174.t1.png",
     "teams": [
       "Fantastic Four"
     ]
@@ -3813,7 +3773,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018201.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1168.t1.png",
     "teams": [
       "X-Men"
     ]
@@ -3871,17 +3831,6 @@
     "legs": "Yes",
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-015396.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-017699",
-    "name": "Loki, Rubber Cape, Pearl Gold Outfit",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017699.jpg",
     "teams": []
   },
   {
@@ -3944,7 +3893,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018200.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1167.t1.png",
     "teams": [
       "Brotherhood of Mutants"
     ]
@@ -4009,7 +3958,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017691.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1129.t1.png",
     "teams": [
       "S.H.I.E.L.D."
     ]
@@ -4035,7 +3984,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-004610.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0601.t1.png",
     "teams": [
       "S.H.I.E.L.D."
     ]
@@ -4048,7 +3997,7 @@
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005611.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0597a.t1.png",
     "teams": []
   },
   {
@@ -4133,7 +4082,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011290.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0694.t1.png",
     "teams": [
       "Spider-Friends"
     ]
@@ -4314,7 +4263,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005389.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0386.t1.png",
     "teams": [
       "Guardians of the Galaxy"
     ]
@@ -4351,7 +4300,7 @@
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-004609.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0602.t1.png",
     "teams": []
   },
   {
@@ -4401,7 +4350,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017695.jpg",
+    "image": https://img.bricklink.com/ItemImage/MT/0/sh1133.t1.png",
     "teams": [
       "S.H.I.E.L.D."
     ]
@@ -4564,7 +4513,7 @@
     "role": "Civilian",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016227.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1039.t1.png",
     "teams": [
       "Stark Industries"
     ]
@@ -4751,7 +4700,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018202.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1169.t1.png",
     "teams": [
       "Brotherhood of Mutants"
     ]
@@ -4764,7 +4713,7 @@
     "role": "Villain",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011257.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0702.t1.png",
     "teams": [
       "Ten Rings"
     ]
@@ -4786,7 +4735,7 @@
     "id": "fig-015923",
     "name": "Red Hulk",
     "year": 2025,
-    "universe": "MCU",
+    "universe": "Comics",
     "role": "Villain",
     "legs": "No",
     "sets": 2,
@@ -4812,7 +4761,7 @@
     "role": "Villain",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015681.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1001.t1.png",
     "teams": []
   },
   {
@@ -4886,7 +4835,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018197.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1165.t1.png",
     "teams": [
       "Fantastic Four"
     ]
@@ -4999,20 +4948,20 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018204.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1171.t1.png",
     "teams": [
       "Thunderbolts"
     ]
   },
   {
     "id": "fig-016638",
-    "name": "Rocket Raccoon, Dakr Blue Jumpsuit",
+    "name": "Rocket Raccoon, Dark Blue Jumpsuit",
     "year": 2025,
     "universe": "MCU",
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016638.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1068.t1.png",
     "teams": [
       "Guardians of the Galaxy"
     ]
@@ -5359,7 +5308,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017672.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1137.t1.png",
     "teams": [
       "Sinister Six"
     ]
@@ -5372,7 +5321,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018192.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1160.t1.png",
     "teams": [
       "X-Men"
     ]
@@ -5422,7 +5371,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-012279.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh0520.png",
     "teams": []
   },
   {
@@ -5587,7 +5536,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011284.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0603.t1.png",
     "teams": [
       "Spider-Friends"
     ]
@@ -5665,7 +5614,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-000974.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0045.t1.png",
     "teams": [
       "Spider-Friends"
     ]
@@ -5756,7 +5705,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011793.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0614a.t1.png",
     "teams": [
       "Spider-Friends"
     ]
@@ -5808,7 +5757,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011690.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0139.t1.png",
     "teams": [
       "Spider-Friends"
     ]
@@ -5925,7 +5874,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011689.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0140.t1.png",
     "teams": [
       "Spider-Friends"
     ]
@@ -6055,7 +6004,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-011679.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0295.t1.png",
     "teams": [
       "Avengers"
     ]
@@ -6316,7 +6265,7 @@
     "role": "Villain",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-000279.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh0130.t1.png",
     "teams": []
   },
   {
@@ -6480,7 +6429,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018199.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1166.t1.png",
     "teams": [
       "Avengers"
     ]
@@ -6506,7 +6455,7 @@
     "role": "Hero",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-016639.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh1069.png",
     "teams": [
       "Avengers"
     ]
@@ -6809,17 +6758,6 @@
     ]
   },
   {
-    "id": "fig-015910",
-    "name": "Trapster",
-    "year": 2025,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015910.jpg",
-    "teams": []
-  },
-  {
     "id": "fig-011100",
     "name": "Ultimate Spider-Man",
     "year": 2021,
@@ -6852,17 +6790,6 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-016608.jpg",
-    "teams": []
-  },
-  {
-    "id": "fig-017702",
-    "name": "Ultron (Iron Man and His Awesome Friends)",
-    "year": 2026,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017702.jpg",
     "teams": []
   },
   {
@@ -6993,7 +6920,7 @@
     "role": "Villain",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017904.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1147.t1.png",
     "teams": [
       "Symbiotes"
     ]
@@ -7124,7 +7051,7 @@
     "role": "Villain",
     "legs": "No",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-005601.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MN/0/sh0618.png",
     "teams": []
   },
   {
@@ -7309,7 +7236,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-017694.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1132.t1.png",
     "teams": [
       "HYDRA"
     ]
@@ -7322,7 +7249,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-015931.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1016.t1.png",
     "teams": [
       "HYDRA"
     ]
@@ -7491,7 +7418,7 @@
     "role": "Hero",
     "legs": "Yes",
     "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-018205.jpg",
+    "image": "https://img.bricklink.com/ItemImage/MT/0/sh1172.t1.png",
     "teams": [
       "Thunderbolts"
     ]
@@ -7520,17 +7447,4 @@
       "Ravagers"
     ]
   },
-  {
-    "id": "fig-014828",
-    "name": "Zola",
-    "year": 2024,
-    "universe": "Comics",
-    "role": "Villain",
-    "legs": "No",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-014828.jpg",
-    "teams": [
-      "HYDRA"
-    ]
-  }
 ]
