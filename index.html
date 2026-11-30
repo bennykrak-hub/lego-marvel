@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111318">
-<title>Marvel Minifigure Mystery</title>
+<title>Marvel Minifigure Mission</title>
 <style>
 :root{
   color-scheme:dark;
@@ -555,8 +555,8 @@ input:focus-visible{
     gap:4px;
   }
 }
-  /* DAILY STATS NOTE */
-.stats-note{
+  /* DAILY Shieldrecords NOTE */
+.Shieldrecords-note{
   color:#aab1bd;
   font-size:12px;
   margin-top:12px;
@@ -565,7 +565,7 @@ input:focus-visible{
 </style>
 </head>
 <body>
-<header class="site-header"><div class="brand"><span class="brand-mark">MARVEL</span><span>MINIFIGURE MYSTERY</span></div><p class="tagline">One mystery minifigure. Eight guesses. One ultimate LEGO Marvel Challenge. How well do you know LEGO Marvel?</p></header>
+<header class="site-header"><div class="brand"><span class="brand-mark">MARVEL</span><span>MINIFIGURE Mission</span></div><p class="tagline">One mission minifigure. Eight guesses. One ultimate LEGO Marvel Challenge. How well do you know LEGO Marvel?</p></header>
 <div class="hero-backdrop" aria-hidden="true">
   <img class="hero-figure hero-1"
     src="https://cdn.rebrickable.com/media/sets/fig-011407.jpg">
@@ -581,20 +581,20 @@ input:focus-visible{
     src="https://cdn.rebrickable.com/media/sets/fig-005348.jpg">
 </div>
   <main>
-<div class="topbar"><div class="chip" id="puzzleDate">⭐ DAILY MYSTERY</div><div class="mode-switch" aria-label="Game mode"><button id="dailyMode" class="active" type="button">📅 Daily Challenge</button>
-<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading catalogue…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="statsButton" type="button">📊 Stats</button></div>
-<div class="info" id="statsPanel" style="display:none">
-  <h2>Your Daily Stats</h2>
+<div class="topbar"><div class="chip" id="puzzleDate">⭐ DAILY Mission</div><div class="mode-switch" aria-label="Game mode"><button id="dailyMode" class="active" type="button">📅 Daily Challenge</button>
+<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading Database…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="ShieldrecordsButton" type="button">📊 Shieldrecords</button></div>
+<div class="info" id="ShieldrecordsPanel" style="display:none">
+  <h2>Your Daily Shieldrecords</h2>
   <p>Daily challenges played: <strong id="gamesPlayed">0</strong></p>
   <p>Daily challenges won: <strong id="gamesWon">0</strong></p>
   <p>Win percentage: <strong id="winPercent">0%</strong></p>
   <p>Current daily streak: <strong id="currentStreak">0</strong></p>
   <p>Best daily streak: <strong id="bestStreak">0</strong></p>
-  <p class="stats-note">Practice rounds do not affect these statistics.</p>
-  <button class="secondary" id="closeStats" type="button">Close</button>
+  <p class="Shieldrecords-note">Practice rounds do not affect these statistics.</p>
+  <button class="secondary" id="closeShieldrecords" type="button">Close</button>
 </div>
   <section class="game-card">
-<div class="game-title"><h1>Guess the minifigure</h1><p>Choose a figure from the catalogue. Each guess reveals clues.</p></div>
+<div class="game-title"><h1>Guess the minifigure</h1><p>Choose a figure from the Database. Each guess reveals clues.</p></div>
 <div class="attempts" id="attemptDots" aria-label="Eight guesses"></div><div class="attempt-count" id="attemptCount">8 attempts remaining</div>
 <div class="search-wrap"><div class="search-row"><input
   id="figureSearch"
@@ -616,7 +616,7 @@ input:focus-visible{
   <p id="hintText" style="color:#aab1bd;font-size:13px"></p>
 </div>
 <div class="end-panel" id="endPanel">
- <img id="answerImage" class="answer-image" alt="Mystery minifigure">
+ <img id="answerImage" class="answer-image" alt="Mission minifigure">
   <h2 id="endTitle"></h2>
   <p id="endText"></p>
   <p id="answerDetails" class="answer-details"></p>
@@ -626,10 +626,10 @@ input:focus-visible{
   </div>
 </div>
  <div class="board-wrap"><div class="board" id="board">
- <div class="loading">Loading minifigure catalogue…</div></div></div>
-<div class="info"><h2>How to read the clues</h2><div class="legend"><span><i class="swatch green"></i>Exact match</span><span><i class="swatch yellow"></i>Close</span><span><i class="swatch red"></i>Different</span><span><i class="swatch gray"></i>Not in catalogue</span></div><p>Year: yellow means within 2 years. ↑ means the mystery figure is newer; ↓ means older. Set count uses a close range of 1 set. Blank catalogue data shows as a dash and is not scored.</p></div>
+ <div class="loading">Loading minifigure Database…</div></div></div>
+<div class="info"><h2>How to read the clues</h2><div class="legend"><span><i class="swatch green"></i>Exact match</span><span><i class="swatch yellow"></i>Close</span><span><i class="swatch red"></i>Different</span><span><i class="swatch gray"></i>Not in Database</span></div><p>Year: yellow means within 2 years. ↑ means the mission figure is newer; ↓ means older. Set count uses a close range of 1 set. Blank Database data shows as a dash and is not scored.</p></div>
 </section>
-<div class="data-note" id="dataNote">Catalogue data is being loaded.</div>
+<div class="data-note" id="dataNote">Database data is being loaded.</div>
 <div class="footer">Unofficial fan-made guessing game. LEGO and Marvel are trademarks of their respective owners. This project is not affiliated with or endorsed by LEGO or Marvel.</div>
 </main>
 <script>
@@ -652,7 +652,7 @@ function dailyTarget(){
   );
   if(!pool.length)return null;
   const targetIndex=
-    hash('marvel-minifigure-mystery-v1-'+dailyDate)
+    hash('marvel-minifigure-mission-v1-'+dailyDate)
     %pool.length;
   return pool[targetIndex];
 }
@@ -753,7 +753,7 @@ function loadDaily(){
     }
   }catch(e){}
 }
-function readStats(){
+function readShieldrecords(){
   const defaults={
     played:0,
     wins:0,
@@ -763,7 +763,7 @@ function readStats(){
   };
   try{
     const raw=JSON.parse(
-      localStorage.getItem('mmm-stats')||'null'
+      localStorage.getItem('mmm-Shieldrecords')||'null'
     );
     if(!raw||typeof raw!=='object'||Array.isArray(raw)){
       return defaults;
@@ -797,42 +797,42 @@ return {
     return defaults;
   }
 }
-function updateStatsDisplay(){
-  const stats=readStats();
-  $('gamesPlayed').textContent=stats.played;
-  $('gamesWon').textContent=stats.wins;
-  $('winPercent').textContent=stats.played
-    ?Math.round(stats.wins/stats.played*100)+'%'
+function updateShieldrecordsDisplay(){
+  const Shieldrecords=readShieldrecords();
+  $('gamesPlayed').textContent=Shieldrecords.played;
+  $('gamesWon').textContent=Shieldrecords.wins;
+  $('winPercent').textContent=Shieldrecords.played
+    ?Math.round(Shieldrecords.wins/Shieldrecords.played*100)+'%'
     :'0%';
-  $('currentStreak').textContent=stats.currentStreak;
-  $('streakBadge').textContent='🔥 Streak: '+stats.currentStreak;
-  $('bestStreak').textContent=stats.bestStreak||0;
+  $('currentStreak').textContent=Shieldrecords.currentStreak;
+  $('streakBadge').textContent='🔥 Streak: '+Shieldrecords.currentStreak;
+  $('bestStreak').textContent=Shieldrecords.bestStreak||0;
 }
 function recordDailyResult(){
   if(mode!=='daily')return;
-  const stats=readStats();
+  const Shieldrecords=readShieldrecords();
   const won=guesses.some(g=>g.id===answer.id);
   els.end.classList.toggle('won',won);
 els.end.classList.toggle('lost',!won);
-  if(stats.lastPlayed!==dailyDate){
-    stats.played++;
-    if(won)stats.wins++;
+  if(Shieldrecords.lastPlayed!==dailyDate){
+    Shieldrecords.played++;
+    if(won)Shieldrecords.wins++;
     const yesterday=new Date(dailyDate+'T00:00:00Z');
     yesterday.setUTCDate(yesterday.getUTCDate()-1);
     const yesterdayDate=yesterday.toISOString().slice(0,10);
-    stats.currentStreak=won
-      ?(stats.lastPlayed===yesterdayDate?stats.currentStreak+1:1)
+    Shieldrecords.currentStreak=won
+      ?(Shieldrecords.lastPlayed===yesterdayDate?Shieldrecords.currentStreak+1:1)
       :0;
-    stats.lastPlayed=dailyDate;
+    Shieldrecords.lastPlayed=dailyDate;
   }
-  stats.bestStreak=Math.max(
-    stats.bestStreak||0,
-    stats.currentStreak||0
+  Shieldrecords.bestStreak=Math.max(
+    Shieldrecords.bestStreak||0,
+    Shieldrecords.currentStreak||0
   );
   try{
-    localStorage.setItem('mmm-stats',JSON.stringify(stats));
+    localStorage.setItem('mmm-Shieldrecords',JSON.stringify(Shieldrecords));
   }catch(e){}
-  updateStatsDisplay();
+  updateShieldrecordsDisplay();
 }
 function setMode(next){mode=next;els.daily.classList.toggle('active',mode==='daily');els.practice.classList.toggle('active',mode==='practice');els.date.textContent=mode==='daily'?'DAILY · '+dailyDate+' UTC':'PRACTICE ROUND';els.newPractice.style.display=mode==='practice'?'inline-block':'none';resetView();if(mode==='daily'){answer=dailyTarget();loadDaily();renderDots();buildBoard();if(finished)showEnd()}else{answer=figures[Math.floor(Math.random()*figures.length)];}}
 function hideSuggestions(){
@@ -936,14 +936,14 @@ function showEnd(){
   els.end.classList.toggle('lost',!won);
   recordDailyResult();
   els.endTitle.textContent=won
-    ?(mode==='daily'?'You’re a true LEGO Marvel expert!':'You found the mystery minifigure!')
+    ?(mode==='daily'?'You’re a true LEGO Marvel expert!':'You found the mission minifigure!')
     :'Game over';
   const answerLine=`The answer was ${answer.name}${answer.year?' ('+answer.year+')':''}.`;
   const resultLine=won
     ?'Solved in '+guesses.length+' '+(guesses.length===1?'guess':'guesses')+'.'
     :'You used all your guesses.';
   const dailyLine=mode==='daily'
-    ?' Come back tomorrow for a new mystery!'
+    ?' Come back tomorrow for a new mission!'
     :(won?' Great job!':'Try another practice round to keep playing.');
   els.endText.textContent=answerLine+' '+resultLine+dailyLine;
   const details=[
@@ -961,7 +961,7 @@ $('answerDetails').textContent=details.join(' • ');
   els.guess.disabled=true;
   els.search.disabled=true;
 }
-function shareText(){const won=guesses.some(g=>g.id===answer.id);let s=`Marvel Minifigure Mystery · ${mode==='daily'?dailyDate:'Practice Round'}\n${won?guesses.length+'/8':'X/8'}\n`;guesses.forEach(g=>{const cs=clues(g,answer);s+=cs.map(c=>c.status==='good'?'🟩':c.status==='partial'?'🟨':c.status==='bad'?'🟥':'⬜').join('')+'\n'});s+='Play:https://bennykrak-hub.github.io/lego-marvel/';return s}
+function shareText(){const won=guesses.some(g=>g.id===answer.id);let s=`Marvel Minifigure Mission · ${mode==='daily'?dailyDate:'Practice Round'}\n${won?guesses.length+'/8':'X/8'}\n`;guesses.forEach(g=>{const cs=clues(g,answer);s+=cs.map(c=>c.status==='good'?'🟩':c.status==='partial'?'🟨':c.status==='bad'?'🟥':'⬜').join('')+'\n'});s+='Play:https://bennykrak-hub.github.io/lego-marvel/';return s}
 async function share(){const txt=shareText();try{if(navigator.share)await navigator.share({text:txt});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);showNotice('Result copied to clipboard!')}else{window.prompt('Copy your result:',txt)}}catch(e){if(e.name!=='AbortError')showNotice('Could not share automatically. You can copy the result from the prompt.')}}
 function newPractice(){
   setMode('practice');
@@ -977,7 +977,7 @@ async function init(){
     }
     const data=await res.json();
     if(!Array.isArray(data)){
-      throw new Error('Catalogue data is not in the expected format');
+      throw new Error('Database data is not in the expected format');
     }
     function isValidFigure(f){
   if(!f || typeof f!=='object' || Array.isArray(f)){
@@ -1033,7 +1033,7 @@ async function init(){
 figures=data.filter(isValidFigure);
 if(invalidFigures.length){
   console.warn(
-    'Invalid minifigure catalogue entries:',
+    'Invalid minifigure Database entries:',
     invalidFigures
   );
 }
@@ -1055,7 +1055,7 @@ if(duplicateIds.length){
       throw new Error('No valid minifigures found');
     }
     els.pool.textContent=figures.length+' figures';
-    els.dataNote.textContent=`Loaded ${figures.length} catalogue entries. Figure images and set appearances come from the online catalogue when available; unverified clues remain blank.`;
+    els.dataNote.textContent=`Loaded ${figures.length} Database entries. Figure images and set appearances come from the online Database when available; unverified clues remain blank.`;
     dailyDate=utcDate();
     answer=dailyTarget();
     setMode('daily');
@@ -1064,12 +1064,12 @@ if(duplicateIds.length){
     els.board.replaceChildren();
     const message=document.createElement('div');
     message.className='loading';
-    message.textContent='Could not load the minifigure catalogue. Check your connection and try again.';
+    message.textContent='Could not load the minifigure Database. Check your connection and try again.';
     els.board.appendChild(message);
     const retry=document.createElement('button');
     retry.type='button';
     retry.className='secondary';
-    retry.textContent='↻ Retry loading catalogue';
+    retry.textContent='↻ Retry loading Database';
     retry.style.display='block';
     retry.style.margin='12px auto';
     retry.addEventListener('click',()=>{
@@ -1078,8 +1078,8 @@ if(duplicateIds.length){
       init();
     });
     els.board.appendChild(retry);
-    els.pool.textContent='Catalogue unavailable';
-    els.dataNote.textContent='The catalogue could not be loaded.';
+    els.pool.textContent='Database unavailable';
+    els.dataNote.textContent='The Database could not be loaded.';
     showNotice('Loading error: '+err.message);
   }
 }
@@ -1123,15 +1123,15 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
     saveDaily();
   }
 });
-$('statsButton').addEventListener('click',()=>{
-  updateStatsDisplay();
-  const panel=$('statsPanel');
+$('ShieldrecordsButton').addEventListener('click',()=>{
+  updateShieldrecordsDisplay();
+  const panel=$('ShieldrecordsPanel');
   panel.style.display=panel.style.display==='none'?'block':'none';
 });
-$('closeStats').addEventListener('click',()=>{
-  $('statsPanel').style.display='none';
+$('closeShieldrecords').addEventListener('click',()=>{
+  $('ShieldrecordsPanel').style.display='none';
 });
-    updateStatsDisplay();
+    updateShieldrecordsDisplay();
   init();
 })();
 </script>
