@@ -645,16 +645,22 @@ let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily'
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function dailyTarget(){
-  const pool=[...figures].sort(
-    (a,b)=>a.name.localeCompare(b.name)
-      ||a.year-b.year
-      ||String(a.id).localeCompare(String(b.id))
-  );
-  if(!pool.length)return null;
-  const targetIndex=
-    hash('marvel-minifigure-mystery-v1-'+dailyDate)
-    %pool.length;
-  return pool[targetIndex];
+  const pool = [...figures].filter(f => f.id);
+  if (!pool.length) return null;
+  let target = null;
+  let bestScore = -1;
+  for (const figure of pool) {
+    const score = hash(
+      'marvel-minifigure-mystery-v2-' +
+      dailyDate + '-' +
+      String(figure.id)
+    );
+    if (score > bestScore) {
+      bestScore = score;
+      target = figure;
+    }
+  }
+  return target;
 }
 function showNotice(msg){els.notice.textContent=msg;els.notice.classList.add('show')}
 function clearNotice(){els.notice.textContent='';els.notice.classList.remove('show')}
