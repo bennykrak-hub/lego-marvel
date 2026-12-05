@@ -665,7 +665,11 @@ function dailyTarget(){
 function showNotice(msg){els.notice.textContent=msg;els.notice.classList.add('show')}
 function clearNotice(){els.notice.textContent='';els.notice.classList.remove('show')}
 function norm(v){return v===null||v===undefined||v===''?null:v}
-function same(a,b){return norm(a)!==null&&norm(b)!==null&&String(a).toLowerCase()===String(b).toLowerCase()}
+function same(a,b){
+  return norm(a)!==null&&
+    norm(b)!==null&&
+    String(a).toLowerCase()===
+  String(b).toLowerCase()}
 function numericClue(guess,target,close){if(guess===null||target===null)return{cls:'unknown',text:'—',status:'unknown'};if(guess===target)return{cls:'good',text:String(guess),status:'good'};let d=Math.abs(guess-target),arrow=target>guess?'↑':'↓';return{cls:d<=close?'partial':'bad',text:String(guess)+' '+arrow,status:d<=close?'partial':'bad',arrow}}
 function exactClue(g,t,key,formatter=v=>String(v)){
   if(norm(g[key])===null||norm(t[key])===null){
