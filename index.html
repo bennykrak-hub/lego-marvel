@@ -909,12 +909,15 @@ function loadDaily(){
 }
 function readstats(){
   const defaults={
-    played:0,
-    wins:0,
-    currentStreak:0,
-    bestStreak:0,
-    lastPlayed:''
-  };
+  played:0,
+  wins:0,
+  currentStreak:0,
+  bestStreak:0,
+  lastPlayed:'',
+  noHintWin:false,
+  firstGuessWin:false,
+  finalGuessWin:false
+};
   try{
     const raw=JSON.parse(
       localStorage.getItem('mmm-stats')||'null'
@@ -945,7 +948,10 @@ return {
   bestStreak,
   lastPlayed:typeof raw.lastPlayed==='string'
     ?raw.lastPlayed
-    :''
+    :'',
+  noHintWin:raw.noHintWin===true,
+  firstGuessWin:raw.firstGuessWin===true,
+  finalGuessWin:raw.finalGuessWin===true
 };
   }catch(e){
     return defaults;
@@ -971,6 +977,11 @@ els.end.classList.toggle('lost',!won);
   if(stats.lastPlayed!==dailyDate){
     stats.played++;
     if(won)stats.wins++;
+    if(won){
+  if(!hintUsed)stats.noHintWin=true;
+  if(guesses.length===1)stats.firstGuessWin=true;
+  if(guesses.length===MAX)stats.finalGuessWin=true;
+}
     const yesterday=new Date(dailyDate+'T00:00:00Z');
     yesterday.setUTCDate(yesterday.getUTCDate()-1);
     const yesterdayDate=yesterday.toISOString().slice(0,10);
@@ -987,6 +998,7 @@ els.end.classList.toggle('lost',!won);
     localStorage.setItem('mmm-stats',JSON.stringify(stats));
   }catch(e){}
   updatestatsDisplay();
+  checkAchievements();
 }
 function setMode(next){mode=next;els.daily.classList.toggle('active',mode==='daily');els.practice.classList.toggle('active',mode==='practice');els.date.textContent=mode==='daily'?'DAILY · '+dailyDate+' UTC':'PRACTICE ROUND';els.newPractice.style.display=mode==='practice'?'inline-block':'none';resetView();if(mode==='daily'){answer=dailyTarget();loadDaily();renderDots();buildBoard();if(finished)showEnd()}else{answer=figures[Math.floor(Math.random()*figures.length)];}}
 function hideSuggestions(){
