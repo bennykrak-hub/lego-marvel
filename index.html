@@ -902,7 +902,14 @@ function renderAchievements() {
     const progressText = document.createElement('p');
     progressText.textContent =
       `Progress: ${current}/${progress.target}`;
-    item.append(title, description, progressText);
+const progressTrack = document.createElement('div');
+progressTrack.className = 'achievement-progress-track';
+const progressFill = document.createElement('div');
+progressFill.className = 'achievement-progress-fill';
+progressFill.style.width =
+  `${(current / progress.target) * 100}%`;
+progressTrack.appendChild(progressFill);
+    item.append(title, description, progressText, progressTrack);
     list.appendChild(item);
   });
 }
