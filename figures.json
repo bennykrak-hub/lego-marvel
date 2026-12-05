@@ -138,7 +138,9 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-011305.jpg",
-    "teams": []
+    "teams": [
+      "Daily Bugle"
+    ]
   },
   {
     "id": "fig-012092",
@@ -416,7 +418,7 @@
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005225.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -429,7 +431,7 @@
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-011406.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -442,7 +444,7 @@
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-013139.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -455,7 +457,7 @@
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-012417.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -468,7 +470,7 @@
     "sets": 4,
     "image": "https://cdn.rebrickable.com/media/sets/fig-015924.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -481,7 +483,7 @@
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005589.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -494,7 +496,7 @@
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005444.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -507,7 +509,7 @@
     "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005434.jpg",
     "teams": [
-      "Avengers"
+      "Wakandans"
     ]
   },
   {
@@ -1343,7 +1345,9 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-011294.jpg",
-    "teams": []
+    "teams": [
+      "Defenders"
+    ]
   },
   {
     "id": "fig-004582",
@@ -1354,7 +1358,9 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-004582.jpg",
-    "teams": []
+    "teams": [
+      "X-Men"
+    ]
   },
   {
     "id": "fig-011687",
@@ -1365,7 +1371,9 @@
     "legs": "No",
     "sets": 1,
     "image": "https://img.bricklink.com/ItemImage/MT/0/sh0427.t1.png",
-    "teams": []
+    "teams": [
+      "X-Men"
+    ]
   },
   {
     "id": "fig-012906",
@@ -1376,7 +1384,9 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-012906.jpg",
-    "teams": []
+    "teams": [
+      "Masters of the Mystic Arts" 
+    ]
   },
   {
     "id": "fig-011262",
@@ -1752,7 +1762,9 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005442.jpg",
-    "teams": []
+    "teams": [
+      "Wakandans"
+    ]
   },
   {
     "id": "fig-005445",
@@ -1763,7 +1775,9 @@
     "legs": "No",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-005445.jpg",
-    "teams": []
+    "teams": [
+      "Wakandans"
+    ]
   },
   {
     "id": "fig-004885",
@@ -5372,7 +5386,9 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://img.bricklink.com/ItemImage/MN/0/sh0520.png",
-    "teams": []
+    "teams": [
+      "X-Men"
+    ]
   },
   {
     "id": "fig-005075",
@@ -6323,7 +6339,9 @@
     "legs": "Yes",
     "sets": 1,
     "image": "https://cdn.rebrickable.com/media/sets/fig-011310.jpg",
-    "teams": []
+    "teams": [
+      "Defenders"
+    ]
   },
   {
     "id": "fig-005028",
