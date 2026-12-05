@@ -679,10 +679,65 @@ input:focus-visible{
 (()=>{
 'use strict';
 const MAX=8, DATA_URL='./figures.json';
+  const ACHIEVEMENTS = [
+  {
+    id:'first_victory',
+    name:'First Victory',
+    description:'Win your first Daily game.',
+    check:s=>s.wins>=1
+  },
+  {
+    id:'getting_started',
+    name:'Getting Started',
+    description:'Complete your first Daily game.',
+    check:s=>s.played>=1
+  },
+  {
+    id:'no_help',
+    name:'No Help Needed',
+    description:'Win a Daily game without using a hint.',
+    check:s=>s.noHintWin
+  },
+  {
+    id:'perfect',
+    name:'Perfect Detective',
+    description:'Win a Daily game on your first guess.',
+    check:s=>s.firstGuessWin
+  },
+  {
+    id:'persistence',
+    name:'Persistence',
+    description:'Win a Daily game using your final guess.',
+    check:s=>s.finalGuessWin
+  },
+  {
+    id:'regular',
+    name:'Regular Player',
+    description:'Complete 7 Daily games.',
+    check:s=>s.played>=7
+  },
+  {
+    id:'dedicated',
+    name:'Dedicated',
+    description:'Complete 30 Daily games.',
+    check:s=>s.played>=30
+  },
+  {
+    id:'winning_streak',
+    name:'Winning Streak',
+    description:'Win 5 Daily games in a row.',
+    check:s=>s.bestStreak>=5
+  },
+  {
+    id:'marvel_expert',
+    name:'Marvel Expert',
+    description:'Win 10 Daily games in a row.',
+    check:s=>s.bestStreak>=10
+  }
+];
 const $=id=>document.getElementById(id);
 const els={search:$('figureSearch'),guess:$('guessButton'),suggestions:$('suggestions'),board:$('board'),dots:$('attemptDots'),count:$('attemptCount'),notice:$('notice'),end:$('endPanel'),answerImage:$('answerImage'),endTitle:$('endTitle'),endText:$('endText'),share:$('shareButton'),newPractice:$('newPracticeButton'),daily:$('dailyMode'),practice:$('practiceMode'),date:$('puzzleDate'),pool:$('poolCount'),dataNote:$('dataNote')};
 let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate='';
- 
   function utcDate(){
   return new Date().toISOString().slice(0,10);
 }
