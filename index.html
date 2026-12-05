@@ -735,6 +735,51 @@ const MAX=8, DATA_URL='./figures.json';
     check:s=>s.bestStreak>=10
   }
 ];
+  function readAchievements() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('mmm-achievements') || '[]');
+    return Array.isArray(raw)
+      ? raw.filter(id => ACHIEVEMENTS.some(a => a.id === id))
+      : [];
+  } catch(e) {
+    return [];
+  }
+}
+function checkAchievements() {
+  const stats = readstats();
+  const unlocked = readAchievements();
+  let changed = false;
+  for (const achievement of ACHIEVEMENTS) {
+    if (!unlocked.includes(achievement.id) && achievement.check(stats)) {
+      unlocked.push(achievement.id);
+      changed = true;
+    }
+  }
+  if (changed) {
+    try {
+      localStorage.setItem('mmm-achievements', JSON.stringify(unlocked));
+    } catch(e) {}
+  }
+  renderAchievements();
+}
+function renderAchievements() {
+  const unlocked = readAchievements();
+  $('achievementProgress').textContent =
+    `${unlocked.length} / ${ACHIEVEMENTS.length} unlocked`;
+  const list = $('achievementList');
+  list.replaceChildren();
+  ACHIEVEMENTS.forEach(achievement => {
+    const isUnlocked = unlocked.includes(achievement.id);
+    const item = document.createElement('div');
+    item.className = 'achievement-item' + (isUnlocked ? ' unlocked' : '');
+    const title = document.createElement('strong');
+    title.textContent = (isUnlocked ? '🏆 ' : '🔒 ') + achievement.name;
+    const description = document.createElement('p');
+    description.textContent = achievement.description;
+    item.append(title, description);
+    list.appendChild(item);
+  });
+}
 const $=id=>document.getElementById(id);
 const els={search:$('figureSearch'),guess:$('guessButton'),suggestions:$('suggestions'),board:$('board'),dots:$('attemptDots'),count:$('attemptCount'),notice:$('notice'),end:$('endPanel'),answerImage:$('answerImage'),endTitle:$('endTitle'),endText:$('endText'),share:$('shareButton'),newPractice:$('newPracticeButton'),daily:$('dailyMode'),practice:$('practiceMode'),date:$('puzzleDate'),pool:$('poolCount'),dataNote:$('dataNote')};
 let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate='';
