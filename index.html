@@ -759,20 +759,8 @@ input:focus-visible{
 (()=>{
 'use strict';
 const MAX=8, DATA_URL='./figures.json';
-  let achievementToastTimer;
-function showAchievementToast(achievements) {
-  const toast = $('achievementToast');
-  const message = achievements.map(a => a.name).join(', ');
-  $('achievementToastText').textContent = message;
-  toast.classList.remove('show');
-  void toast.offsetWidth;
-  toast.classList.add('show');
-  clearTimeout(achievementToastTimer);
-  achievementToastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3500);
-}
-  const ACHIEVEMENTS = [
+let achievementToastTimer;
+const ACHIEVEMENTS = [
   {
     id:'first_victory',
     name:'First Victory',
@@ -828,9 +816,11 @@ function showAchievementToast(achievements) {
     check:s=>s.bestStreak>=10
   }
 ];
-  function readAchievements() {
+function readAchievements() {
   try {
-    const raw = JSON.parse(localStorage.getItem('mmm-achievements') || '[]');
+    const raw = JSON.parse(
+      localStorage.getItem('mmm-achievements') || '[]'
+    );
     return Array.isArray(raw)
       ? raw.filter(id => ACHIEVEMENTS.some(a => a.id === id))
       : [];
@@ -843,26 +833,24 @@ function checkAchievements(notify = false) {
   const unlocked = readAchievements();
   const newlyUnlocked = [];
   for (const achievement of ACHIEVEMENTS) {
-    if (!unlocked.includes(achievement.id) && achievement.check(stats)) {
+    if (
+      !unlocked.includes(achievement.id) &&
+      achievement.check(stats)
+    ) {
       unlocked.push(achievement.id);
       newlyUnlocked.push(achievement);
     }
   }
   if (newlyUnlocked.length > 0) {
     try {
-      localStorage.setItem('mmm-achievements', JSON.stringify(unlocked));
+      localStorage.setItem(
+        'mmm-achievements',
+        JSON.stringify(unlocked)
+      );
     } catch(e) {}
     if (notify) {
       showAchievementToast(newlyUnlocked);
     }
-  }
-  renderAchievements();
-}
-  }
-  if (changed) {
-    try {
-      localStorage.setItem('mmm-achievements', JSON.stringify(unlocked));
-    } catch(e) {}
   }
   renderAchievements();
 }
@@ -875,16 +863,17 @@ function renderAchievements() {
   ACHIEVEMENTS.forEach(achievement => {
     const isUnlocked = unlocked.includes(achievement.id);
     const item = document.createElement('div');
-    item.className = 'achievement-item' + (isUnlocked ? ' unlocked' : '');
+    item.className =
+      'achievement-item' + (isUnlocked ? ' unlocked' : '');
     const title = document.createElement('strong');
-    title.textContent = (isUnlocked ? '🏆 ' : '🔒 ') + achievement.name;
+    title.textContent =
+      (isUnlocked ? '🏆 ' : '🔒 ') + achievement.name;
     const description = document.createElement('p');
     description.textContent = achievement.description;
     item.append(title, description);
     list.appendChild(item);
   });
 }
-  let achievementToastTimer;
 function showAchievementToast(achievements) {
   const toast = $('achievementToast');
   const names = achievements.map(a => a.name);
