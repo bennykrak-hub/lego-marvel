@@ -873,6 +873,22 @@ function renderAchievements() {
     list.appendChild(item);
   });
 }
+  let achievementToastTimer;
+function showAchievementToast(achievements) {
+  const toast = $('achievementToast');
+  const names = achievements.map(a => a.name);
+  $('achievementToastText').textContent =
+    names.length === 1
+      ? names[0]
+      : names.join(', ');
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  clearTimeout(achievementToastTimer);
+  achievementToastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3500);
+}
 const $=id=>document.getElementById(id);
 const els={search:$('figureSearch'),guess:$('guessButton'),suggestions:$('suggestions'),board:$('board'),dots:$('attemptDots'),count:$('attemptCount'),notice:$('notice'),end:$('endPanel'),answerImage:$('answerImage'),endTitle:$('endTitle'),endText:$('endText'),share:$('shareButton'),newPractice:$('newPracticeButton'),daily:$('dailyMode'),practice:$('practiceMode'),date:$('puzzleDate'),pool:$('poolCount'),dataNote:$('dataNote')};
 let figures=[],answer=null,guesses=[],hintUsed=false,finished=false,mode='daily',selected=null,activeSuggestion=-1,suggestionsNow=[],dailyDate='';
