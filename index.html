@@ -668,8 +668,9 @@ function norm(v){return v===null||v===undefined||v===''?null:v}
 function same(a,b){
   return norm(a)!==null&&
     norm(b)!==null&&
-    String(a).toLowerCase()===
-  String(b).toLowerCase()}
+    String(a).trim().toLowerCase()===
+    String(b).trim().toLowerCase();
+}
 function numericClue(guess,target,close){if(guess===null||target===null)return{cls:'unknown',text:'—',status:'unknown'};if(guess===target)return{cls:'good',text:String(guess),status:'good'};let d=Math.abs(guess-target),arrow=target>guess?'↑':'↓';return{cls:d<=close?'partial':'bad',text:String(guess)+' '+arrow,status:d<=close?'partial':'bad',arrow}}
 function exactClue(g,t,key,formatter=v=>String(v)){
   if(norm(g[key])===null||norm(t[key])===null){
