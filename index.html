@@ -759,6 +759,19 @@ input:focus-visible{
 (()=>{
 'use strict';
 const MAX=8, DATA_URL='./figures.json';
+  let achievementToastTimer;
+function showAchievementToast(achievements) {
+  const toast = $('achievementToast');
+  const message = achievements.map(a => a.name).join(', ');
+  $('achievementToastText').textContent = message;
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  clearTimeout(achievementToastTimer);
+  achievementToastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3500);
+}
   const ACHIEVEMENTS = [
   {
     id:'first_victory',
