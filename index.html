@@ -1188,7 +1188,8 @@ function recordDailyResult(){
 els.end.classList.toggle('lost',!won);
  const isNewDailyResult = stats.lastPlayed !== dailyDate;
 if(isNewDailyResult){
-    stats.played++;
+ saveDailyHistory(won);
+  stats.played++;
     if(won)stats.wins++;
     if(won){
   if(!hintUsed)stats.noHintWin=true;
