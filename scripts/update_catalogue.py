@@ -124,7 +124,9 @@ def main():
         base=row.get("set_num","").split("-")[0]
         try: year=int(row.get("year") or 0)
         except ValueError: year=0
-        if base and year: set_year[base]=min(set_year.get(base,year),year) inventory_to_set = {}
+        if base and year: 
+            set_year[base]=min(set_year.get(base,year),year) 
+            inventory_to_set = {}
     figure_inventory_ids = defaultdict(set)
 
     for row in read_gz_rows(DATA_DIR / "inventories.csv.gz"):
