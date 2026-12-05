@@ -838,15 +838,26 @@ function showAchievementToast(achievements) {
     return [];
   }
 }
-function checkAchievements() {
+function checkAchievements(notify = false) {
   const stats = readstats();
   const unlocked = readAchievements();
-  let changed = false;
+  const newlyUnlocked = [];
   for (const achievement of ACHIEVEMENTS) {
     if (!unlocked.includes(achievement.id) && achievement.check(stats)) {
       unlocked.push(achievement.id);
-      changed = true;
+      newlyUnlocked.push(achievement);
     }
+  }
+  if (newlyUnlocked.length > 0) {
+    try {
+      localStorage.setItem('mmm-achievements', JSON.stringify(unlocked));
+    } catch(e) {}
+    if (notify) {
+      showAchievementToast(newlyUnlocked);
+    }
+  }
+  renderAchievements();
+}
   }
   if (changed) {
     try {
