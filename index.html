@@ -1127,6 +1127,59 @@ function updatestatsDisplay(){
   $('streakBadge').textContent='🔥 Streak: '+stats.currentStreak;
   $('bestStreak').textContent=stats.bestStreak||0;
 }
+  
+function readDailyHistory() {
+  try {
+    const history = JSON.parse(
+      localStorage.getItem('mmm-history') || '[]'
+    );
+
+    return Array.isArray(history) ? history : [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveDailyHistory(won) {
+  const history = readDailyHistory();
+
+  history.unshift({
+    date: dailyDate,
+    won,
+    guesses: guesses.length,
+    answer: answer.name
+  });
+
+  try {
+    localStorage.setItem(
+      'mmm-history',
+      JSON.stringify(history.slice(0, 30))
+    );
+  } catch(e) {}
+}
+function renderDailyHistory() {
+  const history = readDailyHistory();
+  const list = $('historyList');
+  list.replaceChildren();
+  $('historySummary').textContent =
+    `${history.length} of your most recent Daily results`;
+  if (history.length === 0) {
+    list.textContent = 'No Daily games recorded yet.';
+    return;
+  }
+  history.forEach(game => {
+    const item = document.createElement('div');
+    item.className = 'achievement-item';
+    const title = document.createElement('strong');
+    title.textContent =
+      `${game.won ? '🏆 Won' : '❌ Lost'} — ${game.date}`;
+    const details = document.createElement('p');
+    details.textContent =
+      `Answer: ${game.answer} · Guesses used: ${game.guesses}`;
+    item.append(title, details);
+    list.appendChild(item);
+  });
+}
 function recordDailyResult(){
   if(mode!=='daily')return;
   const stats=readstats();
