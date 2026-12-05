@@ -856,12 +856,26 @@ function checkAchievements(notify = false) {
 }
 function renderAchievements() {
   const unlocked = readAchievements();
+  const stats = readstats();
   $('achievementProgress').textContent =
     `${unlocked.length} / ${ACHIEVEMENTS.length} unlocked`;
+  const progressTargets = {
+    first_victory: { current: stats.wins, target: 1 },
+    getting_started: { current: stats.played, target: 1 },
+    no_help: { current: stats.noHintWin ? 1 : 0, target: 1 },
+    perfect: { current: stats.firstGuessWin ? 1 : 0, target: 1 },
+    persistence: { current: stats.finalGuessWin ? 1 : 0, target: 1 },
+    regular: { current: stats.played, target: 7 },
+    dedicated: { current: stats.played, target: 30 },
+    winning_streak: { current: stats.bestStreak, target: 5 },
+    marvel_expert: { current: stats.bestStreak, target: 10 }
+  };
   const list = $('achievementList');
   list.replaceChildren();
   ACHIEVEMENTS.forEach(achievement => {
     const isUnlocked = unlocked.includes(achievement.id);
+    const progress = progressTargets[achievement.id];
+    const current = Math.min(progress.current, progress.target);
     const item = document.createElement('div');
     item.className =
       'achievement-item' + (isUnlocked ? ' unlocked' : '');
@@ -870,10 +884,14 @@ function renderAchievements() {
       (isUnlocked ? '🏆 ' : '🔒 ') + achievement.name;
     const description = document.createElement('p');
     description.textContent = achievement.description;
-    item.append(title, description);
+    const progressText = document.createElement('p');
+    progressText.textContent =
+      `Progress: ${current}/${progress.target}`;
+    item.append(title, description, progressText);
     list.appendChild(item);
   });
 }
+
 function showAchievementToast(achievements) {
   const toast = $('achievementToast');
   const names = achievements.map(a => a.name);
