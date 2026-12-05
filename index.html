@@ -582,7 +582,9 @@ input:focus-visible{
 </div>
   <main>
 <div class="topbar"><div class="chip" id="puzzleDate">⭐ DAILY Mystery</div><div class="mode-switch" aria-label="Game mode"><button id="dailyMode" class="active" type="button">📅 Daily Challenge</button>
-<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading Database…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="statsButton" type="button">📊 stats</button></div>
+<button id="practiceMode" type="button">🎮 Practice</button></div><div class="chip" id="poolCount">Loading Database…</div><div class="chip" id="streakBadge">🔥 Streak: 0</div><button class="secondary" id="statsButton" type="button">📊 stats</button><button class="secondary" id="achievementsButton" type="button">
+  🏆 Achievements
+</button></div>
 <div class="info" id="statsPanel" style="display:none">
   <h2>Your Daily stats</h2>
   <p>Daily challenges played: <strong id="gamesPlayed">0</strong></p>
@@ -592,6 +594,18 @@ input:focus-visible{
   <p>Best daily streak: <strong id="bestStreak">0</strong></p>
   <p class="stats-note">Practice rounds do not affect these statistics.</p>
   <button class="secondary" id="closestats" type="button">Close</button>
+</div>
+    <div class="info" id="achievementsPanel" style="display:none">
+  <h2>🏆 Daily Achievements</h2>
+  <p id="achievementProgress">0 / 9 unlocked</p>
+  <div id="achievementList"></div>
+  <p class="stats-note">
+    Achievements can only be earned in Daily mode.
+    Practice rounds do not count.
+  </p>
+  <button class="secondary" id="closeAchievements" type="button">
+    Close
+  </button>
 </div>
   <section class="game-card">
 <div class="game-title"><h1>Guess the minifigure</h1><p>Choose a figure from the Database. Each guess reveals clues.</p></div>
