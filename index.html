@@ -1468,7 +1468,6 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
   if(hintUsed || finished || !answer){
     return;
   }
-
   const hints=[
     ['Universe',answer.universe],
     ['Role',answer.role],
@@ -1479,30 +1478,33 @@ els.search.addEventListener('input',()=>{selected=null;activeSuggestion=-1;rende
         : 'No team affiliation listed'
     ]
   ];
-
   const available=hints.filter(
     h=>h[1]!==null &&
        h[1]!==undefined &&
        h[1]!==''
   );
-
   let hintText='No additional hints available.';
-
   if(available.length){
     const hint=available[
       Math.floor(Math.random()*available.length)
     ];
-
     hintText='💡 '+hint[0]+': '+hint[1];
   }
-
   hintUsed=true;
   $('hintText').textContent=hintText;
   $('hintButton').disabled=true;
-
   if(mode==='daily'){
     saveDaily();
   }
+});
+$('historyButton').addEventListener('click',()=>{
+  renderDailyHistory();
+  const panel=$('historyPanel');
+  panel.style.display=
+    panel.style.display==='none'?'block':'none';
+});
+$('closeHistory').addEventListener('click',()=>{
+  $('historyPanel').style.display='none';
 });
 $('statsButton').addEventListener('click',()=>{
   updatestatsDisplay();
