@@ -1,5 +1,4 @@
-[
-  {
+{
     "id": "fig-013666",
     "name": "Adam Warlock",
     "year": 2023,
@@ -6532,7 +6531,7 @@
   },
   {
     "id": "fig-015354",
-    "name": "Thor, Rubber Cape",
+    "name": "Thor, Rubber Cape Ragnarok",
     "year": 2024,
     "universe": "MCU",
     "role": "Hero",
@@ -7024,7 +7023,7 @@
  
   {
     "id": "fig-014439",
-    "name": "Vision, Tran-Light Blue Legs",
+    "name": "Vision, Trans-Light Blue Legs",
     "year": 2023,
     "universe": "MCU",
     "role": "Hero",
