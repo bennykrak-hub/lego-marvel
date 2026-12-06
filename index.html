@@ -2472,7 +2472,6 @@ signOutButton.addEventListener('click', async () => {
   async function backupLocalProgress(user) {
   const userRef = doc(db, 'users', user.uid);
   const cloudSave = await getDoc(userRef);
-=
   // Never overwrite an existing cloud save.
   if (cloudSave.exists()) {
     accountStatus.textContent =
