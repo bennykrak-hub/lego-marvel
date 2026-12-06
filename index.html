@@ -977,6 +977,77 @@ input:focus-visible{
   border:1px solid #46566d;
   border-radius:6px;
 }
+  /* FIXED BENNY BRICKS HEADER */
+.brand-layout{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.creator-logo{
+  width:90px;
+  height:90px;
+  flex-shrink:0;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid #e62429;
+  box-shadow:0 4px 0 #8d1018;
+}
+
+.brand-content{
+  min-width:0;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  color:white;
+  font-size:clamp(20px,3vw,30px);
+  font-weight:950;
+}
+
+.creator-name{
+  margin:5px 0 0;
+  color:#f5c542;
+  font-size:13px;
+  font-weight:950;
+  letter-spacing:.14em;
+}
+
+.site-header{
+  position:relative;
+  z-index:2;
+  max-width:1140px;
+  margin:0 auto;
+  padding:18px 20px 12px;
+}
+
+.tagline{
+  margin:10px 0 0 106px;
+  color:#d5dfed;
+  font-size:14px;
+}
+
+@media(max-width:600px){
+  .brand-layout{
+    gap:10px;
+  }
+  .creator-logo{
+    width:65px;
+    height:65px;
+  }
+  .brand{
+    font-size:18px;
+  }
+  .tagline{
+    margin-left:0;
+    font-size:12px;
+  }
+}
 </style>
 </head>
 <body>
