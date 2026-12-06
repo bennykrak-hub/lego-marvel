@@ -2469,6 +2469,43 @@ signOutButton.addEventListener('click', async () => {
     accountStatus.textContent = 'Could not sign out.';
   }
 });
+  async function backupLocalProgress(user) {
+  const userRef = doc(db, 'users', user.uid);
+  const cloudSave = await getDoc(userRef);
+=
+  // Never overwrite an existing cloud save.
+  if (cloudSave.exists()) {
+    accountStatus.textContent =
+      'Signed in as ' + (user.displayName || 'Google user') +
+      ' · Cloud save found';
+    return;
+  }
+  const dailyGames = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith('mmm-daily-')) {
+      try {
+        dailyGames[key.replace('mmm-daily-', '')] =
+          JSON.parse(localStorage.getItem(key));
+      } catch (error) {
+        console.warn('Could not read saved game:', key);
+      }
+    }
+  }
+  const progress = {
+    stats: JSON.parse(localStorage.getItem('mmm-stats') || 'null'),
+    history: JSON.parse(localStorage.getItem('mmm-history') || '[]'),
+    achievements: JSON.parse(
+      localStorage.getItem('mmm-achievements') || '[]'
+    ),
+    dailyGames,
+    updatedAt: new Date().toISOString()
+  };
+  await setDoc(userRef, progress);
+  accountStatus.textContent =
+    'Signed in as ' + (user.displayName || 'Google user') +
+    ' · Progress backed up';
+}
 onAuthStateChanged(auth, (user) => {
   if (user) {
     signInButton.style.display = 'none';
