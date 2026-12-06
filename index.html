@@ -1362,6 +1362,53 @@ input:focus-visible{
   font-weight:900;
   letter-spacing:.13em;
 }
+  /* LEGO MARVEL GUESS TOKENS */
+
+.attempts{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:11px;
+  margin:22px 0 12px;
+}
+
+.attempts .attempt-dot{
+  width:34px;
+  height:34px;
+  border:2px solid #ffe17a;
+  border-radius:8px;
+  background:
+    radial-gradient(circle at 35% 25%,#fff8 0 3px,transparent 4px),
+    linear-gradient(145deg,#ffdb57,#d99a16);
+  box-shadow:
+    0 4px 0 #80570c,
+    0 6px 9px #0007;
+  transition:background .2s,transform .2s,opacity .2s;
+}
+
+.attempts .attempt-dot.used{
+  background:linear-gradient(145deg,#8c2630,#45121c);
+  border-color:#b75b61;
+  box-shadow:0 3px 0 #280910;
+  opacity:.65;
+}
+
+.attempts .attempt-dot.won{
+  background:linear-gradient(145deg,#63e69b,#16834d);
+  border-color:#a4ffd0;
+  box-shadow:0 4px 0 #07552e;
+  opacity:1;
+}
+
+.attempt-count{
+  color:#ffdc67;
+  font-size:14px;
+  font-weight:950;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  text-shadow:1px 2px 0 #714d0b;
+  margin-bottom:20px;
+}
 </style>
 </head>
 <body>
