@@ -3272,7 +3272,7 @@
     "universe": "MCU",
     "role": "Hero",
     "legs": "Yes",
-    "sets": 3,
+    "sets": 2,
     "image": "https://cdn.rebrickable.com/media/sets/fig-004592.jpg",
     "teams": [
       "Avengers"
@@ -3287,19 +3287,6 @@
     "legs": "Yes",
     "sets": 3,
     "image": "https://cdn.rebrickable.com/media/sets/fig-013393.jpg",
-    "teams": [
-      "Avengers"
-    ]
-  },
-  {
-    "id": "fig-013191",
-    "name": "Iron Man Mark 85 Armor, Black Hair",
-    "year": 2021,
-    "universe": "MCU",
-    "role": "Hero",
-    "legs": "Yes",
-    "sets": 1,
-    "image": "https://cdn.rebrickable.com/media/sets/fig-013191.jpg",
     "teams": [
       "Avengers"
     ]
