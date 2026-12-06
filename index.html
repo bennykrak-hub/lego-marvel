@@ -2505,12 +2505,18 @@ signOutButton.addEventListener('click', async () => {
     'Signed in as ' + (user.displayName || 'Google user') +
     ' · Progress backed up';
 }
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (user) {
     signInButton.style.display = 'none';
     signOutButton.style.display = 'inline-block';
     accountStatus.textContent =
       'Signed in as ' + (user.displayName || 'Google user');
+    try {
+      await backupLocalProgress(user);
+    } catch (error) {
+      console.error('Cloud backup error:', error);
+      accountStatus.textContent = 'Cloud backup failed. Please try again.';
+    }
   } else {
     signInButton.style.display = 'inline-block';
     signOutButton.style.display = 'none';
