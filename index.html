@@ -2446,6 +2446,41 @@ $('closeAchievements').addEventListener('click',()=>{
 $('closestats').addEventListener('click',()=>{
   $('statsPanel').style.display='none';
 });
+const signInButton = document.getElementById('googleSignIn');
+const signOutButton = document.getElementById('googleSignOut');
+const accountStatus = document.getElementById('accountStatus');
+signInButton.addEventListener('click', async () => {
+  signInButton.disabled = true;
+  accountStatus.textContent = 'Signing in...';
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    console.error('Google sign-in error:', error);
+    accountStatus.textContent = 'Sign-in failed. Please try again.';
+  } finally {
+    signInButton.disabled = false;
+  }
+});
+signOutButton.addEventListener('click', async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error('Sign-out error:', error);
+    accountStatus.textContent = 'Could not sign out.';
+  }
+});
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    signInButton.style.display = 'none';
+    signOutButton.style.display = 'inline-block';
+    accountStatus.textContent =
+      'Signed in as ' + (user.displayName || 'Google user');
+  } else {
+    signInButton.style.display = 'inline-block';
+    signOutButton.style.display = 'none';
+    accountStatus.textContent = '';
+  }
+});
     updatestatsDisplay();
   init();
 })();
