@@ -919,6 +919,91 @@ input:focus-visible{
 .notice.show{
   display:block;
 }
+  /* MOBILE GAME POLISH */
+@media(max-width:600px){
+  .game-card{
+    padding:14px 11px;
+    border-radius:12px;
+  }
+  .game-title{
+    padding:10px 5px 15px;
+  }
+  .game-title h1{
+    font-size:25px;
+  }
+  .search-wrap{
+    padding:9px;
+  }
+  .search-row{
+    gap:6px;
+  }
+  .search-row input{
+    font-size:14px;
+    padding:10px;
+  }
+  .search-row .primary{
+    min-width:70px;
+    padding:10px;
+  }
+  .board-wrap{
+    padding:9px 6px;
+  }
+}
+  /* ANSWER REVEAL UPGRADE */
+.end-panel{
+  border:2px solid #596579;
+  border-radius:14px;
+  padding:22px 16px;
+  box-shadow:0 5px 0 #090b10,0 10px 25px #0005;
+}
+.end-panel.won{
+  border-color:#35bd72;
+}
+.end-panel.lost{
+  border-color:#e62429;
+}
+.end-panel h2{
+  margin-bottom:10px;
+  font-size:clamp(22px,4vw,28px);
+}
+.answer-details{
+  background:linear-gradient(145deg,#303b50,#1b202b);
+  border-color:#64738b;
+  padding:14px;
+}
+.end-panel .end-actions button{
+  border-radius:8px;
+  font-weight:850;
+}
+  /* CLUE EXPLANATION PANEL */
+.info{
+  background:linear-gradient(145deg,#202b3d,#151b27);
+  border:1px solid #596a82;
+  border-radius:12px;
+  padding:16px;
+  box-shadow:0 3px 0 #0b1019;
+}
+.info h2{
+  color:var(--gold);
+  font-size:15px;
+  font-weight:950;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  padding-bottom:9px;
+  border-bottom:1px solid #46566d;
+}
+.info p{
+  line-height:1.6;
+}
+.legend{
+  gap:10px;
+}
+.legend span{
+  padding:5px 8px;
+  background:#303b50;
+  border:1px solid #46566d;
+  border-radius:6px;
+}
 </style>
 </head>
 <body>
