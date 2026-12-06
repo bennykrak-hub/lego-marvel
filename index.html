@@ -223,38 +223,63 @@ main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;j
   .tile{min-height:43px;font-size:11px}
   .tile.guess-name{font-size:11px}
 }
-  .hero-backdrop{
-  position:fixed;
-  inset:100px 0 0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:0;
-}
-.site-header,
-main{
+ /* LEGO MARVEL CHARACTER SHOWCASE */
+
+.hero-backdrop{
   position:relative;
-  z-index:1;
+  inset:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:clamp(8px,2vw,24px);
+  max-width:1100px;
+  margin:24px auto 8px;
+  padding:22px 18px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle,#ffffff18 2px,transparent 2.5px) 0 0 / 18px 18px,
+    linear-gradient(135deg,#174b7e,#09213e);
+  border:4px solid #f5c542;
+  box-shadow:0 7px 0 #a9780b,0 12px 25px #0008;
+  clip-path:polygon(2% 0,98% 0,100% 12%,98% 100%,2% 100%,0 88%);
 }
+
 .hero-figure{
-  position:absolute;
-  width:115px;
-  height:145px;
+  position:relative;
+  width:clamp(65px,10vw,105px);
+  height:clamp(85px,13vw,135px);
   object-fit:contain;
-  background:#fff;
-  border:3px solid #e62429;
-  border-radius:12px;
+  background:linear-gradient(145deg,#fff,#dce7f2);
+  border:3px solid #fff;
+  border-radius:8px;
   padding:5px;
-  opacity:.99;
-  box-shadow:0 8px 25px #0008;
+  opacity:1;
+  box-shadow:0 5px 0 #172b43,0 8px 15px #0008;
+  transition:transform .2s;
 }
-.hero-1{left:5%;top:5%;transform:rotate(-9deg)}
-.hero-2{left:13%;top:43%;transform:rotate(7deg)}
-.hero-3{left:4%;top:76%;transform:rotate(-5deg)}
-.hero-4{right:5%;top:8%;transform:rotate(8deg)}
-.hero-5{right:13%;top:46%;transform:rotate(-7deg)}
-.hero-6{right:4%;top:78%;transform:rotate(6deg)}
-@media(max-width:1100px){
-  .hero-backdrop{display:none}
+
+.hero-figure:hover{
+  transform:translateY(-8px) rotate(0deg) scale(1.08);
+}
+
+.hero-1{transform:rotate(-7deg)}
+.hero-2{transform:rotate(4deg)}
+.hero-3{transform:rotate(-3deg)}
+.hero-4{transform:rotate(5deg)}
+.hero-5{transform:rotate(-5deg)}
+.hero-6{transform:rotate(7deg)}
+
+@media(max-width:560px){
+  .hero-backdrop{
+    margin:16px 10px 8px;
+    padding:14px 8px;
+    gap:8px;
+  }
+  .hero-figure{
+    width:65px;
+    height:85px;
+  }
 }
   /* GAME POLISH */
 /* Guess indicators */
