@@ -2603,7 +2603,11 @@ onAuthStateChanged(auth, async (user) => {
     accountStatus.textContent =
       'Signed in as ' + (user.displayName || 'Google user');
     try {
-      await backupLocalProgress(user);
+     await loadCloudProgress(user);
+await backupLocalProgress(user);
+updatestatsDisplay();
+renderDailyHistory();
+renderAchievements();
     } catch (error) {
       console.error('Cloud backup error:', error);
       accountStatus.textContent = 'Cloud backup failed. Please try again.';
