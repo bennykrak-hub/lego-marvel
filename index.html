@@ -1993,6 +1993,59 @@ function loadDaily(){
     }
   }catch(e){}
 }
+  function savePractice(){
+  if(mode!=='practice' || !answer)return;
+
+  const practice={
+    answerId:answer.id,
+    guesses:guesses.map(g=>g.id),
+    finished,
+    hintUsed,
+    hintText:$('hintText').textContent,
+    updatedAt:new Date().toISOString()
+  };
+
+  try{
+    localStorage.setItem('mmm-practice',JSON.stringify(practice));
+  }catch(e){}
+
+  if(auth.currentUser){
+    backupLocalProgress(auth.currentUser).catch(error=>{
+      console.error('Practice cloud save failed:',error);
+    });
+  }
+}
+
+function loadPractice(){
+  try{
+    const data=JSON.parse(
+      localStorage.getItem('mmm-practice')||'null'
+    );
+
+    if(!data)return false;
+
+    const savedAnswer=figures.find(
+      f=>String(f.id)===String(data.answerId)
+    );
+
+    if(!savedAnswer)return false;
+
+    answer=savedAnswer;
+    guesses=(data.guesses||[])
+      .map(id=>figures.find(f=>String(f.id)===String(id)))
+      .filter(Boolean)
+      .slice(0,MAX);
+
+    finished=!!data.finished;
+    hintUsed=!!data.hintUsed;
+    $('hintText').textContent=data.hintText||'';
+    $('hintButton').disabled=hintUsed||finished;
+
+    return true;
+  }catch(e){
+    return false;
+  }
+}
 function readstats(){
   const defaults={
   played:0,
@@ -2159,8 +2212,34 @@ function recordDailyResult(){
     });
   }
 }
-function setMode(next){mode=next;els.daily.classList.toggle('active',mode==='daily');els.practice.classList.toggle('active',mode==='practice');els.date.textContent=mode==='daily'?'DAILY · '+dailyDate+' UTC':'PRACTICE ROUND';els.newPractice.style.display=mode==='practice'?'inline-block':'none';resetView();if(mode==='daily'){answer=dailyTarget();loadDaily();renderDots();buildBoard();if(finished)showEnd()}else{answer=figures[Math.floor(Math.random()*figures.length)];}}
-function hideSuggestions(){
+function setMode(next){
+  mode=next;
+  els.daily.classList.toggle('active',mode==='daily');
+  els.practice.classList.toggle('active',mode==='practice');
+  els.date.textContent=mode==='daily'
+    ?'DAILY · '+dailyDate
+    :'PRACTICE ROUND';
+
+  els.newPractice.style.display=
+    mode==='practice'?'inline-block':'none';
+
+  resetView();
+
+  if(mode==='daily'){
+    answer=dailyTarget();
+    loadDaily();
+  }else{
+    answer=figures[Math.floor(Math.random()*figures.length)];
+    if(!loadPractice()){
+      savePractice();
+    }
+  }
+
+  renderDots();
+  buildBoard();
+
+  if(finished)showEnd();
+}function hideSuggestions(){
   els.suggestions.classList.remove('open');
   els.suggestions.replaceChildren();
   suggestionsNow=[];
@@ -2243,8 +2322,54 @@ els.search.setAttribute(
     );
   }
 }
-function submit(){if(finished)return;if(!selected){const exact=figures.filter(f=>f.name.toLocaleLowerCase()===els.search.value.trim().toLocaleLowerCase()&&!guesses.some(g=>g.id===f.id));if(exact.length===1)selected=exact[0];else{showNotice('Choose the exact minifigure variant from the suggestion list.');renderSuggestions();return}}if(guesses.some(g=>g.id===selected.id)){showNotice('You already guessed that figure.');return}guesses.push(selected);selected=null;els.search.value='';els.guess.disabled=true;clearNotice();hideSuggestions();if(guesses[guesses.length-1].id===answer.id)finished=true;else if(guesses.length>=MAX)finished=true;renderDots();buildBoard();if(mode==='daily')saveDaily();if(finished)showEnd()}
-function showEnd(){
+function submit(){
+  if(finished)return;
+
+  if(!selected){
+    const exact=figures.filter(f=>
+      f.name.toLocaleLowerCase()===
+      els.search.value.trim().toLocaleLowerCase()&&
+      !guesses.some(g=>g.id===f.id)
+    );
+
+    if(exact.length===1){
+      selected=exact[0];
+    }else{
+      showNotice('Choose the exact minifigure variant from the suggestion list.');
+      renderSuggestions();
+      return;
+    }
+  }
+
+  if(guesses.some(g=>g.id===selected.id)){
+    showNotice('You already guessed that figure.');
+    return;
+  }
+
+  guesses.push(selected);
+  selected=null;
+  els.search.value='';
+  els.guess.disabled=true;
+  clearNotice();
+  hideSuggestions();
+
+  if(guesses[guesses.length-1].id===answer.id){
+    finished=true;
+  }else if(guesses.length>=MAX){
+    finished=true;
+  }
+
+  renderDots();
+  buildBoard();
+
+  if(mode==='daily'){
+    saveDaily();
+  }else{
+    savePractice();
+  }
+
+  if(finished)showEnd();
+}function showEnd(){
   els.end.classList.add('show');
   if(mode==='daily'){
   els.date.textContent='DAILY COMPLETE · '+dailyDate;
@@ -2289,7 +2414,9 @@ $('answerDetails').textContent=details.join(' • ');
 function shareText(){const won=guesses.some(g=>g.id===answer.id);let s=`Marvel Minifigure Mystery · ${mode==='daily'?dailyDate:'Practice Round'}\n${won?guesses.length+'/8':'X/8'}\n`;guesses.forEach(g=>{const cs=clues(g,answer);s+=cs.map(c=>c.status==='good'?'🟩':c.status==='partial'?'🟨':c.status==='bad'?'🟥':'⬜').join('')+'\n'});s+='Play:https://bennykrak-hub.github.io/lego-marvel/';return s}
 async function share(){const txt=shareText();try{if(navigator.share)await navigator.share({text:txt});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);showNotice('Result copied to clipboard!')}else{window.prompt('Copy your result:',txt)}}catch(e){if(e.name!=='AbortError')showNotice('Could not share automatically. You can copy the result from the prompt.')}}
 function newPractice(){
+  localStorage.removeItem('mmm-practice');
   setMode('practice');
+  savePractice();
   els.search.disabled=false;
   els.search.focus();
 }
@@ -2505,6 +2632,12 @@ signOutButton.addEventListener('click', async () => {
       'mmm-stats',
       JSON.stringify(progress.stats)
     );
+    if(progress.practice){
+  localStorage.setItem(
+    'mmm-practice',
+    JSON.stringify(progress.practice)
+  );
+}
   }
 
   if (progress.history) {
@@ -2608,13 +2741,28 @@ async function backupLocalProgress(user) {
       ...localAchievements
     ])
   ];
-  await setDoc(userRef, {
-    stats,
-    history,
-    achievements,
-    dailyGames,
-    updatedAt: new Date().toISOString()
-  });
+ const localPractice=JSON.parse(
+  localStorage.getItem('mmm-practice')||'null'
+);
+
+const cloudPractice=cloud.practice||null;
+
+const practice=localPractice&&(
+  !cloudPractice||
+  (localPractice.updatedAt||'') >=
+  (cloudPractice.updatedAt||'')
+)
+  ?localPractice
+  :cloudPractice;
+
+await setDoc(userRef, {
+  stats,
+  history,
+  achievements,
+  dailyGames,
+  practice,
+  updatedAt: new Date().toISOString()
+});
   accountStatus.textContent =
     'Signed in as ' + (user.displayName || 'Google user') +
     ' · Progress merged';
