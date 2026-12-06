@@ -1048,6 +1048,55 @@ input:focus-visible{
     font-size:12px;
   }
 }
+  /* LEGO MARVEL CONTROL SYSTEM */
+
+.topbar{
+  gap:12px;
+}
+
+.chip{
+  background:
+    radial-gradient(circle,#ffffff20 2px,transparent 2.5px) 0 0 / 16px 16px,
+    linear-gradient(145deg,#174b7e,#102b4b);
+  border:2px solid #3978ad;
+  border-radius:8px;
+  box-shadow:0 3px 0 #091b30;
+  color:#fff;
+  font-weight:800;
+}
+
+.mode-switch{
+  background:#101d32;
+  border:2px solid #3978ad;
+  border-radius:9px;
+  box-shadow:0 3px 0 #09101c;
+}
+
+.mode-switch button{
+  border-radius:5px;
+  font-weight:900;
+}
+
+.mode-switch button.active{
+  background:linear-gradient(180deg,#ff454b,#bd101b);
+  border:1px solid #ff777b;
+  box-shadow:0 3px 0 #790c14;
+}
+
+.secondary{
+  background:linear-gradient(180deg,#2476b8,#124477);
+  border:2px solid #55a0dc;
+  border-radius:7px;
+  box-shadow:0 3px 0 #092b4b;
+  color:white;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.secondary:hover:not(:disabled){
+  filter:brightness(1.2);
+  transform:translateY(-1px);
+}
 </style>
 </head>
 <body>
