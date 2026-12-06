@@ -2605,6 +2605,9 @@ onAuthStateChanged(auth, async (user) => {
     try {
      await loadCloudProgress(user);
 await backupLocalProgress(user);
+if (figures.length) {
+  setMode('daily');
+}
 updatestatsDisplay();
 renderDailyHistory();
 renderAchievements();
