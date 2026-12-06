@@ -2469,6 +2469,44 @@ signOutButton.addEventListener('click', async () => {
     accountStatus.textContent = 'Could not sign out.';
   }
 });
+  async function loadCloudProgress(user) {
+  const userRef = doc(db, 'users', user.uid);
+  const cloudSave = await getDoc(userRef);
+
+  if (!cloudSave.exists()) return;
+
+  const progress = cloudSave.data();
+
+  if (progress.stats) {
+    localStorage.setItem(
+      'mmm-stats',
+      JSON.stringify(progress.stats)
+    );
+  }
+
+  if (progress.history) {
+    localStorage.setItem(
+      'mmm-history',
+      JSON.stringify(progress.history)
+    );
+  }
+
+  if (progress.achievements) {
+    localStorage.setItem(
+      'mmm-achievements',
+      JSON.stringify(progress.achievements)
+    );
+  }
+
+  if (progress.dailyGames) {
+    for (const [date, game] of Object.entries(progress.dailyGames)) {
+      localStorage.setItem(
+        'mmm-daily-' + date,
+        JSON.stringify(game)
+      );
+    }
+  }
+}
 async function backupLocalProgress(user) {
   const userRef = doc(db, 'users', user.uid);
   const cloudSave = await getDoc(userRef);
