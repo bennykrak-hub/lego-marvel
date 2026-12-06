@@ -1145,6 +1145,65 @@ input:focus-visible{
   border-radius:6px;
   font-weight:900;
 }
+  /* LEGO MARVEL GUESSING BOARD */
+
+.board-wrap{
+  padding:12px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #ffffff08 0px,
+      #ffffff08 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(145deg,#102b4b,#091a30);
+  border:3px solid #e62429;
+  border-radius:12px;
+  box-shadow:0 5px 0 #8d1018,0 10px 24px #0007;
+}
+
+.grid-head .tile{
+  background:linear-gradient(180deg,#f04449,#b80e19);
+  border:2px solid #ff777b;
+  border-radius:6px;
+  box-shadow:0 3px 0 #760b13;
+  text-shadow:0 1px 2px #0008;
+}
+
+.tile{
+  border:2px solid #42658a;
+  border-radius:7px;
+  background:linear-gradient(145deg,#24476b,#142d4a);
+  box-shadow:0 3px 0 #081a2c;
+  color:#fff;
+}
+
+.tile.guess-name{
+  background:linear-gradient(145deg,#315b80,#193957);
+  border-color:#5686ad;
+}
+
+.tile.good{
+  background:linear-gradient(145deg,#36a85e,#16733b);
+  border-color:#75e49a;
+}
+
+.tile.partial{
+  background:linear-gradient(145deg,#e5ad27,#a8750d);
+  border-color:#ffdb72;
+  color:#fff;
+}
+
+.tile.bad{
+  background:linear-gradient(145deg,#a83b43,#69232d);
+  border-color:#e36a72;
+}
+
+.tile.unknown{
+  background:linear-gradient(145deg,#34445a,#202d40);
+  border-color:#53647a;
+}
 </style>
 </head>
 <body>
