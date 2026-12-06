@@ -2469,41 +2469,94 @@ signOutButton.addEventListener('click', async () => {
     accountStatus.textContent = 'Could not sign out.';
   }
 });
-  async function backupLocalProgress(user) {
+async function backupLocalProgress(user) {
   const userRef = doc(db, 'users', user.uid);
   const cloudSave = await getDoc(userRef);
-  // Never overwrite an existing cloud save.
-  if (cloudSave.exists()) {
-    accountStatus.textContent =
-      'Signed in as ' + (user.displayName || 'Google user') +
-      ' · Cloud save found';
-    return;
-  }
-  const dailyGames = {};
+  const cloud = cloudSave.exists() ? cloudSave.data() : {};
+  const localDailyGames = {};
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
     if (key && key.startsWith('mmm-daily-')) {
       try {
-        dailyGames[key.replace('mmm-daily-', '')] =
+        localDailyGames[key.replace('mmm-daily-', '')] =
           JSON.parse(localStorage.getItem(key));
       } catch (error) {
         console.warn('Could not read saved game:', key);
       }
     }
   }
-  const progress = {
-    stats: JSON.parse(localStorage.getItem('mmm-stats') || 'null'),
-    history: JSON.parse(localStorage.getItem('mmm-history') || '[]'),
-    achievements: JSON.parse(
-      localStorage.getItem('mmm-achievements') || '[]'
+  // Merge daily games without losing completed progress.
+  const dailyGames = { ...(cloud.dailyGames || {}) };
+  for (const [date, localGame] of Object.entries(localDailyGames)) {
+    const cloudGame = dailyGames[date];
+    if (
+      !cloudGame ||
+      (localGame.finished && !cloudGame.finished) ||
+      (
+        (localGame.guesses || []).length >
+        (cloudGame.guesses || []).length
+      )
+    ) {
+      dailyGames[date] = localGame;
+    }
+  }
+  // Merge statistics.
+  const localStats = JSON.parse(
+    localStorage.getItem('mmm-stats') || 'null'
+  ) || {};
+  const cloudStats = cloud.stats || {};
+  const localIsNewer =
+    (localStats.lastPlayed || '') > (cloudStats.lastPlayed || '');
+  const stats = {
+    played: Math.max(localStats.played || 0, cloudStats.played || 0),
+    wins: Math.max(localStats.wins || 0, cloudStats.wins || 0),
+    currentStreak: localIsNewer
+      ? localStats.currentStreak || 0
+      : cloudStats.currentStreak || 0,
+    bestStreak: Math.max(
+      localStats.bestStreak || 0,
+      cloudStats.bestStreak || 0
     ),
+    lastPlayed: localIsNewer
+      ? localStats.lastPlayed
+      : cloudStats.lastPlayed,
+    noHintWin: !!(localStats.noHintWin || cloudStats.noHintWin),
+    firstGuessWin: !!(localStats.firstGuessWin || cloudStats.firstGuessWin),
+    finalGuessWin: !!(localStats.finalGuessWin || cloudStats.finalGuessWin)
+  };
+  // Merge history by date.
+  const localHistory = JSON.parse(
+    localStorage.getItem('mmm-history') || '[]'
+  );
+  const historyByDate = new Map();
+  [...(cloud.history || []), ...localHistory].forEach(game => {
+    if (game && game.date) {
+      historyByDate.set(game.date, game);
+    }
+  });
+  const history = [...historyByDate.values()]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 30);
+  // Combine unlocked achievements.
+  const localAchievements = JSON.parse(
+    localStorage.getItem('mmm-achievements') || '[]'
+  );
+  const achievements = [
+    ...new Set([
+      ...(cloud.achievements || []),
+      ...localAchievements
+    ])
+  ];
+  await setDoc(userRef, {
+    stats,
+    history,
+    achievements,
     dailyGames,
     updatedAt: new Date().toISOString()
-  };
-  await setDoc(userRef, progress);
+  });
   accountStatus.textContent =
     'Signed in as ' + (user.displayName || 'Google user') +
-    ' · Progress backed up';
+    ' · Progress merged';
 }
 onAuthStateChanged(auth, async (user) => {
   if (user) {
