@@ -2363,10 +2363,10 @@ function submit(){
   buildBoard();
 
   if(mode==='daily'){
-    saveDaily();
-  }else{
-    savePractice();
-  }
+  saveDaily();
+}else{
+  savePractice();
+}
 
   if(finished)showEnd();
 }function showEnd(){
@@ -2619,7 +2619,7 @@ signOutButton.addEventListener('click', async () => {
     accountStatus.textContent = 'Could not sign out.';
   }
 });
-  async function loadCloudProgress(user) {
+ async function loadCloudProgress(user) {
   const userRef = doc(db, 'users', user.uid);
   const cloudSave = await getDoc(userRef);
 
@@ -2628,23 +2628,18 @@ signOutButton.addEventListener('click', async () => {
   const progress = cloudSave.data();
 
   if (progress.stats) {
+    localStorage.setItem('mmm-stats', JSON.stringify(progress.stats));
+  }
+
+  if (progress.practice) {
     localStorage.setItem(
-      'mmm-stats',
-      JSON.stringify(progress.stats)
+      'mmm-practice',
+      JSON.stringify(progress.practice)
     );
-    if(progress.practice){
-  localStorage.setItem(
-    'mmm-practice',
-    JSON.stringify(progress.practice)
-  );
-}
   }
 
   if (progress.history) {
-    localStorage.setItem(
-      'mmm-history',
-      JSON.stringify(progress.history)
-    );
+    localStorage.setItem('mmm-history', JSON.stringify(progress.history));
   }
 
   if (progress.achievements) {
