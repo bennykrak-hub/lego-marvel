@@ -686,6 +686,80 @@ input:focus-visible{
     transform:translate(-50%,0);
   }
 }
+  /* LEGO MARVEL CATALOGUE DESIGN */
+.catalogue-section{
+  margin-top:32px;
+  padding:22px;
+  position:relative;
+  background:
+    radial-gradient(circle,#ffffff0b 2px,transparent 2.5px) 0 0 / 24px 24px,
+    linear-gradient(145deg,#252d3a,#171b24);
+  border:2px solid #596579;
+  border-radius:15px;
+  box-shadow:0 7px 0 #090b10,0 14px 30px #0005;
+}
+.catalogue-heading{
+  border-left:6px solid var(--red);
+  padding-left:14px;
+  margin-bottom:20px;
+}
+.catalogue-heading h2{
+  margin:0;
+  color:var(--gold);
+  font-size:clamp(21px,3vw,28px);
+  font-weight:950;
+  text-transform:uppercase;
+  letter-spacing:.025em;
+  text-shadow:2px 2px 0 #8b6410;
+}
+.catalogue-heading p{
+  color:var(--muted);
+  margin:5px 0 0;
+}
+.catalogue-controls{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:9px;
+}
+.catalogue-controls input,
+.catalogue-controls select{
+  min-width:0;
+  width:100%;
+  padding:11px;
+  color:var(--text);
+  background:#111722;
+  border:2px solid #596579;
+  border-radius:8px;
+}
+.catalogue-controls input:focus,
+.catalogue-controls select:focus{
+  outline:none;
+  border-color:var(--red);
+  box-shadow:0 0 0 3px #e6242940;
+}
+#catalogueCount{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  margin:17px 0 12px;
+}
+.catalogue-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+  gap:12px;
+}
+.figure-details{
+  margin-top:20px;
+}
+@media(max-width:560px){
+  .catalogue-section{
+    padding:15px;
+  }
+  .catalogue-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+}
 </style>
 </head>
 <body>
