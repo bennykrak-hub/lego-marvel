@@ -1097,6 +1097,54 @@ input:focus-visible{
   filter:brightness(1.2);
   transform:translateY(-1px);
 }
+  /* LEGO MARVEL CLUE BOARD */
+.board-wrap{
+  background:
+    radial-gradient(circle,#ffffff12 2px,transparent 2.8px) 0 0 / 22px 22px,
+    linear-gradient(145deg,#102e50,#091b32);
+  border:3px solid #2675b5;
+  border-radius:12px;
+  padding:15px 10px;
+  box-shadow:
+    0 5px 0 #061326,
+    inset 0 0 18px #0006;
+}
+
+.grid-head .tile{
+  background:
+    linear-gradient(180deg,#ff454b,#bd101b);
+  border:2px solid #ff777b;
+  border-radius:5px;
+  box-shadow:0 3px 0 #790c14;
+  color:#fff;
+  font-weight:950;
+}
+
+.guess-row .tile:not(.good):not(.partial):not(.bad){
+  background:
+    radial-gradient(circle at 50% 5px,#ffffff22 2px,transparent 2.8px),
+    linear-gradient(145deg,#24649a,#12385f);
+  background-size:22px 22px,auto;
+  border:2px solid #397caf;
+  border-radius:6px;
+  box-shadow:0 3px 0 #071d35;
+  color:#fff;
+}
+
+.guess-row .tile.guess-name{
+  background:
+    radial-gradient(circle at 50% 5px,#ffffff18 2px,transparent 2.8px),
+    linear-gradient(145deg,#303f59,#192b43);
+  background-size:22px 22px,auto;
+  border-color:#7186a8;
+}
+
+.tile.good,
+.tile.partial,
+.tile.bad{
+  border-radius:6px;
+  font-weight:900;
+}
 </style>
 </head>
 <body>
