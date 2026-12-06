@@ -31,7 +31,41 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;curs
   background-size:32px 32px,100% 100%;
   background-attachment:fixed;
 }
-.site-header{padding:22px 14px 15px;text-align:center;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;font-size:clamp(21px,4.4vw,35px);font-weight:900;letter-spacing:.035em}.brand-mark{background:var(--red);padding:2px 9px;border-radius:7px;transform:rotate(-2deg);display:inline-block}.tagline{color:var(--muted);margin:7px 0 0}
+.site-header{padding:22px 14px 15px;text-align:center;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;font-size:clamp(21px,4.4vw,35px);font-weight:900;letter-spacing:.035em}.brand-mark{background:var(--red);padding:2px 9px;border-radius:7px;transform:rotate(-2deg);display:inline-block}.tagline{color:var(--muted);margin:7px 0 0}.brand-layout{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+.creator-logo{
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--red);
+}
+.brand-content{
+  text-align:left;
+}
+.creator-name{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.18em;
+  margin:5px 0 0;
+}
+@media(max-width:560px){
+  .brand-layout{
+    gap:10px;
+  }
+  .creator-logo{
+    width:64px;
+    height:64px;
+  }
+  .brand-content .brand{
+    font-size:clamp(17px,4vw,25px);
+  }
+}
 main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.chip{display:inline-flex;align-items:center;gap:7px;background:#20242c;border:1px solid var(--border);border-radius:999px;padding:7px 12px;color:#e1e5ec;font-size:12px}.mode-switch{display:flex;gap:5px;padding:4px;background:#171a20;border:1px solid var(--border);border-radius:12px}.mode-switch button{border:0;background:transparent;color:var(--muted);padding:7px 13px;border-radius:8px;font-weight:700;font-size:13px}.mode-switch button.active{
   background:linear-gradient(180deg,#ff3439,#c91620);
   color:white;
@@ -580,7 +614,6 @@ input:focus-visible{
   background:#202631;
   opacity:.65;
 }
-
 .achievement-progress-track {
   width: 100%;
   height: 7px;
@@ -656,8 +689,23 @@ input:focus-visible{
 </style>
 </head>
 <body>
-<header class="site-header"><div class="brand"><span class="brand-mark">MARVEL</span><span>MINIFIGURE Mystery</span></div><p class="tagline">One mystery minifigure. Eight guesses. One ultimate LEGO Marvel Challenge. How well do you know LEGO Marvel?</p></header>
-<div class="hero-backdrop" aria-hidden="true">
+<header class="site-header">
+  <div class="brand-layout">
+    <img
+      class="creator-logo"
+      src="benny-bricks-logo.webp"
+      alt="Benny Bricks mascot"
+    >
+    <div class="brand-content">
+      <div class="brand">
+        <span class="brand-mark">MARVEL</span>
+        <span>LEGO MINIFIGURE Mystery</span>
+      </div>
+      <p class="creator-name">BENNY BRICKS</p>
+    </div>
+  </div>
+  <p class="tagline">One mystery minifigure. Eight guesses. One ultimate LEGO Marvel Challenge. How well do you know LEGO Marvel?</p>
+</header><div class="hero-backdrop" aria-hidden="true">
   <img class="hero-figure hero-1"
     src="https://cdn.rebrickable.com/media/sets/fig-011407.jpg">
   <img class="hero-figure hero-2"
