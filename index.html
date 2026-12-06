@@ -39,7 +39,68 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;curs
     linear-gradient(145deg,#102f59,#071326 75%);
   background-attachment:fixed;
 }
-main{max-width:900px;margin:20px auto;padding:0 14px 38px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.chip{display:inline-flex;align-items:center;gap:7px;background:#20242c;border:1px solid var(--border);border-radius:999px;padding:7px 12px;color:#e1e5ec;font-size:12px}.mode-switch{display:flex;gap:5px;padding:4px;background:#171a20;border:1px solid var(--border);border-radius:12px}.mode-switch button{border:0;background:transparent;color:var(--muted);padding:7px 13px;border-radius:8px;font-weight:700;font-size:13px}.mode-switch button.active{
+main{max-width:900px;margin:20px auto;padding:0 14px 38px}/* LEGO MARVEL GAME HUD */
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:20px 0 18px;
+  padding:14px;
+  background:
+    linear-gradient(135deg,#142d4d,#09182c);
+  border:2px solid #426184;
+  border-top:4px solid #e62429;
+  border-bottom:4px solid #f5c542;
+  box-shadow:0 6px 0 #050d19,0 10px 22px #0006;
+}
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 12px;
+  background:linear-gradient(180deg,#263e5d,#14253c);
+  border:1px solid #6683a6;
+  border-radius:5px;
+  color:#fff;
+  font-size:12px;
+  font-weight:850;
+  box-shadow:0 3px 0 #07101e;
+}
+
+.mode-switch{
+  display:flex;
+  gap:5px;
+  padding:5px;
+  background:#071326;
+  border:2px solid #f5c542;
+  border-radius:6px;
+  box-shadow:0 3px 0 #050b14;
+}
+
+.mode-switch button{
+  border:0;
+  background:transparent;
+  color:#c4d2e3;
+  padding:9px 13px;
+  border-radius:4px;
+  font-weight:900;
+  font-size:13px;
+}
+
+.mode-switch button.active{
+  background:linear-gradient(180deg,#f04438,#b9101c);
+  color:white;
+  box-shadow:0 3px 0 #710b13;
+}
+
+.topbar .secondary{
+  border-radius:5px;
+  font-weight:850;
+}
   background:linear-gradient(180deg,#ff3439,#c91620);
   color:white;
   box-shadow:0 2px 0 #870d15;
