@@ -1261,6 +1261,43 @@ input:focus-visible{
   font-weight:900;
   text-transform:uppercase;
 }
+  /* COMIC BOOK SHOWCASE TITLE */
+
+.showcase-heading{
+  max-width:1100px;
+  margin:25px auto 0;
+  padding:16px 14px 10px;
+  text-align:center;
+  background:linear-gradient(120deg,#a90e18,#e62429 55%,#a90e18);
+  border:3px solid #ffcf45;
+  box-shadow:0 5px 0 #700b12;
+  transform:skew(-1deg);
+}
+
+.showcase-kicker{
+  color:#ffdf78;
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:.2em;
+}
+
+.showcase-heading h2{
+  margin:3px 0;
+  color:white;
+  font-size:clamp(20px,4vw,34px);
+  font-weight:1000;
+  letter-spacing:.025em;
+  text-transform:uppercase;
+  text-shadow:3px 3px 0 #760b13;
+}
+
+.showcase-heading p{
+  margin:4px 0 0;
+  color:#fff0bd;
+  font-size:clamp(9px,1.5vw,12px);
+  font-weight:900;
+  letter-spacing:.13em;
+}
 </style>
 </head>
 <body>
@@ -1280,7 +1317,13 @@ input:focus-visible{
     </div>
   </div>
   <p class="tagline">One mystery minifigure. Eight guesses. One ultimate LEGO Marvel Challenge. How well do you know LEGO Marvel?</p>
-</header><div class="hero-backdrop" aria-hidden="true">
+</header>
+<div class="showcase-heading">
+  <div class="showcase-kicker">BENNY BRICKS PRESENTS</div>
+  <h2>MARVEL MINIFIGURE DATABASE</h2>
+  <p>YOUR COLLECTION. YOUR CHALLENGE. YOUR UNIVERSE.</p>
+</div>
+<div class="hero-backdrop"
   <img class="hero-figure hero-1"
     src="https://cdn.rebrickable.com/media/sets/fig-011407.jpg">
   <img class="hero-figure hero-2"
