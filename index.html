@@ -796,6 +796,39 @@ input:focus-visible{
  <div class="loading">Loading minifigure Database…</div></div></div>
 <div class="info"><h2>How to read the clues</h2><div class="legend"><span><i class="swatch green"></i>Exact match</span><span><i class="swatch yellow"></i>Close</span><span><i class="swatch red"></i>Different</span><span><i class="swatch gray"></i>Not in Database</span></div><p>Year: yellow means within 2 years. ↑ means the mystery figure is newer; ↓ means older. Set count uses a close range of 1 set. Blank Database data shows as a dash and is not scored.</p></div>
 </section>
+    <section class="catalogue-section">
+  <div class="catalogue-heading">
+    <h2>LEGO Marvel Minifigure Catalogue</h2>
+    <p>Explore the LEGO Marvel minifigure collection.</p>
+  </div>
+  <div class="catalogue-controls">
+    <input
+      id="catalogueSearch"
+      type="search"
+      placeholder="Search minifigures..."
+    >
+    <select id="catalogueYear">
+      <option value="">All Years</option>
+    </select>
+    <select id="catalogueUniverse">
+      <option value="">All Universes</option>
+      <option value="MCU">MCU</option>
+      <option value="Comics">Comics</option>
+    </select>
+    <select id="catalogueRole">
+      <option value="">All Roles</option>
+      <option value="Hero">Hero</option>
+      <option value="Villain">Villain</option>
+      <option value="Civilian">Civilian</option>
+    </select>
+    <select id="catalogueTeam">
+      <option value="">All Teams</option>
+    </select>
+  </div>
+  <p id="catalogueCount">Loading minifigures...</p>
+  <div id="catalogueGrid" class="catalogue-grid"></div>
+  <div id="figureDetails" class="figure-details" hidden></div>
+</section>
 <div class="data-note" id="dataNote">Database data is being loaded.</div>
 <div style="text-align:center;margin:20px 0 12px;">
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcGHrOYcjwkAj4MrsF4zNVLp8uPAQbm9Q4RDrIkra6Gxwoaw/viewform?usp=header"
