@@ -1967,6 +1967,11 @@ function saveDaily(){
       hintText:$('hintText').textContent
     }));
   }catch(e){}
+  if(auth.currentUser){
+    backupLocalProgress(auth.currentUser).catch(error=>{
+      console.error('Automatic cloud save failed:',error);
+    });
+  }
 }
 function loadDaily(){
   try{
