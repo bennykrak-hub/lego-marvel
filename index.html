@@ -796,6 +796,33 @@ input:focus-visible{
   color:#c1c9d6;
   font-size:13px;
 }
+  /* ATTEMPT COUNTER UPGRADE */
+.attempts{
+  gap:9px;
+  margin:20px 0 10px;
+}
+.attempt-dot{
+  width:30px;
+  height:30px;
+  border:2px solid #8793a6;
+  background:linear-gradient(145deg,#46536a,#202938);
+  box-shadow:0 3px 0 #0b1019;
+}
+.attempt-dot.used{
+  background:linear-gradient(145deg,#ff454b,#a90e18);
+  border-color:#ff777b;
+}
+.attempt-dot.won{
+  background:linear-gradient(145deg,#35bd72,#176b40);
+  border-color:#65e69a;
+}
+.attempt-count{
+  color:var(--gold);
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.03em;
+  margin-bottom:20px;
+}
 </style>
 </head>
 <body>
