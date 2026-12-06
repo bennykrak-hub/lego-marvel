@@ -1663,7 +1663,33 @@ input:focus-visible{
 </div>
   <div class="footer">Unofficial fan-made guessing game. LEGO and Marvel are trademarks of their respective owners. This project is not affiliated with or endorsed by LEGO or Marvel.</div>
 </main>
-<script>
+<scripttype="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCeaL2GGFnIpx9nBt1SpJfumPBgSdnXJzo",
+  authDomain: "benny-bricks-marvel-mystery.firebaseapp.com",
+  projectId: "benny-bricks-marvel-mystery",
+  storageBucket: "benny-bricks-marvel-mystery.firebasestorage.app",
+  messagingSenderId: "884248626726",
+  appId: "1:884248626726:web:10e2f65c62001c40d688e7"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
 (()=>{
 'use strict';
 const MAX=8, DATA_URL='./figures.json';
