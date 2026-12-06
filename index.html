@@ -854,6 +854,31 @@ input:focus-visible{
   font-size:11px;
   color:#b5bfce;
 }
+  /* HINT POWER-UP */
+#hintButton{
+  min-height:42px;
+  padding:10px 20px;
+  border:2px solid #f5c542;
+  border-radius:8px;
+  background:linear-gradient(180deg,#66501d,#332710);
+  color:#ffe28a;
+  font-weight:950;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  box-shadow:0 4px 0 #171106;
+  transition:transform .15s,filter .15s;
+}
+#hintButton:hover:not(:disabled){
+  transform:translateY(-2px);
+  filter:brightness(1.2);
+}
+#hintButton:active:not(:disabled){
+  transform:translateY(2px);
+  box-shadow:0 1px 0 #171106;
+}
+#hintText{
+  box-shadow:inset 0 0 15px #f5c54212;
+}
 </style>
 </head>
 <body>
