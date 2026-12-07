@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>Benny Bricks | LEGO Marvel Minifigure Hub</title>
+<meta name="description" content="Explore LEGO Marvel minifigures and play Benny Bricks daily minifigure and set challenges.">
+<style>
+:root{
+  --bg:#10131b;--bg2:#171d29;--panel:#202938;--panel2:#293548;
+  --red:#e62429;--red2:#ff4147;--blue:#1787df;--white:#f8f8fb;
+  --muted:#b7c0ce;--line:#05070b;--shadow:#05070bbf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(circle at 15% 8%,#26364d 0,transparent 30%),
+    radial-gradient(circle at 90% 36%,#291b27 0,transparent 28%),
+    var(--bg);
+  color:var(--white);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:50;background:#0d1119ed;border-bottom:3px solid var(--red);box-shadow:0 5px 18px #0008;backdrop-filter:blur(12px)}
+.header-inner{max-width:1200px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border:2px solid #fff;border-radius:8px;box-shadow:4px 4px 0 var(--red)}
+.brand strong{display:block;font-size:19px;line-height:1;font-weight:1000;letter-spacing:.04em}
+.brand small{display:block;color:#9fcfff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-top:5px}
+nav{display:flex;align-items:center;gap:7px}
+nav a{padding:9px 12px;text-decoration:none;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;border:1px solid transparent;border-radius:4px}
+nav a:hover{background:#ffffff0d;border-color:#536176}
+nav .nav-play{background:var(--red);border:2px solid #080a0e;box-shadow:3px 3px 0 var(--blue)}
+nav .nav-play:hover{background:var(--red2)}
+main{max-width:1200px;margin:auto;padding:30px 22px 56px}
+.hero{position:relative;overflow:hidden;border:3px solid #05070b;border-radius:8px;background:linear-gradient(115deg,#172b43 0%,#142238 52%,#361b27 100%);box-shadow:9px 9px 0 #05070b,12px 12px 0 var(--red);min-height:380px}
+.hero:before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:8px 8px;mask-image:linear-gradient(90deg,#000,transparent 85%)}
+.hero-inner{position:relative;z-index:2;max-width:720px;padding:55px 42px 48px}
+.kicker{display:inline-block;padding:6px 11px;background:var(--red);border:2px solid #080a0e;box-shadow:3px 3px 0 var(--blue);font-size:11px;font-weight:1000;letter-spacing:.13em;text-transform:uppercase;transform:skew(-5deg)}
+h1{margin:20px 0 14px;font-size:clamp(39px,6.5vw,72px);line-height:.94;font-weight:1000;letter-spacing:-.055em;text-transform:uppercase;text-shadow:4px 4px 0 #05070b,7px 7px 0 #b51d28}
+h1 span{color:#ff555a}
+.hero-copy{max-width:570px;margin:0;color:#dce4ef;font-size:17px;font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;min-height:46px;border:2px solid #05070b;border-radius:4px;box-shadow:4px 4px 0 #05070b;text-decoration:none;font-size:12px;font-weight:1000;letter-spacing:.04em;text-transform:uppercase;transition:.16s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #05070b}
+.btn-red{background:var(--red);color:white}.btn-blue{background:var(--blue);color:white}
+.hero-figures{position:absolute;right:12px;bottom:0;width:48%;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:0;pointer-events:none}
+.hero-figures img{height:82%;max-width:22%;object-fit:contain;object-position:bottom;filter:drop-shadow(5px 5px 2px #0009);margin:0 -7px}
+.hero-figures img:nth-child(2n){height:70%}.hero-figures img:nth-child(3n){height:90%}
+.hero-figures:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#172b43 0%,transparent 55%);pointer-events:none}
+.section{margin-top:48px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.section-head h2{margin:0;font-size:clamp(23px,3vw,32px);line-height:1;font-weight:1000;letter-spacing:-.035em;text-transform:uppercase}
+.section-head h2:before{content:"";display:inline-block;width:8px;height:27px;margin-right:10px;vertical-align:-4px;background:var(--red);box-shadow:4px 0 0 var(--blue)}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.roster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;padding:13px;background:#0b0e15;border:2px solid #394457;border-radius:7px;box-shadow:0 8px 22px #0005}
+.roster-item{height:118px;display:flex;align-items:end;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#26364b,#121925);border:1px solid #45546a;border-radius:4px;position:relative}
+.roster-item:after{content:"";position:absolute;inset:auto 0 0;height:27%;background:linear-gradient(transparent,#080b11aa)}
+.roster-item img{height:96%;max-width:95%;object-fit:contain;object-position:bottom;filter:drop-shadow(2px 3px 2px #0009);transition:transform .18s}
+.roster-item:hover img{transform:translateY(-5px) scale(1.07)}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.game-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:355px;padding:19px;background:linear-gradient(145deg,#27364b,#171e2b 70%);border:2px solid #05070b;border-radius:7px;box-shadow:6px 6px 0 var(--red),9px 9px 0 #05070b;transition:transform .18s,box-shadow .18s}
+.game-card:nth-child(2){box-shadow:6px 6px 0 var(--blue),9px 9px 0 #05070b}
+.game-card:nth-child(3){box-shadow:6px 6px 0 #aeb8c7,9px 9px 0 #05070b}
+.game-card:hover{transform:translateY(-5px);filter:brightness(1.08)}
+.game-art{height:170px;display:flex;align-items:end;justify-content:center;gap:4px;margin:-19px -19px 17px;padding:12px 10px 0;background:radial-gradient(circle at 50% 20%,#405a78,#172333 72%);border-bottom:2px solid #080b10;overflow:hidden}
+.game-art img{height:95%;max-width:31%;object-fit:contain;object-position:bottom;filter:drop-shadow(3px 4px 2px #000b)}
+.game-card:nth-child(2) .game-art{background:radial-gradient(circle at 50% 20%,#174e78,#152338 75%)}
+.game-card:nth-child(3) .game-art{background:radial-gradient(circle at 50% 20%,#633039,#211c2b 75%)}
+.game-tag{align-self:flex-start;padding:4px 8px;background:#111722;border:1px solid #718096;border-radius:3px;color:#cbd5e1;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.game-card h3{margin:10px 0 7px;font-size:23px;line-height:1.05;font-weight:1000;text-transform:uppercase;letter-spacing:-.025em}
+.game-card p{margin:0 0 19px;color:#c5cfdd;font-size:13px;line-height:1.6}
+.game-card .btn{margin-top:auto;align-self:flex-start;padding:9px 12px;min-height:39px}
+.feature-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.feature{position:relative;overflow:hidden;padding:24px;border:2px solid #05070b;border-radius:7px;background:#e8edf4;color:#151b26;box-shadow:6px 6px 0 var(--blue),9px 9px 0 #05070b}
+.feature:nth-child(2){background:#202a39;color:#f7f8fa;box-shadow:6px 6px 0 var(--red),9px 9px 0 #05070b}
+.feature h3{margin:0 0 9px;font-size:21px;line-height:1.1;font-weight:1000;text-transform:uppercase}
+.feature p{margin:0;font-size:13px;line-height:1.65;color:inherit;opacity:.82}
+.feature a{display:inline-block;margin-top:17px;padding:8px 11px;background:var(--red);color:white;border:2px solid #080a0e;border-radius:3px;text-decoration:none;font-size:11px;font-weight:1000;text-transform:uppercase}
+.feature:nth-child(2) a{background:var(--blue)}
+.footer{margin-top:48px;padding:23px 20px 8px;border-top:1px solid #3a4658;text-align:center;color:#9daabd;font-size:11px}
+.footer strong{color:#fff}
+@media(max-width:850px){.hero-inner{max-width:62%;padding:45px 28px}.hero-figures{width:48%}.roster{grid-template-columns:repeat(6,minmax(0,1fr))}.game-grid{grid-template-columns:1fr 1fr}.game-card:last-child{grid-column:1/-1}.feature-grid{grid-template-columns:1fr}}
+@media(max-width:580px){
+ .header-inner{padding:9px 13px}.brand img{width:40px;height:40px}.brand strong{font-size:15px}.brand small{font-size:8px}
+ nav{gap:2px}nav a{padding:8px 7px;font-size:10px}nav a:not(.nav-play){display:none}
+ main{padding:20px 13px 40px}.hero{min-height:510px}.hero-inner{max-width:none;padding:33px 22px 220px}
+ .hero-figures{width:100%;height:240px;right:0}.hero-figures img{height:88%;max-width:20%}
+ .hero-copy{font-size:15px}h1{font-size:44px}
+ .section{margin-top:38px}.section-head{display:block}.section-head p{margin-top:8px}
+ .roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px}.roster-item{height:100px}
+ .game-grid{grid-template-columns:1fr}.game-card:last-child{grid-column:auto}.game-card{min-height:330px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="Benny Bricks home">
+      <img src="benny-bricks-logo.webp" alt="Benny Bricks logo">
+      <span><strong>BENNY BRICKS</strong><small>LEGO Marvel minifigure hub</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#games">Games</a>
+      <a href="#minifigures">Minifigures</a>
+      <a class="nav-play" href="minifiguremystery.html">Play now</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">Your LEGO Marvel minifigure universe</span>
+      <h1>MINIFIGURES.<br><span>GAMES.</span><br>MARVEL.</h1>
+      <p class="hero-copy">A fan-built hub for LEGO Marvel minifigures, sets and daily challenges. How well do you know the collection?</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="minifiguremystery.html">Play Minifigure Mystery</a>
+        <a class="btn btn-blue" href="#games">Explore all games</a>
+      </div>
+    </div>
+    <div class="hero-figures" aria-label="LEGO Marvel minifigure lineup">
+      <img src="https://cdn.rebrickable.com/media/sets/fig-001953.jpg" alt="Spider-Man LEGO minifigure">
+      <img src="https://cdn.rebrickable.com/media/sets/fig-005348.jpg" alt="Iron Man LEGO minifigure">
+      <img src="https://cdn.rebrickable.com/media/sets/fig-004583.jpg" alt="Wolverine LEGO minifigure">
+      <img src="https://img.bricklink.com/M/sh1158.jpg" alt="Doctor Doom LEGO minifigure">
+      <img src="https://cdn.rebrickable.com/media/sets/fig-013379.jpg" alt="Hulk LEGO minifigure">
+    </div>
+  </section>
+
+  <section class="section" id="minifigures">
+    <div class="section-head">
+      <h2>THE MINIFIGURE ROSTER</h2>
+      <p>Heroes, villains and everyone in between.</p>
+    </div>
+    <div class="roster">
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-001953.jpg" alt="Spider-Man"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-005348.jpg" alt="Iron Man"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-011407.jpg" alt="Captain America"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-010823.jpg" alt="Thor"></div>
+      <div class="roster-item"><img src="https://img.bricklink.com/M/sh1158.jpg" alt="Doctor Doom"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-004583.jpg" alt="Wolverine"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-013379.jpg" alt="Hulk"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-015918.jpg" alt="Anti-Venom"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-004582.jpg" alt="Deadpool"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-005225.jpg" alt="Black Panther"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-011101.jpg" alt="Green Goblin"></div>
+      <div class="roster-item"><img src="https://cdn.rebrickable.com/media/sets/fig-005331.jpg" alt="Doctor Strange"></div>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="section-head">
+      <h2>PLAY THE CHALLENGES</h2>
+      <p>New ways to test your LEGO Marvel knowledge.</p>
+    </div>
+    <div class="game-grid">
+      <article class="game-card">
+        <div class="game-art">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-001953.jpg" alt="Spider-Man minifigure">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-005348.jpg" alt="Iron Man minifigure">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-004583.jpg" alt="Wolverine minifigure">
+        </div>
+        <span class="game-tag">Daily minifigure game</span>
+        <h3>Minifigure Mystery</h3>
+        <p>Can you identify the mystery LEGO Marvel minifigure? Use the clues, make your guesses and build your streak.</p>
+        <a class="btn btn-red" href="minifiguremystery.html">Play Minifigure Mystery</a>
+      </article>
+      <article class="game-card">
+        <div class="game-art">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-011407.jpg" alt="Captain America minifigure">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-010823.jpg" alt="Thor minifigure">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-013379.jpg" alt="Hulk minifigure">
+        </div>
+        <span class="game-tag">Order the sets</span>
+        <h3>Timeline Challenge</h3>
+        <p>Five LEGO Marvel sets. Put them in release-year order and see if you can get the whole timeline right.</p>
+        <a class="btn btn-blue" href="timeline.html">Play Timeline Challenge</a>
+      </article>
+      <article class="game-card">
+        <div class="game-art">
+          <img src="https://img.bricklink.com/M/sh1158.jpg" alt="Doctor Doom minifigure">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-011101.jpg" alt="Green Goblin minifigure">
+          <img src="https://cdn.rebrickable.com/media/sets/fig-004582.jpg" alt="Deadpool minifigure">
+        </div>
+        <span class="game-tag">Guess the mystery set</span>
+        <h3>Guess the Set</h3>
+        <p>Study the minifigure lineup, identify the LEGO Marvel set and solve the daily challenge in three guesses.</p>
+        <a class="btn btn-red" href="guessset.html">Play Guess the Set</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section feature-grid">
+    <article class="feature">
+      <h3>THE LEGO MARVEL COLLECTION</h3>
+      <p>Minifigures, sets and the connections between them. The growing database helps power the daily challenges and the games on this site.</p>
+      <a href="minifiguremystery.html">Explore the minifigure game</a>
+    </article>
+    <article class="feature">
+      <h3>MORE FROM BENNY BRICKS</h3>
+      <p>LEGO Marvel videos, opinions, collection updates and challenges on the Benny Bricks YouTube channel.</p>
+      <a href="https://www.youtube.com/@BennysBrickChannel" target="_blank" rel="noopener noreferrer">Visit YouTube</a>
+    </article>
+  </section>
+  <footer class="footer"><strong>Benny Bricks</strong> · An unofficial LEGO Marvel fan project. Not affiliated with or endorsed by the LEGO Group or Marvel.</footer>
+</main>
+</body>
+</html>
