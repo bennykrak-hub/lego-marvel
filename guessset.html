@@ -20,6 +20,34 @@ main{width:min(1080px,calc(100% - 32px));margin:34px auto 70px}.eyebrow{text-ali
 .lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.achievement-list,.history-list{display:grid;gap:8px}.achievement,.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:8px;background:#091a2d;font-size:12px}.achievement.locked{opacity:.45}.achievement small,.history-item small{display:block;color:var(--muted);margin-top:3px}.achievement-mark{font-size:20px}.empty{color:var(--muted);font-size:13px;line-height:1.5}.footer{text-align:center;margin-top:45px;color:#8290a5;font-size:12px}
 @media(max-width:700px){main{margin-top:25px}.figure-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.figure-card{padding:6px}.figure-card img{height:95px}.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}.panel{padding:15px}}
 @media(max-width:430px){.guess-area{grid-template-columns:1fr}.primary{min-height:46px}.answer img{width:85px}}
+  .autocomplete{position:relative;min-width:0}
+.suggestions{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  max-height:240px;
+  overflow-y:auto;
+  background:#0b1d32;
+  border:1px solid #6280a1;
+  border-radius:7px;
+  z-index:20;
+}
+.suggestions.show{display:block}
+.suggestion{
+  display:block;
+  width:100%;
+  padding:11px 14px;
+  border:0;
+  border-bottom:1px solid #29415c;
+  background:transparent;
+  color:white;
+  text-align:left;
+  cursor:pointer;
+  font-size:14px;
+}
+.suggestion:hover,.suggestion.active{background:#29415c}
 </style>
 </head>
 <body>
@@ -39,11 +67,13 @@ main{width:min(1080px,calc(100% - 32px));margin:34px auto 70px}.eyebrow{text-ali
     <div class="figure-grid" id="figure-grid"><div class="empty">Loading minifigures…</div></div>
     <p class="figure-count" id="figure-count"></p>
     <div class="guess-area">
-  <input id="guess-input" list="set-options"
-    placeholder="Type a LEGO Marvel set name..."
-    aria-label="Type your LEGO Marvel set guess"
-    autocomplete="off">
-  <datalist id="set-options"></datalist>
+  <div class="autocomplete">
+    <input id="guess-input"
+      placeholder="Type a LEGO Marvel set name..."
+      aria-label="Type your LEGO Marvel set guess"
+      autocomplete="off">
+    <div id="set-suggestions" class="suggestions"></div>
+  </div>
   <button class="primary" id="submit-guess">SUBMIT GUESS</button>
 </div>
     <div class="attempts" id="attempts"><span>ATTEMPTS LEFT</span></div>
