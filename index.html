@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="Benny Bricks — a LEGO Marvel fan hub for minifigure games, set challenges and collecting.">
+<title>Benny Bricks | LEGO Marvel</title>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#10131d;--ink2:#191f2d;--panel:#202a3c;--paper:#fff7df;
+  --white:#fffdf6;--muted:#c8ced8;--red:#e62429;--yellow:#ffd52a;
+  --blue:#1677d2;--line:#080a10;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--white);
+  font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(circle,#ffffff13 1.2px,transparent 1.8px) 0 0/13px 13px,
+    linear-gradient(145deg,#222b3a 0%,#10131d 55%,#080b12 100%);
+  background-attachment:fixed;
+}
+a{color:inherit}
+.site-header{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:10px max(20px,calc((100vw - 1160px)/2));background:#10131df2;
+  border-bottom:3px solid var(--yellow);box-shadow:0 4px 0 #0008;backdrop-filter:blur(10px)
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand img{width:48px;height:48px;object-fit:contain;border:2px solid var(--line);border-radius:8px;background:#fff;box-shadow:3px 3px 0 var(--red)}
+.brand-copy{display:flex;flex-direction:column;line-height:1.15}
+.brand-copy strong{font-size:18px;font-weight:1000;letter-spacing:.05em;text-shadow:2px 2px 0 var(--red)}
+.brand-copy span{font-size:10px;color:var(--yellow);letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.nav{display:flex;align-items:center;gap:8px}
+.nav a{padding:9px 12px;text-decoration:none;color:#f1f2f5;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.06em;border:2px solid transparent}
+.nav a:hover{color:var(--yellow);border-color:var(--yellow);background:#ffffff0b}
+.nav .nav-cta{background:var(--red);border:2px solid var(--line);box-shadow:3px 3px 0 var(--yellow);color:#fff}
+.nav .nav-cta:hover{background:#ff343a;color:#fff;transform:translate(-1px,-1px)}
+main{max-width:1160px;margin:0 auto;padding:34px 20px 58px}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(42px,7vw,82px) 24px;
+  background:
+    radial-gradient(circle,#ffffff20 1.5px,transparent 2px) 0 0/12px 12px,
+    linear-gradient(120deg,#176fc2 0%,#164c91 42%,#12233e 100%);
+  border:4px solid var(--line);outline:3px solid var(--yellow);outline-offset:-9px;
+  box-shadow:9px 9px 0 var(--red),15px 17px 0 #0009;
+  clip-path:polygon(2% 0,98% 0,100% 8%,99% 92%,97% 100%,3% 100%,0 91%,1% 8%);
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;width:300px;height:300px;right:-70px;top:-95px;
+  background:repeating-conic-gradient(from 0deg,#ffd52a 0deg 8deg,transparent 8deg 16deg);
+  opacity:.18;border-radius:50%
+}
+.hero:after{
+  content:"";position:absolute;z-index:-1;width:210px;height:210px;left:-80px;bottom:-115px;
+  background:repeating-conic-gradient(from 0deg,#e62429 0deg 10deg,transparent 10deg 20deg);
+  opacity:.25;border-radius:50%
+}
+.eyebrow{
+  display:inline-block;margin:0 0 15px;padding:7px 13px;background:var(--yellow);color:var(--ink);
+  border:3px solid var(--line);box-shadow:3px 3px 0 var(--red);font-size:11px;font-weight:1000;
+  letter-spacing:.16em;text-transform:uppercase;transform:rotate(-1deg)
+}
+h1{
+  max-width:900px;margin:0 auto;color:#fff;font-size:clamp(36px,6.6vw,70px);line-height:.98;
+  font-weight:1000;letter-spacing:-.045em;text-transform:uppercase;
+  -webkit-text-stroke:1px #111;text-shadow:4px 4px 0 #111,7px 7px 0 var(--red)
+}
+.hero p{max-width:670px;margin:22px auto 0;color:#f3f5fa;font-size:clamp(15px,2vw,18px);font-weight:650;text-shadow:1px 2px 0 #10233d}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 19px;text-decoration:none;
+  font-weight:1000;letter-spacing:.035em;text-transform:uppercase;border:3px solid var(--line);border-radius:3px;
+  box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s,filter .15s}
+.button.primary{background:var(--yellow);color:#111}
+.button.secondary{background:var(--red);color:#fff}
+.button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line);filter:brightness(1.08)}
+.section{margin-top:54px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:19px}
+.section-heading h2{display:inline-block;margin:0;padding:7px 14px;background:var(--yellow);color:var(--ink);
+  border:3px solid var(--line);box-shadow:4px 4px 0 var(--red);font-size:clamp(22px,3vw,30px);
+  font-weight:1000;letter-spacing:.015em;text-transform:uppercase;transform:skew(-2deg)}
+.section-heading p{margin:0;color:var(--muted);font-size:13px}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.card{
+  --accent:var(--red);position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:280px;
+  padding:21px;background:linear-gradient(145deg,#28364b,#171e2c);
+  border:3px solid var(--line);box-shadow:6px 6px 0 var(--accent),10px 11px 0 #0008;
+  transition:transform .16s,box-shadow .16s;overflow:hidden
+}
+.card:before{content:"";position:absolute;z-index:-1;right:-34px;top:-42px;width:140px;height:140px;
+  background:radial-gradient(circle,#ffffff18 1.5px,transparent 2px) 0 0/9px 9px;transform:rotate(12deg)}
+.card:nth-child(2){--accent:var(--yellow)}
+.card:nth-child(3){--accent:var(--blue)}
+.card:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:8px 11px 0 var(--accent),12px 16px 0 #0008}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-icon{display:grid;place-items:center;width:54px;height:54px;background:var(--accent);color:#111;
+  border:3px solid var(--line);box-shadow:3px 3px 0 #0008;font-size:27px;transform:rotate(-4deg)}
+.card:nth-child(2) .card-icon{transform:rotate(3deg)}
+.card:nth-child(3) .card-icon{transform:rotate(-2deg)}
+.status{padding:5px 9px;background:var(--paper);border:2px solid var(--line);color:#111;
+  font-size:10px;font-weight:1000;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;transform:rotate(2deg)}
+.status.live{background:var(--yellow)}
+.card h3{margin:20px 0 8px;font-size:23px;line-height:1.1;font-weight:1000;letter-spacing:-.02em;text-transform:uppercase;text-shadow:2px 2px 0 #000}
+.card p{margin:0;color:#d4dbe5;font-size:14px;line-height:1.65}
+.card .card-action{margin-top:auto;padding-top:24px}
+.card .card-action a{display:inline-block;padding:8px 10px;background:var(--accent);color:#111;border:2px solid var(--line);
+  box-shadow:3px 3px 0 #000;text-decoration:none;font-size:12px;font-weight:1000;letter-spacing:.025em}
+.card:first-child .card-action a,.card:nth-child(3) .card-action a{color:#fff}
+.card .card-action a:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 #000}
+.info-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:19px}
+.info-panel{position:relative;padding:24px;background:var(--paper);color:#151923;border:3px solid var(--line);
+  box-shadow:6px 6px 0 var(--blue),10px 11px 0 #0008}
+.info-panel:nth-child(2){background:#e8f1ff;box-shadow:6px 6px 0 var(--red),10px 11px 0 #0008}
+.info-panel h3{margin:0 0 10px;font-size:20px;line-height:1.15;font-weight:1000;text-transform:uppercase}
+.info-panel p{margin:0;color:#343d4d;font-size:14px;line-height:1.65}
+.info-panel a{display:inline-block;margin-top:17px;padding:8px 10px;background:var(--ink);color:#fff;border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--red);text-decoration:none;font-weight:950;font-size:12px}
+.info-panel a:hover{background:var(--red)}
+.site-footer{margin-top:18px;padding:24px 20px 32px;text-align:center;color:#aeb8c8;font-size:11px;border-top:2px solid #394355}
+.site-footer strong{color:var(--yellow)}
+@media(max-width:760px){
+ .game-grid{grid-template-columns:1fr}
+ .card{min-height:0}
+ .info-grid{grid-template-columns:1fr}
+ .site-header{padding:10px 14px}
+ .nav{gap:2px}.nav a{padding:8px;font-size:11px}
+ .brand img{width:42px;height:42px}.brand-copy strong{font-size:15px}
+}
+@media(max-width:480px){
+ .brand-copy span{display:none}.nav a:not(.nav-cta){display:none}
+ main{padding:22px 13px 42px}.hero{padding:42px 16px}
+ .section{margin-top:43px}.section-heading{display:block}
+ .section-heading p{margin-top:9px}
+ .card{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="Benny Bricks home">
+    <img src="benny-bricks-logo.webp" alt="Benny Bricks logo">
+    <span class="brand-copy"><strong>BENNY BRICKS</strong><span>LEGO Marvel fan hub</span></span>
+  </a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#games">Games</a>
+    <a href="#database">Database</a>
+    <a class="nav-cta" href="minifiguremystery.html">Play Mystery</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">The Benny Bricks LEGO Marvel Hub</p>
+    <h1>HOW WELL DO YOU KNOW LEGO MARVEL?</h1>
+    <p>Play minifigure challenges, test your LEGO Marvel knowledge and explore the characters and sets that make the collection special.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="minifiguremystery.html">PLAY MINIFIGURE MYSTERY</a>
+      <a class="button secondary" href="#games">EXPLORE THE GAMES</a>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="section-heading">
+      <h2>CHOOSE YOUR CHALLENGE</h2>
+    </div>
+    <div class="game-grid">
+      <article class="card">
+        <div class="card-top"><span class="card-icon">🦸</span><span class="status live">Play now</span></div>
+        <h3>Minifigure Mystery</h3>
+        <p>Can you identify the mystery LEGO Marvel minifigure? Use the clues, make your guesses and build your streak.</p>
+        <div class="card-action"><a href="minifiguremystery.html">PLAY MINIFIGURE MYSTERY →</a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="card-icon">⌛</span><span class="status live">Play now</span></div>
+        <h3>Timeline Challenge</h3>
+        <p>Put five LEGO Marvel sets in chronological order, from oldest to newest.</p>
+        <div class="card-action"><a href="timeline.html">PLAY TIMELINE CHALLENGE →</a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="card-icon">🧩</span><span class="status live">Play now</span></div>
+        <h3>Guess the Set</h3>
+        <p>Study the minifigure lineup and see if you can work out which LEGO Marvel set it belongs to. You get three attempts!</p>
+        <div class="card-action"><a href="guessset.html">PLAY GUESS THE SET →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section info-grid" id="database">
+    <article class="info-panel">
+      <h3>THE LEGO MARVEL DATABASE</h3>
+      <p>A growing catalogue of LEGO Marvel minifigures and sets, with the connections between them. The database will power the site's games and make it easier to explore the collection.</p>
+      <a href="minifiguremystery.html">EXPLORE THE EXISTING MINIFIGURE GAME →</a>
+    </article>
+    <article class="info-panel">
+      <h3>MADE BY BENNY BRICKS</h3>
+      <p>An independent fan project focused on LEGO Marvel minifigures, sets, collecting and games. Follow the channel for videos, opinions and more challenges.</p>
+      <a href="https://www.youtube.com/@BennysBrickChannel" target="_blank" rel="noopener noreferrer">VISIT THE YOUTUBE CHANNEL →</a>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <strong>Benny Bricks</strong> · An unofficial LEGO Marvel fan project. Not affiliated with or endorsed by the LEGO Group or Marvel.
+</footer>
+</body>
+</html>
