@@ -1,0 +1,130 @@
+
+/* Benny Bricks comic-book theme for Guess the Set.
+   Add this stylesheet after the existing <style> block in guessset.html. */
+:root{
+  --bg:#071326;--panel:#10233d;--panel2:#172d49;--border:#355577;
+  --text:#f5f7fb;--muted:#b5c3d5;--red:#e62429;--gold:#f5c542;--blue:#1769aa;
+}
+*{box-sizing:border-box}
+body{
+  background:
+    radial-gradient(ellipse at 8% 24%,#e6242930,transparent 24%),
+    radial-gradient(ellipse at 94% 15%,#1769aa45,transparent 27%),
+    radial-gradient(ellipse at 50% 100%,#e6242918,transparent 42%),
+    repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 14px),
+    linear-gradient(145deg,#102f59 0%,#071326 68%);
+  background-attachment:fixed;
+}
+.site-header{
+  background:#061124ed;border-bottom:2px solid var(--red);
+  box-shadow:0 5px 20px #0005;
+}
+.brand{color:#fff;text-shadow:2px 2px 0 var(--red),-1px -1px 0 var(--blue)}
+.back{font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+main{position:relative}
+.eyebrow{
+  display:table;margin:0 auto 10px;padding:5px 12px;
+  color:#fff;background:var(--red);border:1px solid #ff777b;
+  transform:skew(-7deg);box-shadow:4px 4px 0 #071326;
+}
+h1{
+  color:#fff;text-shadow:3px 3px 0 var(--red),6px 6px 0 #071326;
+  letter-spacing:-.045em;
+}
+.intro{color:#d2deed;font-size:15px}
+.date-line{
+  display:table;margin:18px auto 22px;padding:7px 14px;
+  color:#071326;background:var(--gold);border:2px solid #fff;
+  border-radius:4px;box-shadow:4px 4px 0 #071326;
+}
+.account-row{
+  background:linear-gradient(110deg,#102b4b,#0a192d);
+  border:1px solid #54769a;border-left:5px solid var(--blue);
+  border-radius:5px;box-shadow:0 6px 18px #0003;
+}
+.google,.secondary{
+  border-radius:4px;text-transform:uppercase;
+  box-shadow:0 3px 0 #071326;
+}
+.google{background:#fff;color:#12243b;border:1px solid #fff}
+.secondary{background:#183b61;border-color:#6d91b7}
+.panel{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#142e4d 0%,#09192d 100%);
+  border:1px solid #52749a;border-top:5px solid var(--red);
+  border-radius:6px;box-shadow:0 12px 30px #0005;
+}
+.panel:before{
+  content:"";position:absolute;right:-30px;top:-36px;width:130px;height:130px;
+  opacity:.12;pointer-events:none;
+  background:url("https://cdn.rebrickable.com/media/sets/fig-005348.jpg") center/contain no-repeat;
+  transform:rotate(12deg);
+}
+.panel h2,.section-title h2{
+  color:#fff;text-shadow:2px 2px 0 #071326;
+  letter-spacing:.045em;font-weight:1000;
+}
+.panel-intro{color:#c6d5e7}
+.figure-card{
+  background:#071426;border:1px solid #54769a;border-radius:5px;
+  box-shadow:0 4px 0 #040c17;transition:transform .15s,border-color .15s;
+}
+.figure-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.figure-card img{border-radius:3px}
+.figure-count{color:#d6e2ef;font-weight:750;letter-spacing:.03em}
+.guess-area input{
+  background:#061326;border:2px solid #54769a;border-radius:4px;
+}
+.guess-area input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5c54233}
+.primary{
+  border-radius:4px;background:linear-gradient(#ff454b,#c40f1c);
+  border:1px solid #ff777b;box-shadow:0 4px 0 #790b14;
+  text-transform:uppercase;
+}
+.primary:not(:disabled):hover{filter:brightness(1.12);transform:translateY(-1px)}
+.primary:disabled{box-shadow:none}
+.attempts{color:#d1deec;font-weight:850;letter-spacing:.04em}
+.attempt-dot{background:var(--gold)}
+.message{color:#ffe083}
+.guess-line{
+  background:#071426;border-left:4px solid var(--blue);
+  border-radius:3px;color:#d5e1ee;
+}
+.suggestions{
+  background:#08182b;border:2px solid #54769a;border-radius:4px;
+  box-shadow:0 10px 24px #0008;
+}
+.suggestion{border-bottom:1px solid #29415c}
+.suggestion:hover,.suggestion.active{background:#174b78}
+.result{
+  background:linear-gradient(110deg,#0b2340,#091629);
+  border:2px solid var(--gold);border-radius:5px;
+}
+.result h2{color:var(--gold)}
+.answer img{border:2px solid #fff;border-radius:4px}
+.section-title{align-items:center}
+.section-title h2{border-left:5px solid var(--red);padding-left:10px}
+.section-title span{
+  color:#d2deed;background:#10233d;border:1px solid #355577;
+  padding:5px 9px;border-radius:4px;
+}
+.stat{
+  background:linear-gradient(145deg,#142e4d,#09192d);
+  border:1px solid #46688c;border-bottom:3px solid var(--blue);
+  border-radius:5px;box-shadow:0 5px 14px #0003;
+}
+.stat-value{color:var(--gold);text-shadow:1px 2px 0 #071326}
+.stat-label{color:#d0dceb}
+.lower-grid .panel{border-top-color:var(--blue)}
+.achievement,.history-item{
+  background:#07182b;border:1px solid #294866;border-radius:4px;
+}
+.achievement strong,.history-item strong{color:#fff}
+.achievement.locked{opacity:.55}
+.achievement-mark{filter:drop-shadow(1px 2px 0 #000)}
+.empty{color:#b9cadd}
+.footer{color:#9fb0c5}
+@media(max-width:700px){
+  .panel{padding:16px}
+  .section-title{align-items:flex-start;flex-direction:column}
+}
