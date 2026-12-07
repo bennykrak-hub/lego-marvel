@@ -149,6 +149,11 @@ input.disabled=isLocked();
 $('submit-guess').disabled=isLocked();
 input.value='';
 $('set-suggestions').classList.remove('show');
+renderAttempts();
+renderGuesses();
+if(isLocked()) showAnswer(progress.current.won);
+else $('result').classList.remove('show');
+}
 function finish(won){const c=progress.current;if(!c||c.finished)return;c.finished=true;c.won=won;c.finishedAt=new Date().toISOString();c.score=won?4-c.attemptsUsed:0;const record={date:c.date,attempts:c.attemptsUsed,won,score:c.score};const i=progress.history.findIndex(x=>x.date===c.date);if(i>=0)progress.history[i]=record;else progress.history.push(record);unlockAchievements();saveProgress();renderGame();showAnswer(won);$('message').textContent='Today’s challenge is complete. Come back tomorrow for a new set.'}
 
 function submitGuess(){
