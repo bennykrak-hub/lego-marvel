@@ -142,6 +142,43 @@ h1 span{color:#ff555a}
     height: 145px;
   }
 }
+  
+.hero-banner-art {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  top: 0;
+  width: 49%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-banner-art img {
+  display: block;
+  width: 100%;
+  max-height: 95%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px #0008);
+}
+
+@media (max-width: 580px) {
+  .hero-banner-art {
+    width: 100%;
+    height: 210px;
+    right: 0;
+    top: auto;
+    bottom: 0;
+  }
+
+  .hero-banner-art img {
+    width: min(100%, 420px);
+    max-height: 100%;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -176,7 +213,12 @@ h1 span{color:#ff555a}
       <img src="https://img.bricklink.com/M/sh1158.jpg" alt="Doctor Doom LEGO minifigure">
       <img src="https://cdn.rebrickable.com/media/sets/fig-013379.jpg" alt="Hulk LEGO minifigure">
     </div>
-    
+<div class="hero-banner-art">
+  <img
+    src="hero-marvel-art.webp"
+    alt="LEGO Marvel Super Heroes artwork"
+  >
+</div>
 <section class="section" id="featured-sets">
   <div class="section-head">
     <h2>FEATURED LEGO MARVEL SETS</h2>
