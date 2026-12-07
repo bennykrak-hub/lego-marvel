@@ -1,0 +1,138 @@
+/* Benny Bricks comic-book theme for Timeline Challenge.
+   Add this file with a <link rel="stylesheet" href="timeline-theme.css"> after the page's existing <style> block. */
+:root{
+  --bg:#0d111a;--panel:#182333;--panel2:#243247;--line:#43536a;
+  --text:#f7f8fb;--muted:#bac5d4;--red:#e62429;--gold:#dce8f5;
+  --green:#42c98b;--blue:#1689e8;
+}
+*{box-sizing:border-box}
+body{
+  background:
+    radial-gradient(circle at 12% 8%,#273c58 0,transparent 27%),
+    radial-gradient(circle at 95% 28%,#4a202b 0,transparent 23%),
+    radial-gradient(#ffffff13 1px,transparent 1.5px) 0 0/9px 9px,
+    #0d111a!important;
+  color:var(--text)!important;
+  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+}
+.site-header{
+  position:relative;overflow:hidden;
+  background:#0a0e16!important;
+  border-bottom:4px solid var(--red)!important;
+  box-shadow:0 5px 0 #05070b,0 10px 25px #0008;
+  padding:15px max(5vw,18px)!important;
+}
+.site-header:after{
+  content:"";position:absolute;right:13%;top:-24px;width:210px;height:90px;
+  opacity:.28;pointer-events:none;
+  background:
+   url("https://cdn.rebrickable.com/media/sets/fig-001953.jpg") left bottom/48px 76px no-repeat,
+   url("https://cdn.rebrickable.com/media/sets/fig-005348.jpg") 52px bottom/48px 76px no-repeat,
+   url("https://cdn.rebrickable.com/media/sets/fig-004583.jpg") 104px bottom/48px 76px no-repeat,
+   url("https://img.bricklink.com/M/sh1158.jpg") 156px bottom/48px 76px no-repeat;
+}
+.brand{font-size:1.05rem!important;font-weight:1000!important;letter-spacing:2px!important;text-shadow:2px 2px 0 var(--red)}
+.back{position:relative;z-index:1;padding:8px 12px;background:#202b3b;border:1px solid #52627a;border-radius:3px;color:#fff!important;font-weight:800}
+main{width:min(1120px,92vw)!important;padding:34px 0 70px!important}
+.eyebrow{
+  display:inline-block;padding:6px 10px;background:var(--red);color:#fff!important;
+  border:2px solid #05070b;box-shadow:3px 3px 0 var(--blue);
+  font-size:.72rem!important;font-weight:1000!important;letter-spacing:1.8px!important;
+  transform:skew(-4deg);
+}
+h1{
+  margin:16px 0 12px!important;font-size:clamp(2.8rem,7vw,5.2rem)!important;
+  line-height:.92!important;font-weight:1000!important;letter-spacing:-.055em!important;
+  text-transform:uppercase;text-shadow:4px 4px 0 #05070b,7px 7px 0 #b51d28;
+}
+.intro{max-width:700px;color:#d4deeb!important;font-size:1.06rem;line-height:1.65!important}
+.date-line{display:inline-block;margin:22px 0 18px!important;padding:8px 12px;background:#17263a;border-left:5px solid var(--red);color:#fff!important;font-weight:900!important;letter-spacing:.04em}
+.account-row,.instructions,.panel,.stat,.results{
+  background:linear-gradient(145deg,#202d40,#141d2a)!important;
+  border:2px solid #05070b!important;border-radius:5px!important;
+  box-shadow:5px 5px 0 #05070b,7px 7px 0 #253b56;
+}
+.account-row{padding:13px 16px!important}
+.account-status,.instructions{color:#c7d2e1!important}
+.instructions{position:relative;overflow:hidden;padding:18px 190px 18px 20px!important;line-height:1.65!important}
+.instructions strong{color:#fff!important}
+.instructions:after{
+  content:"";position:absolute;right:9px;bottom:0;width:172px;height:155px;
+  background:
+    url("https://cdn.rebrickable.com/media/sets/fig-001953.jpg") left bottom/45px 125px no-repeat,
+    url("https://cdn.rebrickable.com/media/sets/fig-005348.jpg") 39px bottom/47px 140px no-repeat,
+    url("https://cdn.rebrickable.com/media/sets/fig-004583.jpg") 83px bottom/45px 130px no-repeat,
+    url("https://cdn.rebrickable.com/media/sets/fig-013379.jpg") 124px bottom/45px 115px no-repeat;
+  filter:drop-shadow(3px 3px 2px #0009);
+}
+.section-title{margin:31px 0 14px!important}
+.section-title h2{font-size:1.2rem!important;font-weight:1000!important;letter-spacing:1px!important;text-transform:uppercase}
+.section-title h2:before{content:"";display:inline-block;width:7px;height:24px;margin-right:10px;vertical-align:-5px;background:var(--red);box-shadow:4px 0 0 var(--blue)}
+.section-title span{color:#aebbd0!important;font-weight:700}
+.sets-tray{gap:13px!important;padding:12px;background:#090d14;border:2px solid #394b63;border-radius:5px;box-shadow:5px 5px 0 #05070b}
+.set-card{
+  position:relative;min-height:185px!important;padding:10px!important;
+  background:linear-gradient(160deg,#2b3c54,#182333)!important;
+  border:2px solid #05070b!important;border-radius:5px!important;
+  box-shadow:3px 3px 0 #080b11;transition:transform .16s,border-color .16s!important;
+}
+.set-card:after{
+  content:"";position:absolute;right:5px;top:5px;width:28px;height:45px;opacity:.8;
+  background:url("https://cdn.rebrickable.com/media/sets/fig-001953.jpg") center/contain no-repeat;
+  pointer-events:none;
+}
+.set-card:hover{border-color:var(--red)!important;transform:translateY(-4px) rotate(-.5deg)!important}
+.set-card.selected{border-color:#fff!important;box-shadow:0 0 0 3px var(--red),4px 4px 0 #05070b!important}
+.set-card.used{opacity:.25!important}
+.set-card img{height:116px!important;filter:drop-shadow(2px 3px 2px #0008)}
+.set-card .set-label{color:#e1e8f2!important;font-weight:900!important;letter-spacing:.04em}
+.slots{gap:13px!important}
+.slot{
+  position:relative;min-height:195px!important;padding:10px!important;
+  background:linear-gradient(150deg,#182536,#101722)!important;
+  border:2px dashed #60748f!important;border-radius:5px!important;
+  box-shadow:inset 0 0 20px #0004;transition:.16s!important;
+}
+.slot:before{
+  content:"";position:absolute;right:7px;top:7px;width:25px;height:39px;opacity:.16;
+  background:url("https://cdn.rebrickable.com/media/sets/fig-005348.jpg") center/contain no-repeat;
+  pointer-events:none;
+}
+.slot.drag-over{border-color:#fff!important;background:#293d56!important;box-shadow:0 0 0 3px var(--blue)}
+.slot.filled{border-style:solid!important;border-color:#7186a3!important;background:linear-gradient(145deg,#283950,#182536)!important}
+.slot.correct{border-color:var(--green)!important;box-shadow:0 0 0 2px #42c98b55,inset 0 0 18px #42c98b12!important}
+.slot-number{align-self:flex-start;padding:3px 8px;background:var(--red);color:#fff!important;border:1px solid #05070b;font-size:1rem!important;font-weight:1000!important}
+.slot img{height:118px!important;filter:drop-shadow(2px 3px 2px #0009)}
+.slot-name{color:#d7e0ed!important;font-weight:700}
+.slot-placeholder{color:#8fa0b8!important}
+button{
+  border:2px solid #05070b!important;border-radius:4px!important;
+  box-shadow:4px 4px 0 #05070b;font-weight:1000!important;
+  text-transform:uppercase;letter-spacing:.06em!important;transition:transform .15s,box-shadow .15s!important;
+}
+button:not(:disabled):hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #05070b}
+.primary{background:var(--red)!important;color:white!important}
+.secondary{background:#29394f!important;color:#fff!important;border-color:#05070b!important}
+.google{background:#f5f7fb!important;color:#151b25!important}
+.message{color:#d5dfec!important;font-weight:700}
+.results{padding:23px!important}
+.score{color:#fff!important;text-shadow:2px 2px 0 var(--red);font-size:2.4rem!important}
+.answer-list li{border-top:1px solid #45536a!important;color:#c5d1df!important}
+.answer-list strong{color:#fff!important}
+.dashboard{gap:13px!important}
+.stat{min-height:93px}
+.stat-value{color:#fff!important;text-shadow:2px 2px 0 var(--red);font-weight:1000!important}
+.stat-label{color:#b9c5d5!important}
+.panel h2{font-weight:1000!important;text-transform:uppercase;letter-spacing:.06em}
+.achievement,.history-item{background:#29394f!important;border:1px solid #455974;border-radius:4px!important;color:#f3f6fa!important}
+.achievement small,.history-item small{color:#b9c5d5!important}
+.achievement.locked{opacity:.48}
+.footer{color:#98a8bd!important;border-top:1px solid #3a4a60;padding-top:22px}
+@media(max-width:700px){
+  .instructions{padding:17px!important;padding-bottom:155px!important}
+  .instructions:after{width:172px;height:145px;right:50%;transform:translateX(50%)}
+  .site-header:after{right:4%;opacity:.16}
+  .sets-tray,.slots{gap:9px!important}
+  .set-card,.slot{min-height:160px!important}
+  .set-card img,.slot img{height:96px!important}
+}
