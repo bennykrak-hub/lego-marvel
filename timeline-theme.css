@@ -600,5 +600,123 @@ button:disabled {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
+   
+/* ===== TIMELINE CHALLENGE: MARVEL COLLECTION BACKGROUND ===== */
+
+:root {
+  --bb-yellow: #35bde8;
+  --bb-blue: #087fc1;
+}
+
+/* Replace the yellow header with a dark Marvel-style header */
+.site-header {
+  background: linear-gradient(110deg, #111d32, #1c3452) !important;
+  border-bottom: 3px solid #e31b23 !important;
+  box-shadow: 0 8px 24px #0008 !important;
+}
+
+.back {
+  color: white !important;
+  background: #243d5c !important;
+  border-color: #54718e !important;
+  box-shadow: 2px 3px 0 #080f1b !important;
+}
+
+.eyebrow,
+.date-line {
+  color: white !important;
+  background: #087fc1 !important;
+  border-color: #063e65 !important;
+  box-shadow: 3px 3px 0 #e31b23 !important;
+}
+
+/* Scattered LEGO Marvel set artwork behind the game */
+body {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, #243d5c 0%, transparent 55%),
+    linear-gradient(135deg, #0b1424, #101d31 55%, #0a1322) !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    url("https://cdn.rebrickable.com/media/sets/6869-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76042-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76178-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76269-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76193-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76218-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76125-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76108-1.jpg");
+  background-repeat: no-repeat;
+  background-size:
+    190px auto,
+    155px auto,
+    210px auto,
+    180px auto,
+    170px auto,
+    190px auto,
+    155px auto,
+    180px auto;
+  background-position:
+    2% 15%,
+    95% 10%,
+    98% 48%,
+    1% 62%,
+    90% 85%,
+    12% 94%,
+    75% 3%,
+    48% 100%;
+}
+
+/* Keep the game itself clearly readable above the artwork */
+main,
+.site-header {
+  position: relative;
+  z-index: 1;
+}
+
+/* Give the title a cooler blue accent */
+h1 {
+  text-shadow:
+    3px 4px 0 #087fc1,
+    6px 7px 0 #050b14 !important;
+}
+
+/* Make the set display feel less yellow and more like a collection */
+.set-card {
+  background:
+    radial-gradient(circle, #263d54 0 2px, transparent 2.5px) 8px 8px / 18px 18px,
+    linear-gradient(145deg, #f1f5f8, #cbd9e5) !important;
+}
+
+.set-card.selected {
+  border-color: #35bde8 !important;
+  box-shadow: 0 0 0 3px #087fc1, 4px 7px 0 #07101d !important;
+}
+
+/* Mobile: fewer background images so the game stays readable */
+@media (max-width: 700px) {
+  body::before {
+    opacity: .10;
+    background-size:
+      125px auto,
+      110px auto,
+      140px auto,
+      120px auto,
+      110px auto,
+      125px auto,
+      100px auto,
+      115px auto;
+  }
+}
+
 }
 
