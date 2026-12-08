@@ -129,8 +129,13 @@ const ACHIEVEMENTS=[
 let progress={version:1,history:[],achievements:{},current:null,updatedAt:0};
 let currentUser=null,cloudReady=false,saveQueue=Promise.resolve(),dailySet=null,gameReady=false;
 
-function dateKey(){return new Date().toISOString().slice(0,10)}
-function dailyIndex(date){let h=2166136261;const str='benny-bricks-guess-set-'+date;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%DATA.length}
+function dateKey(){
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}function dailyIndex(date){let h=2166136261;const str='benny-bricks-guess-set-'+date;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%DATA.length}
 function normalizeName(v){return String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
 function safeProgress(v){if(!v||typeof v!=='object')return {version:1,history:[],achievements:{},current:null,updatedAt:0};return {version:1,history:Array.isArray(v.history)?v.history:[],achievements:v.achievements&&typeof v.achievements==='object'?v.achievements:{},current:v.current&&typeof v.current==='object'?v.current:null,updatedAt:Number(v.updatedAt)||0}}
 function localSave(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}catch(e){console.warn('Local save failed',e)}}
@@ -262,7 +267,20 @@ $('guess-input').addEventListener('change',()=>{
 
 $('google-sign-in').addEventListener('click',async()=>{try{if(!auth||!signInWithPopupFn)throw new Error('Sign-in is not available yet');await signInWithPopupFn(auth,provider)}catch(e){console.error(e);$('message').textContent='Google sign-in failed. Please try again.'}});
 $('google-sign-out').addEventListener('click',async()=>{try{if(auth&&signOutFn)await signOutFn(auth)}catch(e){console.error(e)}});
-async function loadGame(){const key=dateKey();dailySet=DATA[dailyIndex(key)];$('challenge-date').textContent=`DAILY CHALLENGE · ${key} (UTC)`;if(!progress.current||progress.current.date!==key){progress.current={date:key,attemptsUsed:0,guesses:[],finished:false,updatedAt:Date.now()};saveProgress()}else{progress.current.guesses=Array.isArray(progress.current.guesses)?progress.current.guesses:[]}gameReady=true;renderGame();$('message').textContent=isLocked()?'Today’s challenge is complete. Come back tomorrow for a new set.':progress.current.attemptsUsed?`Welcome back! Your ${3-progress.current.attemptsUsed} remaining guesses have been restored.`:'Identify the set using the minifigure lineup above.';renderDashboard()}
+function scheduleMidnightRefresh(){
+  const now = new Date();
+  const nextMidnight = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1
+  );
+
+  setTimeout(async () => {
+    await loadGame();
+    scheduleMidnightRefresh();
+  }, nextMidnight - now + 1000);
+}
+  async function loadGame(){const key=dateKey();dailySet=DATA[dailyIndex(key)];$('challenge-date').textContent=`DAILY CHALLENGE · ${key} (Local Time)`;if(!progress.current||progress.current.date!==key){progress.current={date:key,attemptsUsed:0,guesses:[],finished:false,updatedAt:Date.now()};saveProgress()}else{progress.current.guesses=Array.isArray(progress.current.guesses)?progress.current.guesses:[]}gameReady=true;renderGame();$('message').textContent=isLocked()?'Today’s challenge is complete. Come back tomorrow for a new set.':progress.current.attemptsUsed?`Welcome back! Your ${3-progress.current.attemptsUsed} remaining guesses have been restored.`:'Identify the set using the minifigure lineup above.';renderDashboard()}
 async function startFirebaseSync(){
   try{
     const [appMod,authMod,storeMod]=await Promise.all([
@@ -302,6 +320,7 @@ async function startFirebaseSync(){
 }
 try{progress=safeProgress(JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'))}catch(e){progress=safeProgress(null)}
 await loadGame();
+scheduleMidnightRefresh();
 startFirebaseSync();
 </script>
 </body>
