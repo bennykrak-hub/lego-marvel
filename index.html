@@ -78,9 +78,32 @@ h1 span{color:#ff555a}
 .feature h3{margin:0 0 9px;font-size:21px;line-height:1.1;font-weight:1000;text-transform:uppercase}
 .feature p{margin:0;font-size:13px;line-height:1.65;color:inherit;opacity:.82}
 .feature a{display:inline-block;margin-top:17px;padding:8px 11px;background:var(--red);color:white;border:2px solid #080a0e;border-radius:3px;text-decoration:none;font-size:11px;font-weight:1000;text-transform:uppercase}
-.feature:nth-child(2) a{background:var(--blue)}
-.footer{margin-top:48px;padding:23px 20px 8px;border-top:1px solid #3a4658;text-align:center;color:#9daabd;font-size:11px}
-.footer strong{color:#fff}
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.spotlight-item {
+  text-align: center;
+  background: #111b29;
+  border: 1px solid #536176;
+  border-radius: 5px;
+  padding: 8px 5px;
+}
+
+.spotlight-item img {
+  width: 100%;
+  height: 105px;
+  object-fit: contain;
+}
+
+.spotlight-item strong {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+}
 @media(max-width:850px){.hero-inner{max-width:62%;padding:45px 28px}.hero-figures{width:48%}.roster{grid-template-columns:repeat(6,minmax(0,1fr))}.game-grid{grid-template-columns:1fr 1fr}.game-card:last-child{grid-column:1/-1}.feature-grid{grid-template-columns:1fr}}
 @media(max-width:580px){
  .header-inner{padding:9px 13px}.brand img{width:40px;height:40px}.brand strong{font-size:15px}.brand small{font-size:8px}
