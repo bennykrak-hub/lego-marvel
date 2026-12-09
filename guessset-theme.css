@@ -128,3 +128,98 @@ h1{
   .panel{padding:16px}
   .section-title{align-items:flex-start;flex-direction:column}
 }
+
+/* ===== GUESS THE SET: LEGO MARVEL COLLECTION BACKDROP ===== */
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 12%, #173c62 0%, transparent 48%),
+    radial-gradient(ellipse at 8% 52%, #8d1824 0%, transparent 28%),
+    radial-gradient(ellipse at 95% 78%, #07558a 0%, transparent 30%),
+    linear-gradient(145deg, #071326, #101d32 52%, #080f1d) !important;
+}
+
+/* Scattered LEGO Marvel set artwork */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .19;
+  background-image:
+    url("https://cdn.rebrickable.com/media/sets/76178-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76269-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76193-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76125-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76108-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76218-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/6869-1.jpg"),
+    url("https://cdn.rebrickable.com/media/sets/76042-1.jpg");
+  background-repeat: no-repeat;
+  background-size:
+    205px auto, 175px auto, 190px auto, 155px auto,
+    170px auto, 190px auto, 165px auto, 155px auto;
+  background-position:
+    -45px 10%, calc(100% + 55px) 17%, 4% 47%, 98% 55%,
+    -35px 83%, 94% 94%, 44% 102%, 70% -35px;
+  filter: saturate(.78);
+}
+
+/* Comic-book texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .12;
+  background:
+    radial-gradient(circle, #fff 0 1px, transparent 1.8px) 0 0 / 13px 13px,
+    radial-gradient(circle, #e62429 0 1px, transparent 2px) 0 0 / 17px 17px,
+    linear-gradient(118deg, transparent 0 46%, #ffffff0b 46.2% 46.7%, transparent 47%);
+  mask-image: linear-gradient(to bottom, #000, transparent 88%);
+}
+
+.site-header,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* More dramatic central game display */
+.panel {
+  background:
+    radial-gradient(ellipse at 50% 0%, #24517a55, transparent 62%),
+    linear-gradient(145deg, #142e4d, #09192d) !important;
+  box-shadow: 0 14px 38px #0009, inset 0 1px 0 #ffffff12;
+}
+
+/* Minifigures displayed like a collection */
+.figure-card {
+  background: linear-gradient(160deg, #10243b, #061222) !important;
+  border: 1px solid #52749a !important;
+  box-shadow: 0 5px 0 #030914, 0 10px 18px #0005 !important;
+}
+
+.figure-card img {
+  background: linear-gradient(145deg, #f8fafc, #dce6ef) !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  body::before {
+    opacity: .11;
+    background-size:
+      115px auto, 105px auto, 120px auto, 100px auto,
+      105px auto, 115px auto, 100px auto, 95px auto;
+  }
+
+  body::after {
+    opacity: .07;
+  }
+}
+
