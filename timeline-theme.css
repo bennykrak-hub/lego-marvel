@@ -600,6 +600,7 @@ button:disabled {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
+}
    
 /* ===== TIMELINE CHALLENGE: MARVEL COLLECTION BACKGROUND ===== */
 
@@ -717,6 +718,3 @@ h1 {
       115px auto;
   }
 }
-
-}
-
